@@ -111,6 +111,14 @@ h1 span{display:inline-block;color:var(--tomato);-webkit-text-stroke:3px var(--i
 .lijn .in{background:#FFD23F;border-color:var(--ink);color:var(--ink)}
 .lijn .nu{border:3px dashed var(--tomato);color:var(--tomato);background:#fff;transform:scale(1.15)}
 
+/* ---------- niveau: beginner of gevorderd ---------- */
+.niv{display:flex;gap:8px;justify-content:center;flex:none}
+.niv button{font-family:var(--display);font-weight:800;font-size:17px;padding:5px 14px;border-width:3px;box-shadow:0 3px 0 var(--ink);border-radius:999px;background:var(--paper)}
+.niv button.on{background:var(--ink);color:#fff}
+.lijn.breed span{width:auto;min-width:34px;padding:0 6px;height:34px;font-size:18px}
+.lijn .pijl{border:0;width:auto;min-width:0;padding:0 1px;color:var(--ink)}
+.lijn .stap{border:0;background:none;color:var(--mint);min-width:0;padding:0 2px}
+
 /* ---------- werelden ---------- */
 body[data-world="rij"]{background-color:#FFD9A8;background-image:linear-gradient(135deg,rgba(43,27,90,.09) 25%,transparent 25% 50%,rgba(43,27,90,.09) 50% 75%,transparent 75%);background-size:44px 44px}
 body{transition:background-color .3s}
@@ -225,13 +233,18 @@ body[data-world="monster"]{background-color:#FFD79A;background-image:radial-grad
   <div><button class="small" id="home">Naar start</button></div>
   <h1>Gekke <span>Sommen</span></h1>
   <p class="sub">Kies een spel. Elk goed antwoord maakt een gek geluid!</p>
+  <div class="niv" id="niv"><button data-n="0">🐣 Beginner</button><button data-n="1">🦉 Gevorderd</button></div>
   <div class="modes">
-    <button class="mode" data-mode="add10"><svg aria-hidden="true"><use href="#m-add10"/></svg><span><strong>Plussommen tot 10</strong><small>met Pip</small></span></button>
-    <button class="mode" data-mode="add20"><svg aria-hidden="true"><use href="#m-add20"/></svg><span><strong>Plussommen tot 20</strong><small>met Lange Loes</small></span></button>
-    <button class="mode" data-mode="sub10"><svg aria-hidden="true"><use href="#m-sub10"/></svg><span><strong>Minsommen tot 10</strong><small>met Grom</small></span></button>
-    <button class="mode" data-mode="rij"><svg aria-hidden="true"><use href="#m-rij"/></svg><span><strong>Wat komt erna?</strong><small>met Hup. Tel maar verder!</small></span></button>
-    <button class="mode" data-mode="catch"><svg aria-hidden="true"><use href="#m-catch"/></svg><span><strong>Vang het cijfer</strong><small>met Zwiep. Tik het goede cijfer!</small></span></button>
-    <button class="mode" data-mode="monster"><svg aria-hidden="true"><use href="#m-monster"/></svg><span><strong>Bolle heeft honger</strong><small>Hoeveel koekjes moet Bolle nog?</small></span></button>
+    <button class="mode" data-mode="add10" data-niv="0"><svg aria-hidden="true"><use href="#m-add10"/></svg><span><strong>Plussommen tot 10</strong><small>met Pip</small></span></button>
+    <button class="mode" data-mode="add20" data-niv="0"><svg aria-hidden="true"><use href="#m-add20"/></svg><span><strong>Plussommen tot 20</strong><small>met Lange Loes</small></span></button>
+    <button class="mode" data-mode="sub10" data-niv="0"><svg aria-hidden="true"><use href="#m-sub10"/></svg><span><strong>Minsommen tot 10</strong><small>met Grom</small></span></button>
+    <button class="mode" data-mode="rij" data-niv="0"><svg aria-hidden="true"><use href="#m-rij"/></svg><span><strong>Wat komt erna?</strong><small>met Hup. Tel maar verder!</small></span></button>
+    <button class="mode" data-mode="catch" data-niv="0"><svg aria-hidden="true"><use href="#m-catch"/></svg><span><strong>Vang het cijfer</strong><small>met Zwiep. Tik het goede cijfer!</small></span></button>
+    <button class="mode" data-mode="tafels" data-niv="1" style="background:#A8E6D6"><svg aria-hidden="true"><use href="#m-add20"/></svg><span><strong>De tafels</strong><small>met Lange Loes. 3 × 4, 7 × 8 ...</small></span></button>
+    <button class="mode" data-mode="tot100" data-niv="1" style="background:#FFB3A1"><svg aria-hidden="true"><use href="#m-add10"/></svg><span><strong>Plus en min tot 100</strong><small>met Pip. Over het tiental heen!</small></span></button>
+    <button class="mode" data-mode="delen" data-niv="1" style="background:#FFD79A"><svg aria-hidden="true"><use href="#m-monster"/></svg><span><strong>Eerlijk delen</strong><small>Bolle verdeelt koekjes. 12 : 3 = ?</small></span></button>
+    <button class="mode" data-mode="sprong" data-niv="1" style="background:#FFE08A"><svg aria-hidden="true"><use href="#m-rij"/></svg><span><strong>Grote sprongen</strong><small>met Hup. Sprongen van 2, 5 en 10</small></span></button>
+    <button class="mode" data-mode="monster" data-niv="0"><svg aria-hidden="true"><use href="#m-monster"/></svg><span><strong>Bolle heeft honger</strong><small>Hoeveel koekjes moet Bolle nog?</small></span></button>
   </div>
   <button class="toet" id="silly">Druk hier voor een gek geluid</button>
 </main>
@@ -357,10 +370,41 @@ const MODES={
     const seq=[s,s+stap,s+2*stap], ans=s+3*stap;
     return{html:`${seq.join(" ")} <em>?</em>`,ans,max,help:{t:"rij",a:seq,b:ans},
       hint:stap===1?"De trap van Hup. Welk getal komt erna?":"Hup springt naar beneden! Welk getal komt nu?"}}},
+  // ----- gevorderd (vanaf groep 5) -----
+  tafels:{name:"Lange Loes",sym:"add20",make(){
+    const a=rnd(2,10), b=rnd(1,10), ans=a*b;
+    return{text:`${a} × ${b}`,ans,opts:keuzes(ans,[ans+b,ans-b,ans+a,ans-a,(a+1)*b,a*(b+1)]),help:{t:"tafel",a,b},
+      hint:`De wolkentoren van Loes: ${a} ${a===1?"rijtje":"rijtjes"} van ${b} wolkjes.`}}},
+  tot100:{name:"Pip",sym:"add10",make(){
+    const soort=pick(["plusOver","minOver","plusOver","minOver","tien","twee"]);
+    let a,b,op,st;
+    if(soort==="plusOver"){ do{a=rnd(11,89);b=rnd(3,9)}while(a%10+b<10||a+b>100); op="+"; const r=10-a%10; st=[a,"+"+r,a+r,"+"+(b-r),"?"]; }
+    else if(soort==="minOver"){ do{a=rnd(21,99);b=rnd(3,9)}while(a%10>=b||a%10===0); op="−"; const r=a%10; st=[a,"−"+r,a-r,"−"+(b-r),"?"]; }
+    else if(soort==="tien"){ const x=rnd(1,8); if(Math.random()<.5){a=x*10;b=rnd(1,9-x)*10;op="+"}else{a=rnd(2,9)*10;b=rnd(1,a/10-1)*10;op="−"} st=[`${a/10} tientjes`,op,`${b/10} tientjes`,"=","? tientjes"]; }
+    else { do{a=rnd(11,59);b=rnd(11,39)}while(a%10+b%10>=10||a+b>99); op="+"; const t=b-b%10; st=[a,"+"+t,a+t,"+"+(b%10),"?"]; }
+    const ans=op==="+"?a+b:a-b;
+    return{text:`${a} ${op} ${b}`,ans,opts:keuzes(ans,[ans+1,ans-1,ans+10,ans-10,ans+2,ans-2]),help:{t:"stappen",s:st},
+      hint:soort==="tien"?"Pip telt tientjes. Hoeveel is het samen?":"Pip springt eerst naar het hele tiental. Doe maar mee!"}}},
+  delen:{name:"Bolle",sym:"monster",make(){
+    const g=rnd(2,5), per=rnd(1,10), n=g*per;
+    return{html:`${n} : ${g} = <em>?</em>`,ans:per,opts:keuzes(per,[per+1,per-1,per+2,per-2,g,n-g]),help:{t:"delen",a:g,b:per},
+      hint:`Bolle heeft ${n} koekjes en ${g} vriendjes. Hoeveel krijgt ieder?`}}},
+  sprong:{name:"Hup",sym:"rij",make(){
+    const stap=pick([2,2,5,5,10,10]), terug=Math.random()<.3;
+    let s0; if(stap===10) s0=terug?rnd(50,99):rnd(1,59); else if(stap===5) s0=terug?5*rnd(10,20):5*rnd(0,12); else s0=terug?rnd(12,40):rnd(0,30);
+    const d=terug?-stap:stap, seq=[s0,s0+d,s0+2*d,s0+3*d], ans=s0+4*d;
+    return{html:`${seq.join(" ")} <em>?</em>`,ans,opts:keuzes(ans,[ans+d,ans-d,ans+1,ans-1,ans+2*d]),help:{t:"sprong",a:seq,b:d},
+      hint:terug?`Hup springt terug, steeds ${stap}. Welk getal komt nu?`:`Hup springt steeds ${stap} verder. Welk getal komt nu?`}}},
   monster:{name:"Bolle",make(){const tot=rnd(3,10),have=rnd(1,tot-1);
     return{html:`${have} + <em>?</em> = ${tot}`,ans:tot-have,max:10,help:{t:"miss",a:have,b:tot-have},
       hint:`De bakkerij van Bolle. Hij wil ${tot} koekjes en heeft er ${have}. Hoeveel nog?`}}}
 };
+function keuzes(ans,kandidaten){ // het goede antwoord plus drie die er net naast zitten
+  const set=new Set([ans]);
+  for(const v of kandidaten.sort(()=>Math.random()-.5)){ if(set.size>=4) break; if(v>=0&&v!==ans) set.add(v) }
+  let x=1; while(set.size<4){ if(ans+x>=0) set.add(ans+x); x=x>0?-x:-x+1 }
+  return [...set].sort(()=>Math.random()-.5);
+}
 function options(ans,max,n){
   const set=new Set([ans]); let guard=0;
   while(set.size<n){
@@ -394,7 +438,7 @@ function goMenu(){stopArena(); state={mode:null,scores:KIDS.map(()=>0),turn:0}; 
 /* hulp: het monster laat de som zien als dingen uit zijn wereld om te tellen */
 function item(cls){
   const sp=document.createElement("span"); sp.className="it"+(cls?" "+cls:"");
-  if(cls!=="empty") sp.innerHTML=`<svg aria-hidden="true"><use href="#i-${state.mode}"/></svg>`;
+  if(cls!=="empty") sp.innerHTML=`<svg aria-hidden="true"><use href="#i-${MODES[state.mode].sym||state.mode}"/></svg>`;
   return sp;
 }
 function group(n,clsFrom,cls){
@@ -406,8 +450,18 @@ function sign(t){const e=document.createElement("span"); e.className="sign"; e.t
 function showHelp(){
   if(!q||busy) return;
   const h=$("help"), {t,a,b}=q.help; h.innerHTML="";
-  h.classList.toggle("many",a+b>10);
-  if(t==="rij"){ // getallenlijn: de rij is geel, het volgende getal staat in het rode vakje
+  h.classList.toggle("many",t==="delen"?a*b>10:a+b>10);
+  const vakjes=(lijst,cls)=>{ const w=document.createElement("div"); w.className="lijn breed";
+    lijst.forEach(([txt,c])=>{const e=document.createElement("span"); e.textContent=txt; if(c) e.className=c; w.appendChild(e)}); return w };
+  if(t==="tafel"){ // de tafel opzeggen: b, 2b, 3b ... tot het antwoord
+    const l=[]; for(let i=1;i<=a;i++) l.push(i<a?[String(i*b),"in"]:["?","nu"]); h.append(vakjes(l));
+  }else if(t==="stappen"){ // eerst naar het hele tiental, dan de rest
+    h.append(vakjes(q.help.s.map(x=>[String(x),x==="?"||String(x).startsWith("?")?"nu":/^[+−=]/.test(String(x))?"stap":"in"])));
+  }else if(t==="sprong"){
+    const l=[]; a.forEach(n=>{l.push([String(n),"in"]); l.push([(b>0?"+":"−")+Math.abs(b),"stap"])}); l.push(["?","nu"]); h.append(vakjes(l));
+  }else if(t==="delen"){ // elk vriendje een groepje
+    for(let i=0;i<a;i++){ if(i) h.append(sign("|")); h.append(group(b,b)) }
+  }else if(t==="rij"){ // getallenlijn: de rij is geel, het volgende getal staat in het rode vakje
     const lo=Math.max(0,Math.min(...a,b)-2), w=document.createElement("div"); w.className="lijn";
     for(let n=lo;n<lo+10;n++){const c=document.createElement("span"); c.textContent=n; c.className=n===b?"nu":a.includes(n)?"in":""; w.appendChild(c)}
     h.append(w);
@@ -415,6 +469,10 @@ function showHelp(){
   else if(t==="sub"){h.append(group(a,a-b,"gone"))}
   else{h.append(group(a,a),sign("+"),group(b,0,"empty"))}
   h.hidden=false; play("plop"); react("jump");
+  const nm=KIDS[state.turn];
+  if(t==="tafel"||t==="sprong"){ $("hint").textContent=`Tel steeds ${Math.abs(b)} erbij, ${nm}!`; return }
+  if(t==="stappen"){ $("hint").textContent=`Volg de stapjes, ${nm}!`; return }
+  if(t==="delen"){ $("hint").textContent=`Tel de koekjes van één vriendje, ${nm}!`; return }
   $("hint").textContent=t==="rij"?`Spring mee over de getallen, ${KIDS[state.turn]}!`:t==="sub"?`Tel wat er overblijft, ${KIDS[state.turn]}!`:t==="miss"?`Tel de lege plekjes, ${KIDS[state.turn]}!`:`Tel maar mee, ${KIDS[state.turn]}!`;
 }
 function react(cls){bolle.classList.remove("jump","nope",...GEK); void bolle.getBoundingClientRect(); bolle.classList.add(cls)}
@@ -422,8 +480,9 @@ function react(cls){bolle.classList.remove("jump","nope",...GEK); void bolle.get
 function startGame(mode,data){
   const ok=data&&Array.isArray(data.scores);
   state={mode,scores:ok&&data.scores.length===KIDS.length?data.scores.map(x=>x|0):KIDS.map(()=>0),turn:ok?Math.min(KIDS.length-1,data.turn|0):rnd(0,KIDS.length-1)};
-  document.body.dataset.world=mode;
-  $("useGame").setAttribute("href","#m-"+mode); $("useWin").setAttribute("href","#m-"+mode);
+  const sym=MODES[mode].sym||mode;
+  document.body.dataset.world=sym;
+  $("useGame").setAttribute("href","#m-"+sym); $("useWin").setAttribute("href","#m-"+sym);
   $("winText").textContent=GOAL+" sommen goed! "+MODES[mode].name+" is supertrots op "+WIENAAM+".";
   show("game"); drawStars(); next();
 }
@@ -434,7 +493,7 @@ function next(){
   do{q=m.make()}while((q.text||q.html)===prev); prev=q.text||q.html;
   const sum=$("sum");
   if(q.html) sum.innerHTML=q.html; else sum.textContent=q.text+" =";
-  sum.classList.toggle("rij",state.mode==="rij");
+  sum.classList.toggle("rij",["rij","sprong","tot100","delen"].includes(state.mode));
   $("hint").textContent=q.hint||"";
   const isCatch=state.mode==="catch";
   $("answers").hidden=isCatch;
@@ -443,7 +502,7 @@ function next(){
 }
 function fillButtons(){
   const box=$("answers"); box.innerHTML="";
-  options(q.ans,q.max,4).forEach(v=>{
+  (q.opts||options(q.ans,q.max,4)).forEach(v=>{
     const b=document.createElement("button"); b.className="ans"; b.textContent=v;
     b.addEventListener("click",()=>answer(v,b)); box.appendChild(b);
   });
@@ -453,10 +512,10 @@ function answer(v,el){
   if(v===q.ans){
     busy=true; el.classList.add("right");
     playFrom(GOOD);
-    if(state.mode==="rij"){ react(pick(GEK)); setTimeout(()=>play("boing"),300) } else react("jump");
+    if(state.mode==="rij"||state.mode==="sprong"){ react(pick(GEK)); setTimeout(()=>play("boing"),300) } else react("jump");
     state.scores[state.turn]++; drawStars();
     if(q.html) $("sum").innerHTML=q.html.replace("?",q.ans); else $("sum").textContent=`${q.text} = ${q.ans}`;
-    setTimeout(()=>{ if(total()>=GOAL) win(); else {state.turn=(state.turn+1)%KIDS.length; next()} },state.mode==="rij"?1700:1100);
+    setTimeout(()=>{ if(total()>=GOAL) win(); else {state.turn=(state.turn+1)%KIDS.length; next()} },(state.mode==="rij"||state.mode==="sprong")?1700:1100);
   }else{
     el.classList.add("wrong"); playFrom(BAD); react("nope");
   }
@@ -498,6 +557,17 @@ function fillArena(){
   };
   raf=requestAnimationFrame(tick);
 }
+
+/* ================= NIVEAU ================= */
+let niveau=0; try{ niveau=localStorage.getItem("sommen:niveau")==="1"?1:0 }catch(e){}
+function toonNiveau(){
+  document.querySelectorAll("#niv button").forEach(b=>b.classList.toggle("on",+b.dataset.n===niveau));
+  document.querySelectorAll(".mode").forEach(b=>b.hidden=+b.dataset.niv!==niveau);
+}
+document.querySelectorAll("#niv button").forEach(b=>b.addEventListener("click",()=>{
+  niveau=+b.dataset.n; try{ localStorage.setItem("sommen:niveau",niveau) }catch(e){} play("plop"); toonNiveau();
+}));
+toonNiveau();
 
 /* ================= KNOPPEN ================= */
 document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{play("plop"); startGame(b.dataset.mode)}));
