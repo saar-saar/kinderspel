@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelletjes</title>
+<meta name="theme-color" content="#fbf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spelletjes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:#fbf8f3;font-family:'Fredoka',system-ui,sans-serif;color:#22223a}
+  button{font:inherit;cursor:pointer}
+  header{padding:16px 12px 4px;text-align:center}
+  h1{margin:0;font-size:clamp(24px,6vw,40px);font-weight:700}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:640px;margin:12px auto 0}
+  .tabs button{border:0;border-radius:18px;padding:10px 2px;background:#ece7df;color:#22223a;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  /* Beginscherm: palet-rijen */
+  .rijen{display:flex;flex-direction:column;gap:12px;max-width:640px;margin:14px auto 0}
+  .rij{border:0;background:#fff;border-radius:22px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 0 rgba(0,0,0,.08),inset 0 0 0 2px #eee7dc;text-align:left}
+  .rij:active{transform:scale(.98)}
+  .rij .re{font-size:34px}
+  .rij .rn{font-size:22px;font-weight:700;min-width:92px}
+  .rij .stippen{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+  .rij .stippen i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.1)}
+  /* Verzamel: mandjes */
+  .mandkaart{border:0;background:#fff;border-radius:24px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 4px 0 rgba(0,0,0,.08);border:4px dashed var(--c)}
+  .mandkaart:active{transform:scale(.95)}
+  .mandkaart .me{font-size:52px}
+  .mandkaart .mn{font-size:20px;font-weight:700;color:#22223a}
+  .mandkaart .mc{display:flex;gap:4px}
+  .mandkaart .mc i{width:14px;height:14px;border-radius:50%;border:2px dashed var(--c)}
+  /* Stop-spel */
+  .stopvlak{width:100%;max-width:520px;aspect-ratio:4/3;border-radius:32px;margin:10px auto 0;box-shadow:0 6px 0 rgba(0,0,0,.12),inset 0 0 0 3px rgba(0,0,0,.06)}
+  .doelrij{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:22px}
+  .doelrij .vb{width:64px;height:64px;border-radius:18px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.08)}
+  .stopknop{display:block;margin:16px auto 0;width:150px;height:150px;border:0;font-size:40px;font-weight:700;color:#fff;background:#d7141a;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);box-shadow:none}
+  .stopknop:active{transform:scale(.94)}
+  .startknop{display:block;margin:16px auto 0;font-size:28px;padding:18px 34px;border:0;border-radius:999px;background:#2e9e3e;color:#fff;font-weight:700}
+  .meter{position:relative;height:34px;border-radius:17px;max-width:520px;margin:44px auto 0;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+  .meter .pin{position:absolute;top:-30px;transform:translateX(-50%);font-size:24px;line-height:1}
+  .meter .pin.jij{top:auto;bottom:-30px}
+  .uitslag{text-align:center;margin-top:34px}
+  .uitslag .sterren{font-size:46px;letter-spacing:4px}
+  .uitslag .woord{font-size:30px;font-weight:700;margin-top:4px}
+  .vergelijk{display:flex;justify-content:center;gap:18px;margin-top:12px;font-size:17px}
+  .vergelijk div{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .vergelijk i{width:80px;height:80px;border-radius:20px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.08)}
+  .tabs button span{font-size:26px}
+  .tabs button.on{background:#22223a;color:#fff}
+  section{display:none;max-width:1100px;margin:0 auto;padding:8px 16px 48px}
+  section.open{display:block}
+  .kop{text-align:center;margin:10px 0 4px}
+  .kop h2{margin:0;font-size:clamp(24px,6vw,36px)}
+  .kop p{margin:6px 0 0;font-size:17px;color:#5d5d78}
+  .pill{border:0;border-radius:999px;padding:10px 16px;background:#ece7df;color:#22223a;font-size:18px}
+  .pill.donker{background:#22223a;color:#fff}
+  .center{text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:14px 0}
+  .card{border:0;border-radius:24px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px;box-shadow:0 4px 0 rgba(0,0,0,.12),inset 0 0 0 2px rgba(0,0,0,.06);transition:transform .12s}
+  .card:active{transform:scale(.95)}
+  .card .emo{font-size:46px;flex:1;display:flex;align-items:center}
+  .card .nm{font-size:19px;font-weight:700;text-align:center;line-height:1.1;overflow-wrap:anywhere}
+  .card .nm.lang{font-size:15px}
+  .fam{justify-content:center;gap:10px}
+  .fam .emo{flex:0;font-size:52px}
+  .fam .nm{background:rgba(255,255,255,.92);color:#22223a;padding:6px 14px;border-radius:999px;font-size:21px}
+  .fam .cnt{font-size:14px;background:rgba(255,255,255,.75);color:#22223a;padding:2px 10px;border-radius:999px}
+  /* Groot scherm */
+  .big{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:10}
+  .big.open{display:flex}
+  .big .emo{font-size:clamp(90px,26vw,180px)}
+  .big .nm{font-size:clamp(30px,10vw,96px);font-weight:700;margin:10px 0 0;line-height:1;overflow-wrap:anywhere}
+  .big .hint{font-size:18px;opacity:.8;margin-top:14px}
+  .nav{position:absolute;bottom:28px;left:0;right:0;display:flex;justify-content:space-between;padding:0 20px}
+  .round{font-size:34px;width:70px;height:70px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#22223a;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+  .close{position:absolute;top:18px;right:18px;font-size:28px;width:56px;height:56px}
+  /* Chips */
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+  .chips button{border:0;border-radius:999px;padding:6px 12px;font-size:22px;background:#ece7df}
+  .chips button.on{background:#22223a;color:#fff}
+  /* Raad */
+  .q{font-size:clamp(26px,7vw,40px);margin:12px 0 4px;text-align:center}
+  .linkje{border:0;background:none;color:#22223a;text-decoration:underline;font-size:18px}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px auto 0;max-width:640px}
+  .score{font-size:22px;margin-top:20px;text-align:center}
+  .flash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:20}
+  .flash.show{opacity:1}
+  .wiggle{animation:wig .4s}
+  @keyframes wig{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+  /* Verzamel */
+  .mand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#fff;border-radius:22px;padding:12px;margin:12px auto;max-width:640px;box-shadow:inset 0 0 0 3px #e4ddd2}
+  .slot{width:30px;height:30px;border-radius:50%;border:3px dashed #cfc6b8;transition:all .3s}
+  .slot.vol{border:3px solid rgba(0,0,0,.1);transform:scale(1.1)}
+  .veld{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px;max-width:640px;margin:0 auto;padding:6px 0}
+  .bol{aspect-ratio:1/1;border-radius:50%;border:0;box-shadow:0 4px 0 rgba(0,0,0,.14),inset 0 0 0 2px rgba(0,0,0,.07);transition:transform .25s,opacity .25s}
+  .bol:active{transform:scale(.92)}
+  .bol.weg{transform:scale(0);opacity:0;pointer-events:none}
+  .klaar{display:none;text-align:center;margin-top:16px}
+  .klaar.open{display:block}
+  .klaar .groot{font-size:80px}
+  /* Verf */
+  .blok{background:#fff;border-radius:28px;padding:18px 14px;margin:16px auto;max-width:640px;box-shadow:inset 0 0 0 3px #eee7dc}
+  .blok h3{margin:0 0 4px;text-align:center;font-size:26px}
+  .blok .uitleg{margin:0 0 12px;text-align:center;font-size:17px;color:#5d5d78}
+  .potten{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .pot{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;color:#22223a}
+  .pot .verf{width:58px;height:58px;border-radius:14px 14px 22px 22px;box-shadow:0 4px 0 rgba(0,0,0,.18),inset 0 0 0 2px rgba(0,0,0,.08);position:relative}
+  .pot .verf:before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:10px;border-radius:6px;background:#9a9a9a}
+  .kom-wrap{display:flex;flex-direction:column;align-items:center;margin-top:18px}
+  .kom{width:min(56vw,210px);aspect-ratio:1/1;border-radius:50%;position:relative;overflow:hidden;background:#f2efe9;box-shadow:inset 0 10px 0 rgba(0,0,0,.08),0 6px 0 rgba(0,0,0,.12),0 0 0 8px #e9e3d9}
+  .kom .basis{position:absolute;inset:0;transition:background .8s}
+  .kom .swirl{position:absolute;inset:-20%;opacity:0}
+  .kom .swirl.draai{animation:draai 1.3s ease-out forwards}
+  @keyframes draai{0%{opacity:1;transform:rotate(0)}70%{opacity:.9}100%{opacity:0;transform:rotate(540deg)}}
+  .druppels{display:flex;gap:6px;margin-top:12px;min-height:22px;align-items:center;font-size:18px}
+  .druppels i{display:inline-block;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.1)}
+  .uitkomst{font-size:clamp(26px,7vw,36px);font-weight:700;margin-top:8px;min-height:44px;text-align:center}
+  .modi{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+  .modi button{border:0;border-radius:999px;padding:8px 14px;background:#ece7df;font-size:16px}
+  .modi button.on{background:#22223a;color:#fff}
+  .wiel{position:relative;width:min(90vw,400px);aspect-ratio:1/1;margin:8px auto 0}
+  .wiel .vak{position:absolute;width:19%;aspect-ratio:1/1;border-radius:50%;border:0;transform:translate(-50%,-50%);box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .25s,opacity .25s,box-shadow .25s}
+  .wiel .vak.hoofd{width:22%}
+  .wiel .vak.dim{opacity:.18}
+  .wiel .vak.sel{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 5px #fff,0 0 0 9px #22223a}
+  .wiel .vak.rel{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 0 5px #fff,0 0 0 8px #9a91a8}
+  .wiel .vak .ster{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .wiel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .midden{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;text-align:center;font-size:16px;line-height:1.25;color:#22223a}
+  .midden b{display:block;font-size:22px;margin-bottom:4px}
+  .strook{display:flex;height:54px;border-radius:16px;overflow:hidden;margin:14px auto 0;max-width:420px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
+  .strook div{flex:1}
+  .bron{font-size:13px;color:#8a8aa0;text-align:center;margin-top:10px}
+  .bron a{color:inherit}
+  /* Startscherm */
+  .home{position:fixed;inset:0;z-index:30;background:#fbf8f3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
+  .home.open{display:flex}
+  .home h2{margin:0 0 6px;font-size:clamp(30px,9vw,52px)}
+  .home .keuze{border:0;border-radius:32px;width:min(100%,420px);padding:24px 16px;font-size:30px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;box-shadow:0 6px 0 rgba(0,0,0,.15);text-shadow:0 2px 3px rgba(0,0,0,.35)}
+  .home .keuze:active{transform:scale(.96)}
+  .home .keuze span{font-size:48px;text-shadow:none}
+  #hKleuren{background:linear-gradient(135deg,#E8301C,#FF9F1C,#e0b400,#2e9e3e,#1F5FBF,#8A5CF6)}
+  #hSommen{background:#22223a}
+  #hLezen{background:#12A886}
+  #hKoken{background:#E24C9F}
+  #hVogels{background:#2F7BEA}
+  .home .keuze{padding:9px 16px;font-size:24px}
+  .home .keuze span{font-size:32px}
+  .home{gap:10px;padding:52px 24px 16px}
+  #vKies button{font-size:16px;padding:9px 12px;font-weight:700}
+  .home{overflow-y:auto;justify-content:flex-start}
+  .home .keuze{padding:12px 16px;font-size:26px;flex:none}
+  .home .keuze span{font-size:38px}
+  .home h2.klein{font-size:clamp(22px,6.5vw,34px);margin:0}
+  .home{gap:12px}
+  .wie{display:flex;gap:8px;width:min(100%,420px);margin-bottom:8px}
+  .wie button{flex:1;border:0;border-radius:20px;padding:10px 4px;background:#ece7df;color:#22223a;font-size:30px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+  .wie button b{font-size:15px}
+  .wie button.on{background:#22223a;color:#fff}
+  .beurt.solo span.on:after{content:" speelt"}
+  /* Startscherm als raster van tegels: per rij twee spellen, verticaal in het midden als het past */
+  .home{gap:10px;padding:46px 18px 18px}
+  .home > h2.klein:first-child{margin-top:auto}
+  .home .wie{margin-bottom:4px}
+  .home .wie button{padding:7px 4px;font-size:26px}
+  .home .tegels{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,420px);flex:none;margin-bottom:auto}
+  .home .tegels .keuze{width:auto;flex-direction:column;gap:6px;padding:14px 6px 12px;font-size:19px;line-height:1.1;min-height:106px;border-radius:26px}
+  .home .tegels .keuze span{font-size:46px;line-height:1}
+  .home .tegels .keuze:nth-child(odd){transform:rotate(-1.2deg)}
+  .home .tegels .keuze:nth-child(even){transform:rotate(1.2deg)}
+  .home .tegels .keuze:active{transform:scale(.95)}
+  #hKlok{background:#E8891C}
+  .home{gap:16px}
+  .home .keuze{padding:18px 16px}
+  /* Beurten */
+  .beurt{display:none;position:sticky;top:0;z-index:5;justify-content:center;align-items:center;gap:8px;padding:8px 12px;background:#fbf8f3}
+  .beurt.open{display:flex}
+  .beurt span{padding:6px 16px;border-radius:999px;font-size:20px;font-weight:700;background:#ece7df;color:#8a8aa0;transition:transform .2s}
+  .beurt span.on{background:#22223a;color:#fff;transform:scale(1.06)}
+  .beurt span.on:after{content:" is aan de beurt";font-weight:500;font-size:15px}
+  /* Spelers kiezen, toevoegen en verwijderen */
+  .home .wie{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(100%,420px);margin:0}
+  .home .wie button{flex:0 0 auto;width:84px;border:0;border-radius:20px;padding:7px 4px 6px;background:#ece7df;color:#22223a;font-size:28px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.1);position:relative}
+  .home .wie button b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .home .wie button.on{background:#22223a;color:#fff}
+  .home .wie button.nieuw{background:#fff;color:#5d5d78;box-shadow:inset 0 0 0 3px #e4ddd2,0 4px 0 rgba(0,0,0,.06)}
+  .home .wie .kruis{position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;background:#d7141a;color:#fff;font-size:14px;line-height:26px;font-weight:700}
+  .wiehint{margin:-2px 0 0;font-size:15px;color:#5d5d78;min-height:20px}
+  .wiehint .linkje{font-size:15px;color:#5d5d78}
+  .home .tegels.leeg{opacity:.45}
+  .beurt{flex-wrap:wrap}
+  .beurt.veel span.on:after{content:" mag!"}
+  .dlg{position:fixed;inset:0;z-index:40;background:rgba(34,34,58,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+  .dlg[hidden]{display:none}
+  .dlgkaart{background:#fbf8f3;border-radius:26px;padding:18px;width:min(100%,380px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .dlgkaart h3{margin:0 0 12px;font-size:24px}
+  .dlginhoud{display:flex;flex-direction:column;gap:12px}
+  .dlginhoud input{font:inherit;font-size:24px;padding:10px 14px;border-radius:16px;border:3px solid #e4ddd2;text-align:center;width:100%;background:#fff;color:#22223a}
+  .dlginhoud input:focus{outline:none;border-color:#22223a}
+  .dieren{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .dieren button{border:0;background:#ece7df;border-radius:14px;font-size:26px;padding:6px 0;line-height:1.2}
+  .dieren button.on{background:#22223a}
+  .dlgrij{display:flex;gap:8px;justify-content:center}
+  .dlgrij .pill{flex:1}
+</style>
+</head>
+<body>
+<header>
+  <button class="pill" id="naarHome" style="font-size:15px;padding:6px 14px;margin-bottom:6px">◀ Start</button>
+  <h1>Alle kleuren 🌈</h1>
+  <nav class="tabs">
+    <button data-tab="kleuren" class="on"><span>🎨</span>Kleuren</button>
+    <button data-tab="verf"><span>🖌️</span>Verf</button>
+    <button data-tab="raad"><span>🎯</span>Raad</button>
+    <button data-tab="verzamel"><span>🧺</span>Verzamel</button>
+    <button data-tab="stop"><span>🛑</span>Stop!</button>
+    <button data-tab="kleurplaat"><span>🖍️</span>Kleurplaat</button>
+  </nav>
+</header>
+<div class="beurt" id="beurt"></div>
+<div class="home open" id="home">
+  <h2 class="klein">Wie speelt er?</h2>
+  <div class="wie" id="wie"></div>
+  <p class="wiehint"><span id="wieHint"></span> <button class="linkje" id="wieAan" type="button">✏️ Aanpassen</button></p>
+  <h2 class="klein">Wat gaan we spelen?</h2>
+  <div class="tegels">
+    <button class="keuze" id="hKleuren"><span>🎨</span>Kleuren</button>
+    <button class="keuze" id="hSommen"><span>🔢</span>Gekke Sommen</button>
+    <button class="keuze" id="hLezen"><span>📖</span>Leren lezen</button>
+    <button class="keuze" id="hKlok"><span>🕰️</span>Klok kijken</button>
+    <button class="keuze" id="hKoken"><span>🧁</span>Koken</button>
+    <button class="keuze" id="hVogels"><span>🦜</span>Vreemde Vogels</button>
+  </div>
+  <button class="pill" id="hOuders" aria-label="Voor ouders: speeltijd instellen" style="position:absolute;top:10px;right:10px;z-index:2;font-size:22px;line-height:1;padding:8px 12px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12),inset 0 0 0 2px #e4ddd2" onclick="window.Ouders&&window.Ouders.open()">⏱️<span data-ouders-rest style="font-size:14px"></span></button>
+  <div class="dlg" id="dlg" hidden><div class="dlgkaart" role="dialog" aria-modal="true" aria-labelledby="dlgTitel"><h3 id="dlgTitel"></h3><div class="dlginhoud" id="dlgInhoud"></div></div></div>
+</div>
+
+<!-- KLEUREN -->
+<section id="secKleuren" class="open">
+  <div class="kop">
+    <button class="pill" id="back" style="display:none;margin-bottom:8px">◀ Alle kleuren</button>
+    <h2 id="kTitel">Kies een kleur</h2>
+    <p id="kSub">Tik op een kleur om de naam te horen</p>
+  </div>
+  <div class="grid" id="kGrid"></div>
+</section>
+
+<!-- VERF -->
+<section id="secVerf">
+  <div class="chips" id="vKies">
+    <button data-v="meng" class="on">🖌️ Mengen</button>
+    <button data-v="maak">🎯 Maak de kleur</button>
+    <button data-v="wiel">🎡 Kleurenwiel</button>
+  </div>
+  <div class="blok" id="vMeng">
+    <h3 id="vTitel">Verf mengen 🖌️</h3>
+    <p class="uitleg">Doe tot vier scheppen verf in de kom. Dezelfde kleur mag vaker!</p>
+    <div class="doelrij" id="mDoel" style="display:none;flex-wrap:wrap;margin:0 0 14px">
+      <span>Maak:</span><i class="vb" id="mDoelVak"></i><b id="mDoelNaam"></b>
+      <button class="linkje" id="mHoor" aria-label="Nog een keer horen">🔊</button>
+      <span>⭐ <span id="mSter">0</span></span>
+      <span style="flex-basis:100%;text-align:center"><button class="pill" id="mHulp" style="font-size:16px;padding:6px 14px">💡 Help mij</button></span>
+      <span id="mRecept" style="flex-basis:100%;text-align:center;font-size:18px;min-height:26px"></span>
+    </div>
+    <div class="potten" id="potten"></div>
+    <div class="kom-wrap">
+      <div class="kom"><div class="basis" id="komBasis"></div><div class="swirl" id="swirl"></div></div>
+      <div class="druppels" id="druppels"></div>
+      <div class="uitkomst" id="uitkomst"></div>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="pill" id="terug">↩ Eén terug</button><button class="pill" id="leeg">🧽 Leegmaken</button></div>
+    </div>
+  </div>
+
+  <div class="blok" id="vWiel" style="display:none">
+    <h3>Het kleurenwiel 🎡</h3>
+    <p class="uitleg">Kies wat je wilt ontdekken en tik dan op een kleur</p>
+    <div class="modi" id="modi">
+      <button data-m="hoofd" class="on">⭐ Hoofdkleuren</button>
+      <button data-m="buren">🏠 Buren</button>
+      <button data-m="tegen">⚡ Tegenpolen</button>
+      <button data-m="drie">🔺 Drie vriendjes</button>
+      <button data-m="tint">🌓 Licht en donker</button>
+    </div>
+    <div class="wiel" id="wiel">
+      <svg id="lijnen" viewBox="0 0 100 100"></svg>
+      <div class="midden" id="midden"></div>
+    </div>
+    <div class="strook" id="strook" style="display:none"></div>
+    <p class="bron">Dit is het verf-kleurenwiel (rood, geel en blauw), zoals op <a href="https://www.w3schools.com/colors/colors_schemes.asp">w3schools</a>.</p>
+  </div>
+</section>
+
+<!-- RAAD -->
+<section id="secRaad">
+  <div class="chips" id="rChips"></div>
+  <p class="q">Waar is <b id="target"></b>?</p>
+  <div class="center"><button class="linkje" id="hear">🔊 Nog een keer horen</button></div>
+  <div class="opts" id="opts"></div>
+  <p class="score">⭐ <span id="stars">0</span></p>
+</section>
+
+<!-- VERZAMEL -->
+<section id="secVerzamel">
+  <div id="zKies">
+    <div class="kop"><h2>Verzamel alle tinten!</h2><p>Kies een kleur. Zoek dan alle tinten en stop ze in je mandje.</p></div>
+    <div class="grid" id="zGrid"></div>
+  </div>
+  <div id="zSpel" style="display:none">
+    <div class="kop">
+      <button class="pill" id="zTerug" style="margin-bottom:8px">◀ Andere kleur</button>
+      <h2 id="zTitel"></h2>
+      <p><button class="linkje" id="zHoor">🔊 Nog een keer horen</button></p>
+    </div>
+    <div class="mand" id="mand"></div>
+    <div class="veld" id="veld"></div>
+    <div class="klaar" id="klaar">
+      <div class="groot">🏆</div>
+      <button class="pill donker" id="zOpnieuw">Nog een keer</button>
+    </div>
+  </div>
+</section>
+
+<!-- STOP -->
+<section id="secStop">
+  <div class="kop"><h2>Stop op de goede kleur!</h2><p>Het vlak verandert langzaam. Druk op STOP als het de juiste kleur is.</p></div>
+  <div class="chips" id="sModus">
+    <button data-v="kleur" class="on">🌈 Kleur</button>
+    <button data-v="licht">🌓 Licht en donker</button>
+  </div>
+  <div class="chips" id="sTempo">
+    <button data-v="traag" class="on">🐢 Langzaam</button>
+    <button data-v="snel">🐇 Snel</button>
+  </div>
+  <div class="doelrij"><span>Zoek:</span><i class="vb" id="sDoelVak"></i><b id="sDoelNaam"></b><button class="linkje" id="sHoor" aria-label="Nog een keer horen">🔊</button></div>
+  <div class="stopvlak" id="sVlak"></div>
+  <button class="startknop" id="sStart">▶ Start</button>
+  <button class="stopknop" id="sStop" style="display:none">STOP</button>
+  <div id="sUitslag" style="display:none">
+    <div class="meter" id="sMeter"><span class="pin" id="pinDoel">🎯</span><span class="pin jij" id="pinJij">👆</span></div>
+    <div class="uitslag">
+      <div class="sterren" id="sSterren"></div>
+      <div class="woord" id="sWoord"></div>
+      <div class="vergelijk">
+        <div><i id="vJij"></i>Jij</div>
+        <div><i id="vDoel"></i>De kleur</div>
+      </div>
+      <button class="pill donker" id="sNogmaals" style="margin-top:16px">Nog een keer</button>
+    </div>
+  </div>
+</section>
+
+<div class="big" id="big">
+  <button class="round close" id="close" aria-label="Sluiten">✕</button>
+  <div class="emo" id="bEmo"></div>
+  <p class="nm" id="bNm"></p>
+  <p class="hint">Tik om nog eens te horen</p>
+  <div class="nav">
+    <button class="round" id="prev" aria-label="Vorige">◀</button>
+    <button class="round" id="next" aria-label="Volgende">▶</button>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+
+<script src="spelers.js"></script>
+<script src="clips-nl.js"></script>
+<script src="ouders.js"></script>
+<script>
+const FAMILIES = [{"kern": "#E32322", "naam": "Rood", "titel": "Tinten rood", "emo": "❤️", "kleuren": [["Koraalrood", "#FF6F61", "🪸"], ["Tomatenrood", "#E8301C", "🍅"], ["Aardbeirood", "#D9203F", "🍓"], ["Rood", "#FF0000", "🔴"], ["Kersenrood", "#B0061F", "🍒"], ["Brandweerrood", "#D7141A", "🚒"], ["Steenrood", "#A8442A", "🧱"], ["Robijnrood", "#A50F3C", "💍"], ["Bordeauxrood", "#6D0F1F", "🧣"]], "afleiders": ["Groen", "Blauw", "Geel", "Wit, grijs en zwart"], "verzamel": "alle tinten rood"}, {"kern": "#FF8000", "naam": "Oranje", "titel": "Tinten oranje", "emo": "🧡", "kleuren": [["Perzik", "#FFCFA8", "🍑"], ["Zalm", "#FA8072", "🐟"], ["Wortel", "#F2700F", "🥕"], ["Mandarijn", "#FFA62B", "🍊"], ["Oranje", "#FF8000", "🟠"], ["Pompoen", "#DE5F0A", "🎃"], ["Vossenoranje", "#B84E17", "🦊"], ["Koper", "#B87333", "🪙"]], "afleiders": ["Blauw", "Groen", "Paars"], "verzamel": "alle tinten oranje"}, {"kern": "#F2C200", "naam": "Geel", "titel": "Tinten geel", "emo": "💛", "kleuren": [["Vanille", "#F3E5AB", "🍦"], ["Botergeel", "#FFF1A1", "🧈"], ["Citroengeel", "#FFF44F", "🍋"], ["Bananengeel", "#FFE135", "🍌"], ["Geel", "#FFDD00", "🟡"], ["Zonnebloemgeel", "#FFC800", "🌻"], ["Honinggeel", "#EBA937", "🍯"], ["Goud", "#D4AF37", "🏆"], ["Mosterdgeel", "#D4A017", "🌭"]], "afleiders": ["Blauw", "Paars", "Rood"], "verzamel": "alle tinten geel"}, {"kern": "#2E9E3E", "naam": "Groen", "titel": "Tinten groen", "emo": "💚", "kleuren": [["Mintgroen", "#AAF0D1", "🌿"], ["Pistachegroen", "#93C572", "🥜"], ["Kiwigroen", "#8EE53F", "🥝"], ["Appelgroen", "#8DB600", "🍏"], ["Grasgroen", "#4CBB17", "🌱"], ["Kikkergroen", "#3CB043", "🐸"], ["Groen", "#00A000", "🟢"], ["Smaragdgroen", "#50C878", "❇️"], ["Jadegroen", "#00A86B", "🐢"], ["Olijfgroen", "#708238", "🫒"], ["Bosgroen", "#1E6B2E", "🌳"], ["Dennengroen", "#01563F", "🎄"]], "afleiders": ["Rood", "Roze", "Paars", "Oranje"], "verzamel": "alle tinten groen"}, {"kern": "#1F5FBF", "naam": "Blauw", "titel": "Tinten blauw", "emo": "💙", "kleuren": [["IJsblauw", "#DDF0F7", "🧊"], ["Lavendelblauw", "#CCCCFF", "🪻"], ["Poederblauw", "#C6E2E9", "☁️"], ["Babyblauw", "#9EC5F0", "🍼"], ["Lichtblauw", "#ADD8E6", "💧"], ["Hemelsblauw", "#5BB8E8", "🌤️"], ["Cyaan", "#00D7F0", "🫧"], ["Turquoise", "#40E0D0", "🐠"], ["Korenbloemblauw", "#6495ED", "🌼"], ["Grijsblauw", "#6E8DB5", "🕊️"], ["Azuurblauw", "#007FFF", "🌊"], ["Staalblauw", "#4682B4", "🔧"], ["Koningsblauw", "#4169E1", "👑"], ["Blauw", "#0000FF", "🔵"], ["Denimblauw", "#1560BD", "👖"], ["Saffierblauw", "#0F52BA", "💎"], ["Petrolblauw", "#00606B", "🦚"], ["Kobaltblauw", "#0047AB", "🏺"], ["Ultramarijn", "#2B2FB0", "🎨"], ["Delfts blauw", "#1F305E", "🫖"], ["Pruisisch blauw", "#003153", "🐋"], ["Marineblauw", "#000080", "⚓"], ["Nachtblauw", "#191970", "🌙"]], "afleiders": ["Rood", "Oranje", "Geel", "Bruin"], "verzamel": "alle tinten blauw"}, {"kern": "#800080", "naam": "Paars", "titel": "Tinten paars", "emo": "💜", "kleuren": [["Lila", "#DCB4E6", "🎀"], ["Lavendel", "#B57EDC", "🌸"], ["Amethist", "#9966CC", "🔮"], ["Violet", "#8F00FF", "🪀"], ["Druivenpaars", "#6F2DA8", "🍇"], ["Paars", "#800080", "🟣"], ["Pruimenpaars", "#8E4585", "🫐"], ["Indigo", "#4B0082", "🌌"], ["Auberginepaars", "#3D0734", "🍆"]], "afleiders": ["Geel", "Groen", "Oranje"], "verzamel": "alle tinten paars"}, {"kern": "#FF69B4", "naam": "Roze", "titel": "Tinten roze", "emo": "🩷", "kleuren": [["Lichtroze", "#FFE0E8", "🩰"], ["Roze", "#FFC0CB", "🩷"], ["Biggetjesroze", "#F4AAB9", "🐷"], ["Flamingoroze", "#FC8EAC", "🦩"], ["Zuurstokroze", "#FF69B4", "🍭"], ["Oudroze", "#C08081", "🌹"], ["Fuchsia", "#FF00FF", "🌺"], ["Magenta", "#CA1F7B", "🦄"], ["Framboosroze", "#E30B5C", "🧁"]], "afleiders": ["Groen", "Geel", "Blauw"], "verzamel": "alle tinten roze"}, {"kern": "#8B4513", "naam": "Bruin", "titel": "Tinten bruin", "emo": "🤎", "kleuren": [["Beige", "#F5E6C8", "🐚"], ["Zandkleur", "#C2B280", "🏖️"], ["Karamel", "#C68E17", "🍮"], ["Hazelnoot", "#A67B5B", "🌰"], ["Houtbruin", "#966F33", "🪵"], ["Bruin", "#8B4513", "🟤"], ["Berenbruin", "#7B4B2A", "🧸"], ["Koffiebruin", "#6F4E37", "☕"], ["Chocoladebruin", "#4A2511", "🍫"]], "afleiders": ["Blauw", "Paars", "Roze"], "verzamel": "alle tinten bruin"}, {"kern": "#8A8A8A", "naam": "Wit, grijs en zwart", "titel": "Wit, grijs en zwart", "emo": "🤍", "kleuren": [["Wit", "#FFFFFF", "🤍"], ["Sneeuwwit", "#FBFCFF", "❄️"], ["Crème", "#FFFDD0", "🥛"], ["Zilver", "#C0C0C0", "🥄"], ["Lichtgrijs", "#D3D3D3", "🌫️"], ["Muisgrijs", "#A0A0A0", "🐭"], ["Grijs", "#808080", "🩶"], ["Olifantgrijs", "#6E6E6E", "🐘"], ["Antraciet", "#383E42", "🪨"], ["Zwart", "#000000", "🐈‍⬛"]], "afleiders": ["Rood", "Geel", "Groen", "Oranje"], "verzamel": "alle kleuren wit, grijs en zwart"}];
+const POTTEN = [{"k": "R", "naam": "Rood", "hex": "#E32322"}, {"k": "Y", "naam": "Geel", "hex": "#FFE600"}, {"k": "B", "naam": "Blauw", "hex": "#1F5FBF"}, {"k": "W", "naam": "Wit", "hex": "#FFFFFF"}, {"k": "K", "naam": "Zwart", "hex": "#111111"}];
+const WIEL = [{"naam": "Geel", "hex": "#F4E500", "soort": "hoofd", "van": [], "zin": {"hoofd": "Geel is een hoofdkleur. Die kun je niet mengen!", "buren": "De buren van geel zijn geelgroen en geeloranje.", "tegen": "De tegenpool van geel is paars.", "drie": "Geel, rood en blauw zijn drie vriendjes.", "tint": "Met wit wordt geel lichter, met zwart donkerder."}}, {"naam": "Geeloranje", "hex": "#FDC60B", "soort": "tussen", "van": ["Geel", "Oranje"], "zin": {"hoofd": "Geeloranje maak je van geel en oranje.", "buren": "De buren van geeloranje zijn geel en oranje.", "tegen": "De tegenpool van geeloranje is blauwpaars.", "drie": "Geeloranje, roodpaars en blauwgroen zijn drie vriendjes.", "tint": "Met wit wordt geeloranje lichter, met zwart donkerder."}}, {"naam": "Oranje", "hex": "#F18E1C", "soort": "meng", "van": ["Rood", "Geel"], "zin": {"hoofd": "Oranje maak je van rood en geel.", "buren": "De buren van oranje zijn geeloranje en roodoranje.", "tegen": "De tegenpool van oranje is blauw.", "drie": "Oranje, paars en groen zijn drie vriendjes.", "tint": "Met wit wordt oranje lichter, met zwart donkerder."}}, {"naam": "Roodoranje", "hex": "#EA621F", "soort": "tussen", "van": ["Rood", "Oranje"], "zin": {"hoofd": "Roodoranje maak je van rood en oranje.", "buren": "De buren van roodoranje zijn oranje en rood.", "tegen": "De tegenpool van roodoranje is blauwgroen.", "drie": "Roodoranje, blauwpaars en geelgroen zijn drie vriendjes.", "tint": "Met wit wordt roodoranje lichter, met zwart donkerder."}}, {"naam": "Rood", "hex": "#E32322", "soort": "hoofd", "van": [], "zin": {"hoofd": "Rood is een hoofdkleur. Die kun je niet mengen!", "buren": "De buren van rood zijn roodoranje en roodpaars.", "tegen": "De tegenpool van rood is groen.", "drie": "Rood, blauw en geel zijn drie vriendjes.", "tint": "Met wit wordt rood lichter, met zwart donkerder."}}, {"naam": "Roodpaars", "hex": "#C4037D", "soort": "tussen", "van": ["Rood", "Paars"], "zin": {"hoofd": "Roodpaars maak je van rood en paars.", "buren": "De buren van roodpaars zijn rood en paars.", "tegen": "De tegenpool van roodpaars is geelgroen.", "drie": "Roodpaars, blauwgroen en geeloranje zijn drie vriendjes.", "tint": "Met wit wordt roodpaars lichter, met zwart donkerder."}}, {"naam": "Paars", "hex": "#6D398B", "soort": "meng", "van": ["Rood", "Blauw"], "zin": {"hoofd": "Paars maak je van rood en blauw.", "buren": "De buren van paars zijn roodpaars en blauwpaars.", "tegen": "De tegenpool van paars is geel.", "drie": "Paars, groen en oranje zijn drie vriendjes.", "tint": "Met wit wordt paars lichter, met zwart donkerder."}}, {"naam": "Blauwpaars", "hex": "#444E99", "soort": "tussen", "van": ["Blauw", "Paars"], "zin": {"hoofd": "Blauwpaars maak je van blauw en paars.", "buren": "De buren van blauwpaars zijn paars en blauw.", "tegen": "De tegenpool van blauwpaars is geeloranje.", "drie": "Blauwpaars, geelgroen en roodoranje zijn drie vriendjes.", "tint": "Met wit wordt blauwpaars lichter, met zwart donkerder."}}, {"naam": "Blauw", "hex": "#2A71B0", "soort": "hoofd", "van": [], "zin": {"hoofd": "Blauw is een hoofdkleur. Die kun je niet mengen!", "buren": "De buren van blauw zijn blauwpaars en blauwgroen.", "tegen": "De tegenpool van blauw is oranje.", "drie": "Blauw, geel en rood zijn drie vriendjes.", "tint": "Met wit wordt blauw lichter, met zwart donkerder."}}, {"naam": "Blauwgroen", "hex": "#0696BB", "soort": "tussen", "van": ["Blauw", "Groen"], "zin": {"hoofd": "Blauwgroen maak je van blauw en groen.", "buren": "De buren van blauwgroen zijn blauw en groen.", "tegen": "De tegenpool van blauwgroen is roodoranje.", "drie": "Blauwgroen, geeloranje en roodpaars zijn drie vriendjes.", "tint": "Met wit wordt blauwgroen lichter, met zwart donkerder."}}, {"naam": "Groen", "hex": "#008E5B", "soort": "meng", "van": ["Geel", "Blauw"], "zin": {"hoofd": "Groen maak je van geel en blauw.", "buren": "De buren van groen zijn blauwgroen en geelgroen.", "tegen": "De tegenpool van groen is rood.", "drie": "Groen, oranje en paars zijn drie vriendjes.", "tint": "Met wit wordt groen lichter, met zwart donkerder."}}, {"naam": "Geelgroen", "hex": "#8CBB26", "soort": "tussen", "van": ["Geel", "Groen"], "zin": {"hoofd": "Geelgroen maak je van geel en groen.", "buren": "De buren van geelgroen zijn groen en geel.", "tegen": "De tegenpool van geelgroen is roodpaars.", "drie": "Geelgroen, roodoranje en blauwpaars zijn drie vriendjes.", "tint": "Met wit wordt geelgroen lichter, met zwart donkerder."}}];
+const MODI = {"hoofd": {"titel": "Hoofdkleuren", "tekst": "Rood, geel en blauw zijn de hoofdkleuren. Daarmee meng je alle andere kleuren!"}, "buren": {"titel": "Buren", "tekst": "Buren wonen naast elkaar op het wiel. Samen zijn ze rustig en mooi."}, "tegen": {"titel": "Tegenpolen", "tekst": "Tegenpolen staan precies tegenover elkaar. Samen knallen ze eruit!"}, "drie": {"titel": "Drie vriendjes", "tekst": "Drie vriendjes staan in een driehoek op het wiel."}, "tint": {"titel": "Licht en donker", "tekst": "Doe wit bij een kleur, dan wordt hij lichter. Doe zwart erbij, dan wordt hij donkerder."}};
+// alle stemfragmenten staan in clips-nl.js; dit is alleen nog een lege reserve
+const CLIPS = {};
+
+const $=id=>document.getElementById(id);
+const schud=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function tekstKleur(hex){
+  const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
+  return (0.299*r+0.587*g+0.114*b)>150?"#22223a":"#ffffff";
+}
+
+// ---------- Geluid ----------
+try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+const speler=new Audio(); speler.preload="auto";
+function zeg(key,ketting=false){
+  if(!ketting) speler.onended=null;
+  const d=(window.CLIPS_NL&&window.CLIPS_NL[key])||CLIPS[key]; if(!d)return;
+  try{
+    speler.pause();
+    speler.src="data:audio/mpeg;base64,"+d;
+    speler.currentTime=0;
+    const p=speler.play(); if(p&&p.catch)p.catch(()=>{});
+  }catch(e){}
+}
+function flits(t){
+  const f=$("flash"); f.textContent=t; f.classList.add("show");
+  setTimeout(()=>f.classList.remove("show"),900);
+}
+function wiebel(el){ el.classList.remove("wiggle"); void el.offsetWidth; el.classList.add("wiggle"); }
+
+const ALLE=FAMILIES.flatMap(f=>f.kleuren);
+
+function maakKaart([nm,hex,emo],metEmoji=true,metNaam=true){
+  const b=document.createElement("button");
+  b.className="card";
+  b.style.background=hex;
+  b.style.color=tekstKleur(hex);
+  b.innerHTML=(metEmoji?`<span class="emo">${emo}</span>`:"")+(metNaam?`<span class="nm${nm.length>14?" lang":""}">${nm}</span>`:"");
+  return b;
+}
+function famKaart(f,klik){
+  const b=document.createElement("button");
+  b.className="card fam";
+  b.style.background=`linear-gradient(135deg,${f.kleuren.map(k=>k[1]).join(",")})`;
+  b.innerHTML=`<span class="emo">${f.emo}</span><span class="nm">${f.naam}</span><span class="cnt">${f.kleuren.length} tinten</span>`;
+  b.onclick=klik;
+  return b;
+}
+
+// ---------- Tabs ----------
+const tabs=document.querySelectorAll(".tabs button");
+const secties={kleuren:$("secKleuren"),verf:$("secVerf"),raad:$("secRaad"),verzamel:$("secVerzamel"),stop:$("secStop")};
+function naarTab(t){
+  if(t==="kleurplaat"){ location.href="kleurplaat.html"; return; }
+  tabs.forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  Object.entries(secties).forEach(([k,s])=>s.classList.toggle("open",k===t));
+  stopAnimatie();
+  $("beurt").classList.toggle("open",t==="raad"||t==="verzamel"||t==="stop"||(t==="verf"&&vModus==="maak"));
+  if(t==="raad") nieuweVraag();
+  if(t==="stop") nieuweRonde();
+  scrollTo(0,0);
+}
+tabs.forEach(b=>b.onclick=()=>naarTab(b.dataset.tab));
+
+// ---------- Kleuren bekijken ----------
+let lijst=ALLE;
+function toonStart(){
+  $("kTitel").textContent="Kies een kleur";
+  $("kSub").textContent="Tik op een kleur om alle tinten te zien";
+  $("back").style.display="none";
+  const g=$("kGrid"); g.innerHTML="";
+  g.className="rijen";
+  FAMILIES.forEach(f=>{
+    const b=document.createElement("button");
+    b.className="rij";
+    b.innerHTML=`<span class="re">${f.emo}</span><span class="rn">${f.naam}</span><span class="stippen">${f.kleuren.map(k=>`<i style="background:${k[1]}"></i>`).join("")}</span>`;
+    b.onclick=()=>{ zeg("n|"+f.naam); toonFamilie(f); };
+    g.appendChild(b);
+  });
+}
+function toonFamilie(f){
+  lijst=f.kleuren;
+  $("kTitel").textContent=f.titel+" "+f.emo;
+  $("kSub").textContent="Tik op een kleur om de naam te horen";
+  $("back").style.display="";
+  const g=$("kGrid"); g.innerHTML=""; g.className="grid";
+  f.kleuren.forEach((k,i)=>{ const c=maakKaart(k); c.onclick=()=>open(i); g.appendChild(c); });
+  scrollTo(0,0);
+}
+$("back").onclick=toonStart;
+
+const big=$("big"); let cur=0;
+function toon(i){
+  cur=(i+lijst.length)%lijst.length;
+  const [nm,hex,emo]=lijst[cur];
+  big.style.background=hex; big.style.color=tekstKleur(hex);
+  $("bEmo").textContent=emo; $("bNm").textContent=nm;
+  zeg("n|"+nm);
+}
+function open(i){ big.classList.add("open"); toon(i); }
+$("close").onclick=e=>{e.stopPropagation();big.classList.remove("open");};
+$("prev").onclick=e=>{e.stopPropagation();toon(cur-1);};
+$("next").onclick=e=>{e.stopPropagation();toon(cur+1);};
+big.onclick=()=>zeg("n|"+lijst[cur][0]);
+let sx=null;
+big.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+big.addEventListener("touchend",e=>{
+  if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; sx=null;
+  if(Math.abs(dx)>60) toon(cur+(dx<0?1:-1));
+});
+document.addEventListener("keydown",e=>{
+  if(!big.classList.contains("open"))return;
+  if(e.key==="ArrowRight")toon(cur+1);
+  if(e.key==="ArrowLeft")toon(cur-1);
+  if(e.key==="Escape")big.classList.remove("open");
+});
+
+// ---------- Raad de kleur (zonder plaatjes) ----------
+let raadFam=null, doel=null, sterren=0;
+function bouwChips(){
+  const c=$("rChips"); c.innerHTML="";
+  const opties=[{naam:"Alles",emo:"🌈",f:null},...FAMILIES.map(f=>({naam:f.naam,emo:f.emo,f}))];
+  opties.forEach(o=>{
+    const b=document.createElement("button");
+    b.textContent=o.emo; b.title=o.naam; b.setAttribute("aria-label",o.naam);
+    if(o.f===raadFam) b.classList.add("on");
+    b.onclick=()=>{ raadFam=o.f; bouwChips(); nieuweVraag(); };
+    c.appendChild(b);
+  });
+}
+function kiesDrie(){
+  if(raadFam) return schud(raadFam.kleuren).slice(0,3);
+  return schud(FAMILIES).slice(0,3).map(f=>f.kleuren[Math.floor(Math.random()*f.kleuren.length)]);
+}
+function nieuweVraag(){
+  const drie=kiesDrie();
+  doel=drie[Math.floor(Math.random()*3)];
+  $("target").textContent=doel[0];
+  const o=$("opts"); o.innerHTML="";
+  drie.forEach(k=>{
+    const c=maakKaart(k,false,false);
+    c.onclick=()=>{
+      if(k===doel){
+        sterren++; $("stars").textContent=sterren;
+        flits("🎉"); zeg("g|"+k[0]);
+        setTimeout(()=>{ wissel(); if(secties.raad.classList.contains("open")) nieuweVraag(); },1800);
+      }else{ wiebel(c); zeg("f|"+k[0]); }
+    };
+    o.appendChild(c);
+  });
+  zeg("q|"+doel[0]);
+}
+$("hear").onclick=()=>zeg("q|"+doel[0]);
+
+// ---------- Verzamel ----------
+let zFam=null, zNodig=0, zHeb=0;
+function bouwZKies(){
+  const g=$("zGrid"); g.innerHTML="";
+  FAMILIES.forEach(f=>{
+    const b=document.createElement("button");
+    b.className="mandkaart";
+    b.style.setProperty("--c", f.kern);
+    b.innerHTML=`<span class="me">🧺</span><span class="mn">${f.naam}</span><span class="mc">${"<i></i>".repeat(5)}</span>`;
+    b.onclick=()=>startVerzamel(f);
+    g.appendChild(b);
+  });
+}
+function startVerzamel(f){
+  zFam=f; zNodig=f.kleuren.length; zHeb=0;
+  $("zKies").style.display="none"; $("zSpel").style.display="";
+  $("klaar").classList.remove("open");
+  $("zTitel").textContent=`Verzamel ${f.verzamel} ${f.emo}`;
+  const mand=$("mand"); mand.innerHTML="";
+  for(let i=0;i<zNodig;i++){ const s=document.createElement("div"); s.className="slot"; mand.appendChild(s); }
+  // Afleiders uit kleurfamilies die duidelijk anders zijn
+  const andere=FAMILIES.filter(x=>f.afleiders.includes(x.naam)).flatMap(x=>x.kleuren);
+  const aantal=Math.min(8,Math.max(4,Math.round(zNodig*0.5)));
+  const stukken=schud([...f.kleuren.map(k=>({k,goed:true})),...schud(andere).slice(0,aantal).map(k=>({k,goed:false}))]);
+  const veld=$("veld"); veld.innerHTML="";
+  stukken.forEach(({k,goed})=>{
+    const b=document.createElement("button");
+    b.className="bol"; b.style.background=k[1]; b.setAttribute("aria-label","kleur");
+    b.onclick=()=>{
+      if(goed){
+        zeg("n|"+k[0]);
+        b.classList.add("weg");
+        const s=mand.children[zHeb]; s.classList.add("vol"); s.style.background=k[1];
+        zHeb++; if(zHeb<zNodig) wissel();
+        if(zHeb===zNodig){
+          setTimeout(()=>{ flits("🏆"); zeg("h|"+f.naam); $("klaar").classList.add("open"); },700);
+        }
+      }else{ wiebel(b); zeg("x|"+k[0]); }
+    };
+    veld.appendChild(b);
+  });
+  scrollTo(0,0);
+  zeg("v|"+f.naam);
+}
+$("zTerug").onclick=()=>{ $("zSpel").style.display="none"; $("zKies").style.display=""; };
+$("zOpnieuw").onclick=()=>startVerzamel(zFam);
+$("zHoor").onclick=()=>zeg("v|"+zFam.naam);
+
+// ---------- Verf mengen ----------
+// RYB-verfmodel (Gossett & Chen): verhoudingen rood/geel/blauw -> kleur, daarna wit en zwart erdoor
+const MAX_SCHEP=4;
+let inKom=[];
+const RYB_HOEK={"000":[1,1,1],"100":[1,0,0],"010":[1,1,0],"001":[.1,.33,.8],"110":[1,.5,0],"101":[.5,0,.5],"011":[0,.66,.2],"111":[.2,.094,0]};
+function ryb2rgb(r,y,b){
+  const out=[0,0,0];
+  for(const R of [0,1])for(const Y of [0,1])for(const B of [0,1]){
+    const w=(R?r:1-r)*(Y?y:1-y)*(B?b:1-b), c=RYB_HOEK[""+R+Y+B];
+    for(let i=0;i<3;i++) out[i]+=w*c[i];
+  }
+  return out.map(v=>v*255);
+}
+function mengVerf(lijstKleuren){
+  const n={R:0,Y:0,B:0,W:0,K:0}; lijstKleuren.forEach(k=>n[k]++);
+  const c=n.R+n.Y+n.B, mx=Math.max(n.R,n.Y,n.B);
+  const delen=[];
+  if(c) delen.push([ryb2rgb(n.R/mx,n.Y/mx,n.B/mx),c]);
+  if(n.W) delen.push([[255,255,255],n.W]);
+  if(n.K) delen.push([[17,17,17],n.K*3]);   // zwart is sterk in verf
+  const tot=delen.reduce((s,d)=>s+d[1],0);
+  // mengen in lineair licht: wit maakt zo echt lichter (rood + wit = roze)
+  const lin=v=>Math.pow(v/255,2.2), srgb=v=>255*Math.pow(v,1/2.2);
+  return [0,1,2].map(i=>srgb(delen.reduce((s,[kl,g])=>s+lin(kl[i])*g,0)/tot));
+}
+let NAMEN=null;
+function dichtstbijzijndeNaam(rgb){
+  if(!NAMEN) NAMEN=[...ALLE.map(k=>[k[0],k[1]]),...WIEL.map(w=>[w.naam,w.hex])].map(([nm,hx])=>[nm,rgb2lab(hex2rgb(hx))]);
+  const lab=rgb2lab(rgb); let best=null,bd=1e9;
+  NAMEN.forEach(([nm,l])=>{const d=deltaE(lab,l); if(d<bd){bd=d;best=nm;}});
+  return best;
+}
+function zegReeks(keys){
+  const rest=keys.slice(1);
+  speler.onended = rest.length ? ()=>{ speler.onended=null; zegReeks(rest); } : null;
+  zeg(keys[0],true);
+}
+function bouwPotten(){
+  const p=$("potten");
+  POTTEN.forEach(pt=>{
+    const b=document.createElement("button");
+    b.className="pot";
+    b.innerHTML=`<div class="verf" style="background:${pt.hex}"></div>${pt.naam}`;
+    b.onclick=()=>voegToe(pt,b);
+    p.appendChild(b);
+  });
+}
+function voegToe(pt,knop){
+  if(inKom.length>=MAX_SCHEP){ wiebel(knop); wiebel($("leeg")); return; }
+  inKom.push(pt.k);
+  const nieuw=POTTEN.find(x=>x.k===pt.k).hex;
+  const sw=$("swirl");
+  const oud=getComputedStyle($("komBasis")).backgroundColor;
+  sw.style.background=`conic-gradient(${nieuw} 0 25%, ${oud} 25% 50%, ${nieuw} 50% 75%, ${oud} 75% 100%)`;
+  sw.classList.remove("draai"); void sw.offsetWidth; sw.classList.add("draai");
+  toonKom(vModus!=="maak"); if(vModus==="maak") controleer();
+}
+function toonKom(praat){
+  const basis=$("komBasis");
+  if(!inKom.length){ basis.style.background="transparent"; $("druppels").innerHTML=""; $("uitkomst").textContent=""; return; }
+  const rgb=mengVerf(inKom);
+  const naam = new Set(inKom).size===1 ? POTTEN.find(x=>x.k===inKom[0]).naam : dichtstbijzijndeNaam(rgb);
+  const zelfde = new Set(inKom).size===1;
+  basis.style.background=rgb2css(rgb);
+  $("druppels").innerHTML=inKom.map(k=>`<i style="background:${POTTEN.find(x=>x.k===k).hex}"></i>`).join(" + ")
+    + `<span style="margin-left:6px;color:#8a8aa0">${inKom.length}/${MAX_SCHEP}</span>`;
+  $("uitkomst").textContent = zelfde ? naam : "≈ "+naam;
+  if(praat) zegReeks(zelfde ? ["n|"+naam] : ["z|wordt","n|"+naam]);
+}
+$("leeg").onclick=()=>{ inKom=[]; toonKom(false); };
+$("terug").onclick=()=>{ inKom.pop(); toonKom(inKom.length>0); };
+
+// ---------- Kleurenwiel ----------
+let modus="hoofd", gekozen=null;
+const vakken=[];
+function bouwWiel(){
+  const w=$("wiel");
+  WIEL.forEach((c,i)=>{
+    const a=(i*30-90)*Math.PI/180;
+    const b=document.createElement("button");
+    b.className="vak"+(c.soort==="hoofd"?" hoofd":"");
+    b.style.left=(50+39*Math.cos(a))+"%"; b.style.top=(50+39*Math.sin(a))+"%";
+    b.style.background=c.hex; b.setAttribute("aria-label",c.naam);
+    b.onclick=()=>kiesVak(i);
+    w.appendChild(b); vakken.push(b);
+  });
+  document.querySelectorAll("#modi button").forEach(b=>b.onclick=()=>{
+    modus=b.dataset.m; gekozen=null;
+    document.querySelectorAll("#modi button").forEach(x=>x.classList.toggle("on",x===b));
+    tekenWiel(); zeg("u|"+modus);
+  });
+  tekenWiel();
+}
+function verwant(i){
+  const n=12;
+  if(modus==="buren") return [(i+n-1)%n,(i+1)%n];
+  if(modus==="tegen") return [(i+6)%n];
+  if(modus==="drie") return [(i+4)%n,(i+8)%n];
+  if(modus==="hoofd") return WIEL[i].van.map(nm=>WIEL.findIndex(c=>c.naam===nm));
+  return [];
+}
+function tekenWiel(){
+  const rel=gekozen===null?[]:verwant(gekozen);
+  vakken.forEach((v,i)=>{
+    v.classList.toggle("sel",i===gekozen);
+    v.classList.toggle("rel",rel.includes(i));
+    const dim = gekozen!==null && i!==gekozen && !rel.includes(i);
+    v.classList.toggle("dim",dim);
+    v.innerHTML = (modus==="hoofd" && WIEL[i].soort==="hoofd") ? '<span class="ster">★</span>' : "";
+  });
+  // lijntjes
+  const svg=$("lijnen"); svg.innerHTML="";
+  if(gekozen!==null && rel.length && modus!=="buren"){
+    const pt=i=>{const a=(i*30-90)*Math.PI/180;return [50+39*Math.cos(a),50+39*Math.sin(a)]};
+    const pts=[gekozen,...rel].map(pt);
+    const d=(modus==="drie"?[...pts,pts[0]]:pts).map((p,j)=>(j?"L":"M")+p[0]+" "+p[1]).join(" ");
+    svg.innerHTML=`<path d="${d}" fill="none" stroke="#22223a" stroke-width="0.8" stroke-dasharray="2 1.5" stroke-linecap="round"/>`;
+  }
+  // midden + strook
+  const m=MODI[modus];
+  const mid=$("midden");
+  if(gekozen===null){ mid.innerHTML=`<b>${m.titel}</b>${m.tekst}`; }
+  else { mid.innerHTML=`<b>${WIEL[gekozen].naam}</b>${WIEL[gekozen].zin[modus]}`; }
+  const s=$("strook");
+  if(modus==="tint" && gekozen!==null){
+    const hex=WIEL[gekozen].hex;
+    const stappen=[0.75,0.5,0.25,0,-0.25,-0.5,-0.7];
+    s.innerHTML=stappen.map(t=>`<div style="background:${meng(hex,t)}"></div>`).join("");
+    s.style.display="flex";
+  } else s.style.display="none";
+}
+function meng(hex,t){ // t>0: wit erbij, t<0: zwart erbij
+  const n=parseInt(hex.slice(1),16); let c=[n>>16,n>>8&255,n&255];
+  c=c.map(v=>Math.round(t>=0? v+(255-v)*t : v*(1+t)));
+  return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("");
+}
+function kiesVak(i){
+  gekozen=i; tekenWiel();
+  zeg(modus==="tint" ? "n|"+WIEL[i].naam : modus+"|"+WIEL[i].naam);
+}
+
+// ---------- Stop-spel ----------
+const hex2rgb=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255]};
+const rgb2css=c=>`rgb(${c.map(Math.round).join(",")})`;
+function rgb2hsl([r,g,b]){
+  r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+    h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60;}
+  return [h,s,l];
+}
+function hsl2rgb(h,s,l){
+  h=((h%360)+360)%360;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+  const [r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
+  return [(r+m)*255,(g+m)*255,(b+m)*255];
+}
+function rgb2lab(c){
+  const lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+  const [r,g,b]=c.map(lin);
+  const X=(r*.4124+g*.3576+b*.1805)/.95047,Y=r*.2126+g*.7152+b*.0722,Z=(r*.0193+g*.1192+b*.9505)/1.08883;
+  const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+  return [116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))];
+}
+// CIEDE2000: hoe groot het kleurverschil is zoals ogen het zien (0 = gelijk, ~2 = net zichtbaar)
+function deltaE([L1,a1,b1],[L2,a2,b2]){
+  const rad=Math.PI/180,deg=180/Math.PI;
+  const C1=Math.hypot(a1,b1),C2=Math.hypot(a2,b2),Cm=(C1+C2)/2;
+  const G=.5*(1-Math.sqrt(Math.pow(Cm,7)/(Math.pow(Cm,7)+Math.pow(25,7))));
+  const a1p=a1*(1+G),a2p=a2*(1+G),C1p=Math.hypot(a1p,b1),C2p=Math.hypot(a2p,b2);
+  const h=(b,a)=>{if(!a&&!b)return 0;const v=Math.atan2(b,a)*deg;return v<0?v+360:v};
+  const h1p=h(b1,a1p),h2p=h(b2,a2p);
+  const dL=L2-L1,dC=C2p-C1p;
+  let dh=0;if(C1p*C2p){dh=h2p-h1p;if(dh>180)dh-=360;else if(dh<-180)dh+=360;}
+  const dH=2*Math.sqrt(C1p*C2p)*Math.sin(dh/2*rad);
+  const Lm=(L1+L2)/2,Cmp=(C1p+C2p)/2;
+  let hm=h1p+h2p;if(C1p*C2p){hm=Math.abs(h1p-h2p)>180?(h1p+h2p<360?(h1p+h2p+360)/2:(h1p+h2p-360)/2):(h1p+h2p)/2;}
+  const T=1-.17*Math.cos((hm-30)*rad)+.24*Math.cos(2*hm*rad)+.32*Math.cos((3*hm+6)*rad)-.2*Math.cos((4*hm-63)*rad);
+  const SL=1+.015*Math.pow(Lm-50,2)/Math.sqrt(20+Math.pow(Lm-50,2)),SC=1+.045*Cmp,SH=1+.015*Cmp*T;
+  const RT=-2*Math.sqrt(Math.pow(Cmp,7)/(Math.pow(Cmp,7)+Math.pow(25,7)))*Math.sin(60*Math.exp(-Math.pow((hm-275)/25,2))*rad);
+  return Math.sqrt(Math.pow(dL/SL,2)+Math.pow(dC/SC,2)+Math.pow(dH/SH,2)+RT*(dC/SC)*(dH/SH));
+}
+
+let sModus="kleur", sTempo="traag", sDoel=null, sHSL=null, sAnim=null, sT0=0, sStartWaarde=0, sRichting=1, sHuidig=null, sWaarde=0;
+const L_MIN=.1, L_MAX=.95;
+const sPools={
+  kleur: ALLE.filter(k=>{const [h,s,l]=rgb2hsl(hex2rgb(k[1]));return s>=.4&&l>=.25&&l<=.8}),
+  licht: ALLE.filter(k=>{const [h,s,l]=rgb2hsl(hex2rgb(k[1]));return s>=.15&&l>=.2&&l<=.85})
+};
+function kleurBij(w){ // w = tint (kleur-modus) of lichtheid (licht-modus)
+  return sModus==="kleur" ? hsl2rgb(w,sHSL[1],sHSL[2]) : hsl2rgb(sHSL[0],sHSL[1],w);
+}
+function stopAnimatie(){ if(sAnim){cancelAnimationFrame(sAnim);sAnim=null;} }
+function nieuweRonde(){
+  stopAnimatie();
+  if(sGespeeld){ sGespeeld=false; wissel(); }
+  const pool=sPools[sModus];
+  let k; do{ k=pool[Math.floor(Math.random()*pool.length)]; }while(pool.length>1 && k===sDoel);
+  sDoel=k; sHSL=rgb2hsl(hex2rgb(k[1]));
+  $("sDoelVak").style.background=k[1]; $("sDoelNaam").textContent=k[0];
+  if(sModus==="kleur"){ sStartWaarde=sHSL[0]+150+Math.random()*60; sRichting=Math.random()<.5?1:-1; }
+  else { sStartWaarde = sHSL[2]>.5 ? L_MIN : L_MAX; sRichting = sHSL[2]>.5 ? 1 : -1; }
+  sWaarde=sStartWaarde;
+  $("sVlak").style.background=rgb2css(kleurBij(sStartWaarde));
+  $("sStart").style.display=""; $("sStop").style.display="none"; $("sUitslag").style.display="none";
+  zeg("s|"+k[0]);
+}
+function sLoop(now){
+  const t=(now-sT0)/1000;
+  if(sModus==="kleur"){
+    const v=sTempo==="traag"?24:42;
+    sWaarde=sStartWaarde+sRichting*v*t;
+  }else{
+    const v=sTempo==="traag"?.07:.13, bereik=L_MAX-L_MIN;
+    // heen en weer tussen donker en licht
+    let p=((sStartWaarde-L_MIN)/bereik)+sRichting*v*t/bereik;
+    p=((p%2)+2)%2; if(p>1)p=2-p;
+    sWaarde=L_MIN+p*bereik;
+  }
+  sHuidig=kleurBij(sWaarde);
+  $("sVlak").style.background=rgb2css(sHuidig);
+  sAnim=requestAnimationFrame(sLoop);
+}
+$("sStart").onclick=()=>{
+  $("sStart").style.display="none"; $("sStop").style.display="";
+  sT0=performance.now(); sAnim=requestAnimationFrame(sLoop);
+};
+$("sStop").onclick=()=>{
+  if(!sAnim)return; stopAnimatie(); sGespeeld=true;
+  $("sStop").style.display="none";
+  const doelRGB=hex2rgb(sDoel[1]);
+  const d=deltaE(rgb2lab(sHuidig),rgb2lab(doelRGB));
+  const ster= d<=6?3 : d<=14?2 : d<=26?1 : 0;
+  $("sSterren").textContent="⭐".repeat(ster)+"☆".repeat(3-ster);
+  $("sWoord").textContent=["Nog een keer proberen!","Bijna!","Goed zo! Heel dichtbij!","Super! Precies goed!"][ster];
+  $("vJij").style.background=rgb2css(sHuidig); $("vDoel").style.background=sDoel[1];
+  // Meter: het doel staat in het midden (kleur) of op zijn plek tussen donker en licht
+  const m=$("sMeter");
+  let posDoel,posJij;
+  if(sModus==="kleur"){
+    const stops=[];for(let i=0;i<=12;i++)stops.push(rgb2css(hsl2rgb(sHSL[0]-180+i*30,sHSL[1],sHSL[2])));
+    m.style.background=`linear-gradient(90deg,${stops.join(",")})`;
+    const verschil=((sWaarde-sHSL[0])%360+540)%360-180; // -180..180
+    posDoel=50; posJij=50+verschil/360*100;
+  }else{
+    const stops=[];for(let i=0;i<=8;i++)stops.push(rgb2css(hsl2rgb(sHSL[0],sHSL[1],L_MIN+i*(L_MAX-L_MIN)/8)));
+    m.style.background=`linear-gradient(90deg,${stops.join(",")})`;
+    posDoel=(sHSL[2]-L_MIN)/(L_MAX-L_MIN)*100; posJij=(sWaarde-L_MIN)/(L_MAX-L_MIN)*100;
+  }
+  $("pinDoel").style.left=posDoel+"%"; $("pinJij").style.left=Math.max(0,Math.min(100,posJij))+"%";
+  $("sUitslag").style.display="";
+  try{ $("sMeter").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){}
+  if(ster===3) flits("🌟");
+  zeg("r|"+ster);
+};
+$("sNogmaals").onclick=nieuweRonde;
+$("sHoor").onclick=()=>zeg("s|"+sDoel[0]);
+function kiesChip(groep,cb){
+  $(groep).querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    $(groep).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    cb(b.dataset.v); nieuweRonde();
+  });
+}
+kiesChip("sModus",v=>sModus=v);
+kiesChip("sTempo",v=>sTempo=v);
+
+// ---------- Start ----------
+toonStart(); bouwChips(); bouwZKies(); bouwPotten(); bouwWiel();
+
+// ---------- Spelers: wie speelt er? De namen staan alleen op dit toestel (zie spelers.js) ----------
+let beurt=0, sGespeeld=false, bewerk=false;
+function toonBeurt(){
+  const sp=Spelers.actief(); if(beurt>=sp.length) beurt=0;
+  const b=$("beurt"); b.classList.toggle("solo",sp.length===1); b.classList.toggle("veel",sp.length>2);
+  b.innerHTML=sp.map((x,i)=>`<span class="${i===beurt?"on":""}">${x.dier} ${x.naam}</span>`).join("");
+}
+function wissel(){ const n=Spelers.actief().length; if(n<2) return; beurt=(beurt+1)%n; toonBeurt(); }
+function tekenWie(){
+  const w=$("wie"), alle=Spelers.alle(); w.innerHTML="";
+  alle.forEach(x=>{
+    const b=document.createElement("button"); b.type="button";
+    const aan=Spelers.isActief(x.id);
+    b.className=aan&&!bewerk?"on":"";
+    b.setAttribute("aria-pressed",String(aan));
+    b.innerHTML=`${x.dier}<b>${x.naam}</b>`+(bewerk?`<span class="kruis" aria-hidden="true">✕</span>`:"");
+    if(bewerk) b.setAttribute("aria-label",x.naam+" verwijderen");
+    b.onclick=()=>{
+      if(bewerk){ vraagVerwijder(x); return; }
+      if(!Spelers.wissel(x.id)){ wiebel(b); $("wieHint").textContent=`Er kunnen ${Spelers.MAX} spelers tegelijk meedoen.`; return; }
+      tekenWie();
+    };
+    w.appendChild(b);
+  });
+  if(!bewerk){
+    const n=document.createElement("button"); n.type="button"; n.className="nieuw"; n.innerHTML=`＋<b>Nieuw</b>`;
+    n.setAttribute("aria-label","Nieuwe speler toevoegen"); n.onclick=nieuweSpeler; w.appendChild(n);
+  }
+  $("wieAan").style.display=alle.length?"":"none";
+  $("wieAan").textContent=bewerk?"✔ Klaar":"✏️ Aanpassen";
+  $("wieHint").textContent=bewerk?"Tik op een naam om hem weg te halen.":!alle.length?"Tik op ＋ en vul je naam in.":!Spelers.heeftActief()?"Tik op je naam.":"";
+  document.querySelector(".tegels").classList.toggle("leeg",!Spelers.heeftActief());
+  beurt=Math.floor(Math.random()*Spelers.actief().length); toonBeurt();
+}
+function dialoog(titel,html){ $("dlgTitel").textContent=titel; $("dlgInhoud").innerHTML=html; $("dlg").hidden=false; }
+function sluitDialoog(){ $("dlg").hidden=true; }
+function nieuweSpeler(){
+  let dier=Spelers.DIEREN[Spelers.alle().length%Spelers.DIEREN.length];
+  dialoog("Wie ben jij?",`<input id="nNaam" maxlength="14" placeholder="Naam" autocomplete="off" autocapitalize="words" aria-label="Naam">
+    <div class="dieren" id="nDieren">${Spelers.DIEREN.map(d=>`<button type="button" data-d="${d}" class="${d===dier?"on":""}" aria-label="dier ${d}">${d}</button>`).join("")}</div>
+    <div class="dlgrij"><button class="pill" type="button" id="nNee">Annuleer</button><button class="pill donker" type="button" id="nJa">Toevoegen</button></div>`);
+  $("nDieren").querySelectorAll("button").forEach(b=>b.onclick=()=>{ dier=b.dataset.d; $("nDieren").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); });
+  const ok=()=>{ const x=Spelers.voegToe($("nNaam").value,dier); if(!x){ wiebel($("nNaam")); $("nNaam").focus(); return; } sluitDialoog(); tekenWie(); };
+  $("nJa").onclick=ok; $("nNee").onclick=sluitDialoog;
+  $("nNaam").addEventListener("keydown",e=>{ if(e.key==="Enter") ok(); });
+  setTimeout(()=>{ try{ $("nNaam").focus(); }catch(e){} },60);
+}
+function vraagVerwijder(x){
+  dialoog(`${x.naam} weghalen?`,`<div style="font-size:64px;line-height:1">${x.dier}</div>
+    <div class="dlgrij"><button class="pill" type="button" id="vNee">Nee</button><button class="pill donker" type="button" id="vJa" style="background:#d7141a">Ja, weghalen</button></div>`);
+  $("vJa").onclick=()=>{ Spelers.verwijder(x.id); sluitDialoog(); if(!Spelers.alle().length) bewerk=false; tekenWie(); };
+  $("vNee").onclick=sluitDialoog;
+}
+$("wieAan").onclick=()=>{ bewerk=!bewerk; tekenWie(); };
+$("dlg").onclick=e=>{ if(e.target.id==="dlg") sluitDialoog(); };
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("dlg").hidden) sluitDialoog(); });
+// een spel begint pas als er iemand meedoet
+function magSpelen(){
+  if(Spelers.heeftActief()) return true;
+  if(!Spelers.alle().length) nieuweSpeler(); else { bewerk=false; tekenWie(); $("wieHint").textContent="Tik eerst op je naam."; wiebel($("wie")); }
+  return false;
+}
+function ga(url){ if(magSpelen()) location.href=url; }
+
+// ---------- Startscherm ----------
+$("hKleuren").onclick=()=>{ if(magSpelen()) $("home").classList.remove("open"); };
+$("hSommen").onclick=()=>ga("sommen.html");
+$("hLezen").onclick=()=>ga("lezen.html");
+$("hKoken").onclick=()=>ga("koken.html");
+$("hVogels").onclick=()=>ga("vogels.html");
+$("hKlok").onclick=()=>ga("klok.html");
+
+// ---------- Verf: kiezen tussen mengen, maak de kleur en het kleurenwiel ----------
+let vModus="meng", mDoel=null, mVorige="", mSter=0, mBezig=false;
+// recepten voor 'Maak de kleur': elke letter is een schep (R rood, Y geel, B blauw, W wit, K zwart)
+const M_DOELEN=["RY","BY","BR","RW","BW","KW","WY","BRY","RYY","BYY","BBY","BRR","BBR","RWW","BWW","KR","BK","RRY","BWY","RWY"];
+const heeftClip=k=>!!((window.CLIPS_NL&&window.CLIPS_NL[k])||CLIPS[k]);
+function nieuwDoel(){
+  mBezig=false;
+  let c; do{ c=M_DOELEN[Math.floor(Math.random()*M_DOELEN.length)]; }while(c===mVorige); mVorige=c;
+  const rgb=mengVerf(c.split(""));
+  mDoel={combo:c,rgb,naam:dichtstbijzijndeNaam(rgb)};
+  $("mDoelVak").style.background=rgb2css(rgb); $("mDoelNaam").textContent=mDoel.naam; $("mRecept").innerHTML="";
+  inKom=[]; toonKom(false);
+  zegReeks(["k|maak","n|"+mDoel.naam]);
+}
+function controleer(){
+  if(!mDoel||mBezig||!inKom.length) return;
+  const d=deltaE(rgb2lab(mengVerf(inKom)),rgb2lab(mDoel.rgb));
+  if(d<=4){
+    mBezig=true; mSter++; $("mSter").textContent=mSter; flits("🎉");
+    zeg(heeftClip("g|"+mDoel.naam)?"g|"+mDoel.naam:"n|"+mDoel.naam);
+    setTimeout(()=>{ wissel(); if(vModus==="maak") nieuwDoel(); },2800);
+  }else if(inKom.length>=MAX_SCHEP){ wiebel($("leeg")); zeg("k|vol"); }
+}
+function zetVerf(v){
+  vModus=v;
+  document.querySelectorAll("#vKies button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  $("vMeng").style.display=v==="wiel"?"none":""; $("vWiel").style.display=v==="wiel"?"":"none";
+  $("mDoel").style.display=v==="maak"?"":"none";
+  $("vTitel").textContent=v==="maak"?"Maak de kleur 🎯":"Verf mengen 🖌️";
+  $("beurt").classList.toggle("open",v==="maak");
+  inKom=[]; toonKom(false);
+  if(v==="maak") nieuwDoel(); else mDoel=null;
+}
+document.querySelectorAll("#vKies button").forEach(b=>b.onclick=()=>zetVerf(b.dataset.v));
+$("mHoor").onclick=()=>{ if(mDoel) zegReeks(["k|maak","n|"+mDoel.naam]); };
+$("mHulp").onclick=()=>{
+  if(!mDoel) return;
+  $("mRecept").innerHTML="Je hebt nodig: "+mDoel.combo.split("").map(k=>`<i style="display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15);background:${POTTEN.find(x=>x.k===k).hex}"></i>`).join(" + ");
+};
+tekenWie();
+// terug van de kleurplaat: meteen naar Kleuren, zonder het startscherm
+try{ if(sessionStorage.getItem("terug")==="kleuren"){ sessionStorage.removeItem("terug"); $("home").classList.remove("open"); } }catch(e){}
+$("naarHome").onclick=()=>{ stopAnimatie(); try{speler.pause()}catch(e){} $("home").classList.add("open"); };
+</script>
+</body>
+</html>

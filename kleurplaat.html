@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleurplaat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: hoort bij Alle kleuren (zelfde papier, inkt en letter). Boven de platen om uit te kiezen,
+     in het midden de kleurplaat, onderaan eerst de kleurfamilies en daaronder alle tinten van die familie. */
+  --papier:#fbf8f3;
+  --inkt:#22223a;
+  --zacht:#ece7df;
+  --grijs:#5d5d78;
+  --accent:#d7141a;
+  --font:'Fredoka',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{height:100%}
+body{background:var(--papier);color:var(--inkt);font-family:var(--font);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--inkt);outline-offset:2px}
+.app{height:100%;max-width:560px;margin:0 auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;align-items:center;gap:8px}
+.top h1{flex:1;text-align:center;font-size:24px;font-weight:700}
+.pill{border-radius:999px;padding:8px 14px;background:var(--zacht);font-size:16px;white-space:nowrap}
+.pill.donker{background:var(--inkt);color:#fff}
+.platen{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;flex:none;scrollbar-width:none}
+.platen::-webkit-scrollbar{display:none}
+.platen button{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;padding:3px;box-shadow:inset 0 0 0 2px #e4ddd2}
+.platen button.on{box-shadow:inset 0 0 0 3px var(--inkt)}
+.platen svg{width:100%;height:100%;pointer-events:none}
+.doek{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.doek svg{max-width:100%;max-height:100%;height:100%;aspect-ratio:1/1;display:block}
+.plaat .v{fill:#fff;stroke:var(--inkt);stroke-width:4;stroke-linejoin:round;cursor:pointer}
+.plaat .l{fill:none;stroke:var(--inkt);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.plaat .z{fill:var(--inkt);pointer-events:none}
+.klein .v{stroke-width:9}.klein .l{stroke-width:9}
+.nu{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:700;min-height:40px;flex:none}
+.nu i{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.15);flex:none}
+.rij{display:flex;gap:6px;flex:none}
+.rij.fam{justify-content:space-between}
+.rij.tint{overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.stip{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.14)}
+.fam .stip{width:auto;flex:1;aspect-ratio:1/1;max-width:44px}
+.tint .stip{width:44px;height:44px}
+.stip.on{box-shadow:0 0 0 3px var(--papier),0 0 0 6px var(--inkt)}
+.fam .stip.on{box-shadow:0 0 0 2px var(--papier),0 0 0 5px var(--inkt)}
+.flash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:20}
+.flash.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="pill" id="terug">◀ Kleuren</button>
+    <span style="flex:1"></span>
+    <button class="pill" id="undo" aria-label="Eén stap terug">↩</button>
+    <button class="pill" id="leeg">🧽 Leeg</button>
+    <button class="pill donker" id="klaar">Klaar!</button>
+  </div>
+  <div class="platen" id="platen"></div>
+  <div class="doek" id="doek"></div>
+  <div class="nu"><i id="nuStip"></i><span id="nuNaam"></span></div>
+  <div class="rij fam" id="fam"></div>
+  <div class="rij tint" id="tint"></div>
+</div>
+<div class="flash" id="flash"></div>
+
+<script src="clips-nl.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+// dezelfde kleuren en namen als in het kleurenspel
+const FAMILIES=[
+["Rood","#E32322",[["Koraalrood","#FF6F61"],["Tomatenrood","#E8301C"],["Aardbeirood","#D9203F"],["Rood","#FF0000"],["Kersenrood","#B0061F"],["Brandweerrood","#D7141A"],["Steenrood","#A8442A"],["Robijnrood","#A50F3C"],["Bordeauxrood","#6D0F1F"]]],
+["Oranje","#FF8000",[["Perzik","#FFCFA8"],["Zalm","#FA8072"],["Wortel","#F2700F"],["Mandarijn","#FFA62B"],["Oranje","#FF8000"],["Pompoen","#DE5F0A"],["Vossenoranje","#B84E17"],["Koper","#B87333"]]],
+["Geel","#F2C200",[["Vanille","#F3E5AB"],["Botergeel","#FFF1A1"],["Citroengeel","#FFF44F"],["Bananengeel","#FFE135"],["Geel","#FFDD00"],["Zonnebloemgeel","#FFC800"],["Honinggeel","#EBA937"],["Goud","#D4AF37"],["Mosterdgeel","#D4A017"]]],
+["Groen","#2E9E3E",[["Mintgroen","#AAF0D1"],["Pistachegroen","#93C572"],["Kiwigroen","#8EE53F"],["Appelgroen","#8DB600"],["Grasgroen","#4CBB17"],["Kikkergroen","#3CB043"],["Groen","#00A000"],["Smaragdgroen","#50C878"],["Jadegroen","#00A86B"],["Olijfgroen","#708238"],["Bosgroen","#1E6B2E"],["Dennengroen","#01563F"]]],
+["Blauw","#1F5FBF",[["IJsblauw","#DDF0F7"],["Lavendelblauw","#CCCCFF"],["Poederblauw","#C6E2E9"],["Babyblauw","#9EC5F0"],["Lichtblauw","#ADD8E6"],["Hemelsblauw","#5BB8E8"],["Cyaan","#00D7F0"],["Turquoise","#40E0D0"],["Korenbloemblauw","#6495ED"],["Grijsblauw","#6E8DB5"],["Azuurblauw","#007FFF"],["Staalblauw","#4682B4"],["Koningsblauw","#4169E1"],["Blauw","#0000FF"],["Denimblauw","#1560BD"],["Saffierblauw","#0F52BA"],["Petrolblauw","#00606B"],["Kobaltblauw","#0047AB"],["Ultramarijn","#2B2FB0"],["Delfts blauw","#1F305E"],["Pruisisch blauw","#003153"],["Marineblauw","#000080"],["Nachtblauw","#191970"]]],
+["Paars","#800080",[["Lila","#DCB4E6"],["Lavendel","#B57EDC"],["Amethist","#9966CC"],["Violet","#8F00FF"],["Druivenpaars","#6F2DA8"],["Paars","#800080"],["Pruimenpaars","#8E4585"],["Indigo","#4B0082"],["Auberginepaars","#3D0734"]]],
+["Roze","#FF69B4",[["Lichtroze","#FFE0E8"],["Roze","#FFC0CB"],["Biggetjesroze","#F4AAB9"],["Flamingoroze","#FC8EAC"],["Zuurstokroze","#FF69B4"],["Oudroze","#C08081"],["Fuchsia","#FF00FF"],["Magenta","#CA1F7B"],["Framboosroze","#E30B5C"]]],
+["Bruin","#8B4513",[["Beige","#F5E6C8"],["Zandkleur","#C2B280"],["Karamel","#C68E17"],["Hazelnoot","#A67B5B"],["Houtbruin","#966F33"],["Bruin","#8B4513"],["Berenbruin","#7B4B2A"],["Koffiebruin","#6F4E37"],["Chocoladebruin","#4A2511"]]],
+["Wit, grijs en zwart","#8A8A8A",[["Wit","#FFFFFF"],["Sneeuwwit","#FBFCFF"],["Crème","#FFFDD0"],["Zilver","#C0C0C0"],["Lichtgrijs","#D3D3D3"],["Muisgrijs","#A0A0A0"],["Grijs","#808080"],["Olifantgrijs","#6E6E6E"],["Antraciet","#383E42"],["Zwart","#000000"]]]
+];
+
+/* ---------- de kleurplaten: elk vlak met class "v" kun je inkleuren ---------- */
+const BG=`<rect class="v" x="3" y="3" width="294" height="294" rx="18"/>`;
+const c=(x,y,r)=>`<circle class="v" cx="${x}" cy="${y}" r="${r}"/>`;
+const z=(x,y,r)=>`<circle class="z" cx="${x}" cy="${y}" r="${r}"/>`;
+const p=d=>`<path class="v" d="${d}"/>`;
+const l=d=>`<path class="l" d="${d}"/>`;
+function ster(cx,cy,r){let d="";for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.45:r;d+=(i?"L":"M")+(cx+Math.cos(a)*q).toFixed(1)+" "+(cy+Math.sin(a)*q).toFixed(1)}return p(d+"Z")}
+function boog(cx,cy,r,w){return p(`M${cx-r} ${cy}A${r} ${r} 0 0 1 ${cx+r} ${cy}L${cx+r-w} ${cy}A${r-w} ${r-w} 0 0 0 ${cx-r+w} ${cy}Z`)}
+const wolk=(x,y)=>`<path class="v" transform="translate(${x} ${y})" d="M6 40a22 22 0 0 1 24-30a26 26 0 0 1 48 4a20 20 0 0 1 2 40h-62a16 16 0 0 1-12-14z"/>`;
+const ZEE=`<path class="v" d="M3 236q24-18 49 0t49 0 49 0 49 0 49 0 49 0v43q0 18-18 18H21q-18 0-18-18z"/>`;
+const GROND=`<path class="v" d="M3 268h294v11q0 18-18 18H21q-18 0-18-18z"/>`;
+const PLATEN=[
+ {id:"vlinder",naam:"Vlinder",svg:BG+
+   p("M150 140C120 60 40 50 40 110C40 160 110 170 150 150Z")+p("M150 140C180 60 260 50 260 110C260 160 190 170 150 150Z")+
+   p("M150 155C110 160 60 190 80 235C100 270 140 220 150 180Z")+p("M150 155C190 160 240 190 220 235C200 270 160 220 150 180Z")+
+   c(85,105,16)+c(215,105,16)+c(105,215,11)+c(195,215,11)+
+   `<ellipse class="v" cx="150" cy="170" rx="12" ry="46"/>`+c(150,112,15)+l("M144 99q-10-28-26-30M156 99q10-28 26-30")+z(145,110,2.5)+z(155,110,2.5)},
+ {id:"vis",naam:"Vis",svg:BG+p("M246 297q-22-40-2-72q16 34 8 72z")+p("M222 155l54-46v92z")+p("M108 102q32-46 70 2z")+p("M120 208q22 36 52 0z")+
+   `<ellipse class="v" cx="140" cy="155" rx="88" ry="58"/>`+p("M100 103A88 58 0 0 0 100 207Q120 155 100 103Z")+
+   c(150,138,13)+c(184,160,13)+c(150,184,11)+c(80,140,11)+z(78,140,4.5)+l("M58 170q10 8 20 2")+c(40,70,10)+c(62,44,7)+c(30,36,5)},
+ {id:"bloem",naam:"Bloem",svg:BG+c(250,52,26)+`<rect class="v" x="144" y="140" width="12" height="96" rx="5"/>`+p("M150 204q-44-30-58 4q30 22 58-4z")+p("M150 184q44-30 58 4q-30 22-58-4z")+
+   [0,1,2,3,4,5,6].map(i=>{const a=i*Math.PI*2/7-Math.PI/2;return c((150+Math.cos(a)*42).toFixed(1),(104+Math.sin(a)*42).toFixed(1),25)}).join("")+c(150,104,24)+
+   p("M108 240h84l-10 54h-64z")+`<rect class="v" x="100" y="228" width="100" height="16" rx="6"/>`},
+ {id:"huis",naam:"Huis",svg:BG+p("M3 238h294v41q0 18-18 18H21q-18 0-18-18z")+c(52,52,26)+wolk(188,34)+
+   `<rect class="v" x="196" y="88" width="24" height="48"/><rect class="v" x="70" y="140" width="160" height="112"/>`+p("M52 142l98-78 98 78z")+
+   `<rect class="v" x="134" y="192" width="34" height="60" rx="4"/><rect class="v" x="88" y="160" width="32" height="32" rx="4"/><rect class="v" x="182" y="160" width="32" height="32" rx="4"/>`+
+   l("M104 160v32M88 176h32M198 160v32M182 176h32")+z(160,222,3)},
+ {id:"raket",naam:"Raket",svg:BG+ster(50,60,16)+ster(250,150,13)+ster(60,220,12)+c(238,62,28)+p("M128 234l22 58 22-58z")+p("M112 186l-38 54h46z")+p("M188 186l38 54h-46z")+
+   p("M150 28C110 70 108 150 112 236h76C192 150 190 70 150 28Z")+p("M150 28C134 44 124 66 119 90h62C176 66 166 44 150 28Z")+c(150,134,22)+`<rect class="v" x="112" y="200" width="76" height="20"/>`},
+ {id:"regenboog",naam:"Regenboog",svg:BG+c(54,54,26)+[0,1,2,3,4,5].map(i=>boog(150,232,128-i*18,18)).join("")+wolk(4,202)+wolk(196,202)},
+ {id:"cupcake",naam:"Cupcake",svg:BG+`<ellipse class="v" cx="150" cy="272" rx="112" ry="14"/>`+p("M88 170h124l-16 100H104z")+l("M118 176l6 90M150 176v90M182 176l-6 90")+
+   `<ellipse class="v" cx="150" cy="158" rx="80" ry="30"/><ellipse class="v" cx="150" cy="126" rx="58" ry="26"/><ellipse class="v" cx="150" cy="98" rx="36" ry="20"/>`+
+   c(150,66,17)+l("M152 50q4-18 20-22")+c(104,160,8)+c(196,160,8)+c(126,128,7)+c(176,126,7)},
+ {id:"monster",naam:"Monster",svg:BG+p("M104 82l-20-46 44 30z")+p("M196 82l20-46-44 30z")+p("M58 272C38 170 60 70 150 64C240 70 262 170 242 272Z")+
+   `<ellipse class="v" cx="150" cy="228" rx="50" ry="36"/><ellipse class="v" cx="110" cy="276" rx="28" ry="12"/><ellipse class="v" cx="190" cy="276" rx="28" ry="12"/>`+
+   c(116,128,26)+c(184,124,32)+z(120,132,9)+z(180,130,11)+p("M118 170q32 28 64 0z")},
+ {id:"auto",naam:"Auto",svg:BG+p("M3 236h294v43q0 18-18 18H21q-18 0-18-18z")+c(250,50,24)+wolk(30,30)+p("M84 162q10-58 46-58h46q30 0 44 58z")+
+   p("M30 192q0-30 30-30h180q30 0 30 30v30q0 12-12 12H42q-12 0-12-12z")+p("M100 158q8-40 32-40h14v40z")+p("M158 118h18q18 0 28 40h-46z")+
+   c(92,234,28)+c(210,234,28)+c(92,234,12)+c(210,234,12)+c(256,188,8)},
+ {id:"dolfijn",naam:"Springende dolfijn",svg:BG+c(250,50,24)+ZEE+
+   p("M150 98q6-36 36-38q-12 22-4 44z")+p("M92 214l-40 26q24 8 40-4q2 20 24 28q0-28-24-50z")+
+   p("M72 208C78 120 180 62 236 102Q252 110 272 112Q258 126 240 128C196 122 136 150 110 214Q98 228 72 208Z")+
+   p("M240 128C196 122 136 150 110 214C116 160 176 112 240 128Z")+p("M184 130q0 32-30 44q-4-26 10-44z")+
+   z(236,106,4)+l("M272 112q-16 4-28 2")+c(44,196,7)+c(30,222,5)+c(132,236,6)+c(150,222,4)},
+ {id:"langnek",naam:"Dino Langnek",svg:BG+GROND+c(50,50,24)+wolk(96,22)+p("M10 270l36-84h22l36 84z")+
+   p("M78 178C42 176 22 200 8 236C40 228 64 224 88 216Z")+p("M96 154l14-26 13 24z")+p("M126 148l14-28 14 26z")+p("M158 150l12-24 13 26z")+
+   `<rect class="v" x="92" y="214" width="26" height="56" rx="9"/><rect class="v" x="170" y="214" width="26" height="56" rx="9"/>`+
+   p("M176 162C194 112 202 84 212 62C222 42 262 44 266 66C268 82 246 90 232 86C226 112 222 150 204 196Z")+
+   `<ellipse class="v" cx="138" cy="192" rx="72" ry="44"/><rect class="v" x="110" y="222" width="26" height="50" rx="9"/><rect class="v" x="150" y="222" width="26" height="50" rx="9"/>`+
+   c(118,172,10)+c(150,164,10)+c(98,198,8)+z(246,62,4)+l("M266 70q-12 6-22 2")},
+ {id:"trex",naam:"Dino T-rex",svg:BG+GROND+c(48,48,22)+p("M204 270l30-70h22l30 70z")+p("M234 200q11-18 22 0z")+
+   p("M116 214C74 220 40 204 12 168C50 176 86 166 124 160Z")+
+   `<rect class="v" x="118" y="232" width="30" height="42" rx="10"/><rect class="v" x="166" y="232" width="30" height="42" rx="10"/>`+
+   p("M118 250C96 204 108 150 152 124C176 132 196 134 208 132C214 170 208 214 200 250Z")+`<ellipse class="v" cx="162" cy="198" rx="24" ry="38"/>`+
+   p("M176 132C200 156 244 152 262 126C238 136 200 136 176 132Z")+p("M150 124C148 86 180 68 214 70C248 72 272 90 268 110C266 126 236 134 196 132C176 132 160 130 150 124Z")+
+   p("M198 162q24 2 32 18q-18 4-32-4z")+c(212,96,10)+z(214,97,4.5)+z(258,100,2.5)+l("M196 132l6 9 6-9 6 9 6-9 6 9 6-9 6 9 6-9")},
+ {id:"leeuw",naam:"Leeuw",svg:BG+GROND+c(250,48,22)+p("M196 244q46-2 44-44l12 2q4 50-54 56z")+c(246,194,13)+
+   `<ellipse class="v" cx="150" cy="230" rx="54" ry="48"/><ellipse class="v" cx="124" cy="272" rx="20" ry="11"/><ellipse class="v" cx="176" cy="272" rx="20" ry="11"/>`+
+   [0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*Math.PI/6;return c((150+Math.cos(a)*62).toFixed(1),(122+Math.sin(a)*62).toFixed(1),24)}).join("")+
+   c(106,72,15)+c(194,72,15)+c(150,122,58)+`<ellipse class="v" cx="150" cy="146" rx="28" ry="21"/>`+p("M139 132h22l-11 13z")+
+   z(128,112,6)+z(172,112,6)+l("M150 145v8M150 153q-9 10-18 2M150 153q9 10 18 2")},
+ {id:"tijger",naam:"Tijger",svg:BG+GROND+c(48,48,22)+p("M196 244q46-2 44-44l12 2q4 50-54 56z")+p("M238 204l14 2q0-14-4-22l-12 2q2 8 2 18z")+
+   `<ellipse class="v" cx="150" cy="230" rx="54" ry="48"/>`+p("M98 216l30 8-30 10z")+p("M202 216l-30 8 30 10z")+p("M104 248l26 2-22 12z")+p("M196 248l-26 2 22 12z")+
+   `<ellipse class="v" cx="124" cy="272" rx="20" ry="11"/><ellipse class="v" cx="176" cy="272" rx="20" ry="11"/>`+
+   p("M98 86l-8-40 40 20z")+p("M202 86l8-40-40 20z")+c(150,120,64)+
+   p("M150 58l-9 30h18z")+p("M122 64l4 28 14-8z")+p("M178 64l-4 28-14-8z")+p("M88 112l30 6-28 10z")+p("M212 112l-30 6 28 10z")+p("M90 138l28-2-24 14z")+p("M210 138l-28-2 24 14z")+
+   `<ellipse class="v" cx="150" cy="148" rx="28" ry="21"/>`+p("M139 134h22l-11 13z")+z(128,114,6)+z(172,114,6)+l("M150 147v8M150 155q-9 10-18 2M150 155q9 10 18 2")},
+ {id:"cheetah",naam:"Cheetah",svg:BG+GROND+c(50,48,22)+wolk(196,20)+
+   p("M190 246q52 0 52-52l12 1q2 64-66 64z")+p("M240 198l14 1q1-12-2-22l-12 3q2 8 0 18z")+p("M238 180l12-3q-4-12-12-18l-8 9q6 5 8 12z")+
+   `<ellipse class="v" cx="150" cy="222" rx="44" ry="54"/>`+c(132,206,8)+c(166,200,8)+c(150,228,8)+c(128,240,7)+c(172,236,7)+
+   `<ellipse class="v" cx="128" cy="272" rx="18" ry="11"/><ellipse class="v" cx="172" cy="272" rx="18" ry="11"/>`+
+   c(112,70,15)+c(188,70,15)+c(150,114,52)+c(150,72,6)+c(132,80,5)+c(168,80,5)+
+   `<ellipse class="v" cx="150" cy="138" rx="24" ry="18"/>`+p("M140 126h20l-10 12z")+z(130,108,6)+z(170,108,6)+
+   l("M150 138v7M150 145q-8 9-16 2M150 145q8 9 16 2M128 116q-6 18 4 34M172 116q6 18-4 34")},
+ {id:"krokodil",naam:"Krokodil",svg:BG+c(48,48,22)+ZEE+`<ellipse class="v" cx="232" cy="268" rx="26" ry="9"/>`+c(232,260,7)+
+   p("M66 170C44 160 26 140 14 106C34 156 50 204 86 216Z".replace("C34 156 50 204 86 216Z","L28 104C40 150 58 196 90 214Z"))+p("M84 166l10-20 11 17z")+p("M112 161l10-20 11 19z")+p("M140 160l10-20 11 20z")+p("M168 163l10-18 10 20z")+
+   p("M204 196L284 196Q292 206 280 210L208 214Z")+`<ellipse class="v" cx="134" cy="192" rx="82" ry="30"/>`+p("M58 200C92 224 174 224 208 202C174 210 92 210 58 200Z")+
+   p("M196 174C210 160 232 158 242 168L288 172Q296 181 288 190L206 194Z")+p("M90 214l-10 30h34l-4-28z")+p("M160 216l-6 28h34l-6-28z")+
+   c(226,160,12)+z(228,160,4.5)+z(284,177,2.5)+l("M212 194l6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8")}
+];
+const svgVan=(pl,klein)=>`<svg class="plaat${klein?" klein":""}" viewBox="0 0 300 300" ${klein?'aria-hidden="true"':`role="img" aria-label="Kleurplaat: ${pl.naam}"`}>${pl.svg}</svg>`;
+
+/* ---------- geluid ---------- */
+let ctx=null;
+const speler=new Audio(); speler.preload="auto";
+try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+function zeg(key){
+  const d=window.CLIPS_NL&&window.CLIPS_NL[key]; if(!d) return;
+  try{ speler.pause(); speler.src="data:audio/mpeg;base64,"+d; speler.currentTime=0; const q=speler.play(); if(q&&q.catch)q.catch(()=>{}); }catch(e){}
+}
+function toon(f0,f1,dur,at){
+  try{
+    if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==="suspended") ctx.resume();
+    const t=ctx.currentTime+(at||0),o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.3,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+dur+.05);
+  }catch(e){}
+}
+const plop=()=>toon(700,180,.1);
+
+/* ---------- toestand ---------- */
+let plaat=PLATEN[0], kleur=FAMILIES[0][2][3], fam=FAMILIES[0], stappen=[];
+const sleutel=()=>"kleurplaat:"+plaat.id;
+const vlakken=()=>[...$("doek").querySelectorAll(".v")];
+function bewaar(){ try{ localStorage.setItem(sleutel(),JSON.stringify(vlakken().map(v=>v.style.fill||""))); }catch(e){} }
+function laad(){ try{ const a=JSON.parse(localStorage.getItem(sleutel())||"[]"); vlakken().forEach((v,i)=>{ if(a[i]) v.style.fill=a[i] }); }catch(e){} }
+
+function toonPlaat(pl){
+  plaat=pl; stappen=[];
+  $("doek").innerHTML=svgVan(pl,false); laad();
+  [...$("platen").children].forEach((b,i)=>b.classList.toggle("on",PLATEN[i]===pl));
+}
+$("doek").addEventListener("click",e=>{
+  const v=e.target.closest(".v"); if(!v) return;
+  stappen.push([v,v.style.fill||""]); if(stappen.length>200) stappen.shift();
+  v.style.fill=kleur[1]; plop(); bewaar();
+});
+$("undo").onclick=()=>{ const s=stappen.pop(); if(!s) return; s[0].style.fill=s[1]; toon(300,500,.1); bewaar(); };
+$("leeg").onclick=()=>{ const vs=vlakken(); if(!vs.some(v=>v.style.fill)) return; vs.forEach(v=>{stappen.push([v,v.style.fill||""]); v.style.fill=""}); stappen=[]; toon(600,150,.25); bewaar(); };
+$("klaar").onclick=()=>{
+  const f=$("flash"); f.textContent="🎉"; f.classList.add("show"); setTimeout(()=>f.classList.remove("show"),1100);
+  [523,659,784,1047].forEach((n,i)=>toon(n,n,i===3?.45:.14,i*.14));
+};
+$("terug").onclick=()=>{ try{ sessionStorage.setItem("terug","kleuren"); }catch(e){} location.href="index.html"; };
+
+/* ---------- kleuren kiezen ---------- */
+function kies(k,praat){
+  kleur=k; $("nuStip").style.background=k[1]; $("nuNaam").textContent=k[0];
+  [...$("tint").children].forEach((b,i)=>b.classList.toggle("on",fam[2][i]===k));
+  if(praat) zeg("n|"+k[0]);
+}
+function toonFam(f,praat){
+  fam=f;
+  [...$("fam").children].forEach((b,i)=>b.classList.toggle("on",FAMILIES[i]===f));
+  const t=$("tint"); t.innerHTML=""; t.scrollLeft=0;
+  f[2].forEach(k=>{
+    const b=document.createElement("button"); b.className="stip"; b.style.background=k[1]; b.setAttribute("aria-label",k[0]);
+    b.onclick=()=>kies(k,true); t.appendChild(b);
+  });
+  // begin bij de 'gewone' kleur van de familie als die bestaat
+  kies(f[2].find(k=>k[0]===f[0])||f[2][Math.floor(f[2].length/2)],praat);
+}
+FAMILIES.forEach(f=>{
+  const b=document.createElement("button"); b.className="stip"; b.style.background=f[1]; b.setAttribute("aria-label",f[0]);
+  b.onclick=()=>toonFam(f,true); $("fam").appendChild(b);
+});
+PLATEN.forEach(pl=>{
+  const b=document.createElement("button"); b.innerHTML=svgVan(pl,true); b.setAttribute("aria-label",pl.naam);
+  b.onclick=()=>{ plop(); toonPlaat(pl); }; $("platen").appendChild(b);
+});
+toonFam(FAMILIES[0],false);
+let start=PLATEN[0]; try{ const id=localStorage.getItem("kleurplaat:laatste"); start=PLATEN.find(x=>x.id===id)||start; }catch(e){}
+toonPlaat(start);
+$("platen").addEventListener("click",()=>{ try{ localStorage.setItem("kleurplaat:laatste",plaat.id); }catch(e){} });
+})();
+</script>
+<script src="ouders.js"></script>
+</body>
+</html>
