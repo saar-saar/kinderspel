@@ -9,11 +9,13 @@ Het is een gewone website zonder server of database: alleen HTML, JavaScript en 
 |---|---|---|
 | Startscherm en Kleuren | `index.html` | kies wie er speelt; kleuren en tinten, verf mengen, kleurenwiel, raden, verzamelen, Stop! |
 | Kleurplaat | `kleurplaat.html` | digitale kleurplaten met de kleuren uit het kleurenspel |
-| Gekke Sommen | `sommen.html` | optellen, aftrekken, wat komt erna, met monsters |
-| Leren lezen | `lezen.html` | beginletters, woorden zoeken, woorden lezen |
-| Klok kijken | `klok.html` | hele uren, halve uren en kwartieren met Sjaak de schildpad en Chiel de cheetah |
+| Gekke Sommen | `sommen.html` | optellen, aftrekken, wat komt erna, met monsters. Gevorderd: tafels, plus en min tot 100, eerlijk delen, grote sprongen |
+| Leren lezen | `lezen.html` | beginletters, woorden zoeken, woorden lezen. Gevorderd: lange woorden, welk woord past, klopt het, spelling (ei/ij, au/ou, d/t) |
+| Klok kijken | `klok.html` | hele uren, halve uren en kwartieren met Sjaak de schildpad en Chiel de cheetah. Gevorderd: per 5 minuten, digitale klok, hoe laat is het straks |
 | Koken | `koken.html` | recepten, warm of koud, let op de pan, afwassen, lekkers versieren |
-| Vreemde Vogels | `vogels.html` | memory, rijtjes, wat is er weg, wie hoort er niet bij, zeg mij na |
+| Vreemde Vogels | `vogels.html` | memory, rijtjes, wat is er weg, wie hoort er niet bij, zeg mij na. Gevorderd: vogel-sudoku en zwaardere versies van elk spel |
+
+In Sommen, Lezen, Klok kijken en Vreemde Vogels kies je in het menu **🐣 Beginner** of **🦉 Gevorderd** (ongeveer groep 5). Die keuze wordt per spel onthouden.
 
 Gedeeld door alle pagina's:
 
