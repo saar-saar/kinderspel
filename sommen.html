@@ -64,7 +64,7 @@ h1 span{display:inline-block;color:var(--tomato);-webkit-text-stroke:3px var(--i
 .stars i.got{background:var(--tomato);transform:scale(1.2)}
 .board{display:flex;align-items:center;gap:8px;background:var(--paper);border:4px solid var(--ink);border-radius:26px;padding:8px 14px}
 .sum{flex:1;font-family:var(--display);font-weight:800;font-size:clamp(46px,15vw,76px);line-height:1;text-align:center;
-  font-variant-numeric:tabular-nums;white-space:nowrap}
+  font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0;overflow:hidden}
 .sum em{font-style:normal;color:var(--tomato)}
 .hint{font-size:17px;text-align:center;min-height:22px}
 #bolle{width:96px;height:96px;flex:none;transform-origin:50% 100%}
@@ -433,7 +433,7 @@ function drawStars(){
   }
 }
 function total(){return state.scores.reduce((a,b)=>a+b,0)}
-function goMenu(){stopArena(); state={mode:null,scores:KIDS.map(()=>0),turn:0}; delete document.body.dataset.world; show("menu")}
+function goMenu(){spelId++; stopArena(); state={mode:null,scores:KIDS.map(()=>0),turn:0}; delete document.body.dataset.world; show("menu")}
 
 /* hulp: het monster laat de som zien als dingen uit zijn wereld om te tellen */
 function item(cls){
@@ -477,7 +477,9 @@ function showHelp(){
 }
 function react(cls){bolle.classList.remove("jump","nope",...GEK); void bolle.getBoundingClientRect(); bolle.classList.add(cls)}
 
+let spelId=0; // telt op bij elk nieuw spel, zodat oude timers het nieuwe spel niet verstoren
 function startGame(mode,data){
+  spelId++;
   const ok=data&&Array.isArray(data.scores);
   state={mode,scores:ok&&data.scores.length===KIDS.length?data.scores.map(x=>x|0):KIDS.map(()=>0),turn:ok?Math.min(KIDS.length-1,data.turn|0):rnd(0,KIDS.length-1)};
   const sym=MODES[mode].sym||mode;
@@ -486,6 +488,8 @@ function startGame(mode,data){
   $("winText").textContent=GOAL+" sommen goed! "+MODES[mode].name+" is supertrots op "+WIENAAM+".";
   show("game"); drawStars(); next();
 }
+// maak de som kleiner als hij niet past (smalle telefoons)
+function pas(el){ el.style.fontSize=""; let f=parseFloat(getComputedStyle(el).fontSize); while(el.scrollWidth>el.clientWidth+1&&f>18){ f-=2; el.style.fontSize=f+"px" } }
 function next(){
   busy=false; drawStars();
   $("help").hidden=true; $("help").innerHTML="";
@@ -493,7 +497,7 @@ function next(){
   do{q=m.make()}while((q.text||q.html)===prev); prev=q.text||q.html;
   const sum=$("sum");
   if(q.html) sum.innerHTML=q.html; else sum.textContent=q.text+" =";
-  sum.classList.toggle("rij",["rij","sprong","tot100","delen"].includes(state.mode));
+  sum.classList.toggle("rij",["rij","sprong","tot100","delen"].includes(state.mode)); pas(sum);
   $("hint").textContent=q.hint||"";
   const isCatch=state.mode==="catch";
   $("answers").hidden=isCatch;
@@ -514,8 +518,8 @@ function answer(v,el){
     playFrom(GOOD);
     if(state.mode==="rij"||state.mode==="sprong"){ react(pick(GEK)); setTimeout(()=>play("boing"),300) } else react("jump");
     state.scores[state.turn]++; drawStars();
-    if(q.html) $("sum").innerHTML=q.html.replace("?",q.ans); else $("sum").textContent=`${q.text} = ${q.ans}`;
-    setTimeout(()=>{ if(total()>=GOAL) win(); else {state.turn=(state.turn+1)%KIDS.length; next()} },(state.mode==="rij"||state.mode==="sprong")?1700:1100);
+    if(q.html) $("sum").innerHTML=q.html.replace("?",q.ans); else $("sum").textContent=`${q.text} = ${q.ans}`; pas($("sum"));
+    const id=spelId; setTimeout(()=>{ if(id!==spelId) return; if(total()>=GOAL) win(); else {state.turn=(state.turn+1)%KIDS.length; next()} },(state.mode==="rij"||state.mode==="sprong")?1700:1100);
   }else{
     el.classList.add("wrong"); playFrom(BAD); react("nope");
   }
