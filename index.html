@@ -175,8 +175,10 @@
   .home .tegels .keuze span{font-size:46px;line-height:1}
   .home .tegels .keuze:nth-child(odd){transform:rotate(-1.2deg)}
   .home .tegels .keuze:nth-child(even){transform:rotate(1.2deg)}
+  .home .tegels .keuze:last-child:nth-child(odd){grid-column:1/-1}
   .home .tegels .keuze:active{transform:scale(.95)}
   #hKlok{background:#E8891C}
+#hNatuur{background:#4E9A3E}
   .home{gap:16px}
   .home .keuze{padding:18px 16px}
   /* Beurten */
@@ -237,6 +239,7 @@
     <button class="keuze" id="hKlok"><span>🕰️</span>Klok kijken</button>
     <button class="keuze" id="hKoken"><span>🧁</span>Koken</button>
     <button class="keuze" id="hVogels"><span>🦜</span>Vreemde Vogels</button>
+      <button class="keuze" id="hNatuur"><span>🦔</span>Natuur</button>
   </div>
   <button class="pill" id="hOuders" aria-label="Voor ouders: speeltijd instellen" style="position:absolute;top:10px;right:10px;z-index:2;font-size:22px;line-height:1;padding:8px 12px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12),inset 0 0 0 2px #e4ddd2" onclick="window.Ouders&&window.Ouders.open()">⏱️<span data-ouders-rest style="font-size:14px"></span></button>
   <div class="dlg" id="dlg" hidden><div class="dlgkaart" role="dialog" aria-modal="true" aria-labelledby="dlgTitel"><h3 id="dlgTitel"></h3><div class="dlginhoud" id="dlgInhoud"></div></div></div>
@@ -915,6 +918,7 @@ $("hLezen").onclick=()=>ga("lezen.html");
 $("hKoken").onclick=()=>ga("koken.html");
 $("hVogels").onclick=()=>ga("vogels.html");
 $("hKlok").onclick=()=>ga("klok.html");
+$("hNatuur").onclick=()=>ga("natuur.html");
 
 // ---------- Verf: kiezen tussen mengen, maak de kleur en het kleurenwiel ----------
 let vModus="meng", mDoel=null, mVorige="", mSter=0, mBezig=false;
