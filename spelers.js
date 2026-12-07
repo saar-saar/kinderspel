@@ -50,4 +50,10 @@ var S={
   }
 };
 window.Spelers=S;
+
+// offline spelen: alleen op de eigen website (GitHub Pages) en bij het testen op deze computer
+try{
+  if("serviceWorker" in navigator&&(/github\.io$/.test(location.hostname)||location.hostname==="localhost"))
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+}catch(e){}
 })();

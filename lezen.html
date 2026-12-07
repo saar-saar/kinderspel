@@ -116,6 +116,7 @@ h1 span{display:inline-block;color:var(--leaf);-webkit-text-stroke:3px var(--ink
 </head>
 <body>
 <script src="spelers.js"></script>
+<script src="voortgang.js"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="worm" viewBox="0 0 100 100">
@@ -295,9 +296,11 @@ function next(first){
       o0.classList.add("twee"); addOpt("👍<br><small>Klopt</small>",k); addOpt("👎<br><small>Klopt niet</small>",!k);
       if(first) zeg("kl|start"); else stil();
     }else{ // spelling: ei of ij, au of ou, d of t
-      let w; do{w=pick(GEV.spel)}while(w===prev); prev=w;
+      let w=null;
+      if(window.Voortgang&&Math.random()<.35){ const h=Voortgang.herhaal("lezen:spel",state.turn,prev&&prev[0]); if(h) w=GEV.spel.find(x=>x[0]===h.item)||null }
+      if(!w) do{w=pick(GEV.spel)}while(w===prev); prev=w;
       const [woord,emo,voor,achter,keuze,goed]=w;
-      q={goedHtml:`<span class="pic">${emo}</span><span class="word klein">${voor}<span class="gat vol">${goed}</span>${achter}</span>`,goedClips:["goed","w|"+woord],wacht:2800,help:"spt|"+woord,again:"spv|"+woord,geenWeg:true};
+      q={item:woord,goedHtml:`<span class="pic">${emo}</span><span class="word klein">${voor}<span class="gat vol">${goed}</span>${achter}</span>`,goedClips:["goed","w|"+woord],wacht:2800,help:"spt|"+woord,again:"spv|"+woord,geenWeg:true};
       sh0.innerHTML=`<span class="pic">${emo}</span><span class="word klein">${voor}<span class="gat">?</span>${achter}</span>`;
       $("hint").textContent=`${name0}, hoe schrijf je dit woord?`;
       o0.classList.add("twee"); keuze.forEach(x=>addOpt(x,x===goed));
@@ -306,10 +309,13 @@ function next(first){
     return;
   }
   const LIJST=m==="lang"?GEV.lang:WORDS;
-  let w; do{w=pick(LIJST)}while(w===prev); prev=w;
+  let w=null;
+  // soms een woord dat dit kind eerder lastig vond
+  if(window.Voortgang&&Math.random()<.35){ const h=Voortgang.herhaal("lezen:"+m,state.turn,prev&&prev[0]); if(h) w=LIJST.find(x=>x[0]===h.item)||null }
+  if(!w) do{w=pick(LIJST)}while(w===prev); prev=w;
   const others=shuffle(LIJST.filter(x=>x!==w&&!lijkt(eerste(x),eerste(w))));
   const d1=others[0], d2=others.find(x=>x!==d1&&!lijkt(eerste(x),eerste(d1)))||others[1];
-  q={w,opts:shuffle([w,d1,d2])};
+  q={w,opts:shuffle([w,d1,d2]),item:w[0]};
   const sh=$("show"), o=$("opts"); o.innerHTML=""; o.className="opts";
   const name=KIDS[state.turn];
   if(state.mode==="letter"){
@@ -338,6 +344,7 @@ function addOpt(html,good){
 function answer(el,good){
   if(busy) return;
   if(good){
+    if(window.Voortgang&&q.item) Voortgang.antwoord("lezen:"+state.mode,q.item,!q.fout,state.turn);
     busy=true; clearTimers(); el.classList.add("right"); playFrom(GOOD); react("jump");
     state.scores[state.turn]++; drawStars();
     if(q.goedHtml){ $("show").innerHTML=q.goedHtml; later(()=>zeg(q.goedClips),450); }
@@ -350,7 +357,7 @@ function answer(el,good){
     }
     later(()=>{ if(total()>=GOAL) win(); else {state.turn=(state.turn+1)%KIDS.length; next()} },q.wacht||2600);
   }else{
-    el.classList.add("wrong"); playFrom(BAD); react("nope");
+    q.fout=true; el.classList.add("wrong"); playFrom(BAD); react("nope");
   }
 }
 function hak(){ // hakken: de klanken lichten een voor een op, daarna hoor je het hele woord

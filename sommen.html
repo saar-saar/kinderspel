@@ -170,6 +170,7 @@ body[data-world="monster"]{background-color:#FFD79A;background-image:radial-grad
 </head>
 <body>
 <script src="spelers.js"></script>
+<script src="voortgang.js"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-add10" viewBox="0 0 24 24"><g fill="#E24C9F" stroke="#2B1B5A" stroke-width="1.5"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3.5" fill="#FFD23F" stroke="#2B1B5A" stroke-width="1.5"/></symbol>
@@ -494,7 +495,10 @@ function next(){
   busy=false; drawStars();
   $("help").hidden=true; $("help").innerHTML="";
   const m=MODES[state.mode];
-  do{q=m.make()}while((q.text||q.html)===prev); prev=q.text||q.html;
+  // soms een som die dit kind eerder lastig vond, anders een nieuwe
+  const h=window.Voortgang&&Math.random()<.35?Voortgang.herhaal("sommen:"+state.mode,state.turn,prev):null;
+  if(h&&h.data){ q=JSON.parse(JSON.stringify(h.data)); delete q.fout } else do{q=m.make()}while((q.text||q.html)===prev);
+  prev=q.text||q.html;
   const sum=$("sum");
   if(q.html) sum.innerHTML=q.html; else sum.textContent=q.text+" =";
   sum.classList.toggle("rij",["rij","sprong","tot100","delen"].includes(state.mode)); pas(sum);
@@ -514,6 +518,7 @@ function fillButtons(){
 function answer(v,el){
   if(busy) return;
   if(v===q.ans){
+    if(window.Voortgang){ const d=JSON.parse(JSON.stringify(q)); delete d.fout; Voortgang.antwoord("sommen:"+state.mode,q.text||q.html,!q.fout,state.turn,d) }
     busy=true; el.classList.add("right");
     playFrom(GOOD);
     if(state.mode==="rij"||state.mode==="sprong"){ react(pick(GEK)); setTimeout(()=>play("boing"),300) } else react("jump");
@@ -521,7 +526,7 @@ function answer(v,el){
     if(q.html) $("sum").innerHTML=q.html.replace("?",q.ans); else $("sum").textContent=`${q.text} = ${q.ans}`; pas($("sum"));
     const id=spelId; setTimeout(()=>{ if(id!==spelId) return; if(total()>=GOAL) win(); else {state.turn=(state.turn+1)%KIDS.length; next()} },(state.mode==="rij"||state.mode==="sprong")?1700:1100);
   }else{
-    el.classList.add("wrong"); playFrom(BAD); react("nope");
+    q.fout=true; el.classList.add("wrong"); playFrom(BAD); react("nope");
   }
 }
 function win(){

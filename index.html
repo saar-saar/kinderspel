@@ -371,6 +371,7 @@
 <div class="flash" id="flash"></div>
 
 <script src="spelers.js"></script>
+<script src="voortgang.js"></script>
 <script src="clips-nl.js"></script>
 <script src="ouders.js"></script>
 <script>
@@ -896,7 +897,7 @@ function nieuweSpeler(){
 function vraagVerwijder(x){
   dialoog(`${x.naam} weghalen?`,`<div style="font-size:64px;line-height:1">${x.dier}</div>
     <div class="dlgrij"><button class="pill" type="button" id="vNee">Nee</button><button class="pill donker" type="button" id="vJa" style="background:#d7141a">Ja, weghalen</button></div>`);
-  $("vJa").onclick=()=>{ Spelers.verwijder(x.id); sluitDialoog(); if(!Spelers.alle().length) bewerk=false; tekenWie(); };
+  $("vJa").onclick=()=>{ Spelers.verwijder(x.id); if(window.Voortgang) Voortgang.vergeet(x.id); sluitDialoog(); if(!Spelers.alle().length) bewerk=false; tekenWie(); };
   $("vNee").onclick=sluitDialoog;
 }
 $("wieAan").onclick=()=>{ bewerk=!bewerk; tekenWie(); };
