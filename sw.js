@@ -2,7 +2,7 @@
    De eerste keer (met internet) wordt alles opgehaald. Daarna komt alles uit het geheugen,
    en wordt op de achtergrond gekeken of er een nieuwere versie is (die zie je de volgende keer).
    Verhoog VERSIE als er bestanden bijkomen of weggaan. */
-const VERSIE="spel-v22";
+const VERSIE="spel-v23";
 const BESTANDEN=["./","index.html","kleurplaat.html","klok.html","koken.html","lezen.html","natuur.html","ruimte.html","sommen.html","vogels.html",
   "spelers.js","ouders.js","voortgang.js","clips-nl.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 
