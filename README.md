@@ -15,7 +15,7 @@ Het is een gewone website zonder server of database: alleen HTML, JavaScript en 
 | Koken | `koken.html` | recepten, warm of koud, let op de pan, afwassen, lekkers versieren |
 | Vreemde Vogels | `vogels.html` | memory, rijtjes, wat is er weg, wie hoort er niet bij, zeg mij na. Gevorderd: vogel-sudoku en zwaardere versies van elk spel |
 | Natuur | `natuur.html` | de tuin van Egel Eef: maak een tuin voor dieren, wie woont waar, het jaar rond, groeien, buiten speuren (speurkaart per maand), zoek het! Gevorderd: wie eet wie, wie is het |
-| Ruimte | `ruimte.html` | het ruimteschip van robot Bliep: raket-race, dag of nacht, maan op volgorde, planeten-puzzel. Gevorderd: kosmische kalender, springen op planeten, hoe ver is het |
+| Ruimte | `ruimte.html` | het ruimteschip van robot Bliep: raket-race, dag of nacht, maan op volgorde, waarom verandert de maan, planeten-puzzel. Gevorderd: kosmische kalender, springen op planeten, hoe ver is het |
 
 In Sommen, Lezen, Klok kijken, Vreemde Vogels, Natuur en Ruimte kies je in het menu **🐣 Beginner** of **🦉 Gevorderd** (ongeveer groep 5). Die keuze wordt per spel onthouden.
 

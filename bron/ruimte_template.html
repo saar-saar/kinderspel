@@ -180,6 +180,13 @@ h1 span{display:block;color:var(--groen);-webkit-text-stroke:3px var(--ink);pain
 .opties.vijf .opt{min-height:84px;font-size:12px;padding:4px 1px}
 .opties.vijf .opt svg{width:46px;height:46px}
 .maankaart{background:#2A2250;color:#fff}
+#maanG{transform-box:view-box}#maanG.glijd{transition:transform .45s ease-in-out}
+.maanpaneel{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px}
+.vanaarde{flex:1;display:flex;align-items:center;gap:10px;background:#1B1442;color:#fff;border:4px solid var(--ink);border-radius:20px;padding:6px 12px;max-width:260px}
+.vanaarde svg{width:64px;height:64px;flex:none}
+.vanaarde span{display:flex;flex-direction:column;font-family:var(--display);line-height:1.1}
+.vanaarde small{font-size:13px;opacity:.8}.vanaarde b{font-size:21px}
+.draaiknop.klein{font-size:24px;padding:6px 14px}
 .maankaart.right{opacity:.35}
 .tekstopt{min-height:76px;font-size:17px;padding:8px}
 .vraagkaart svg.breed{width:100%;max-width:340px;height:auto}
@@ -552,6 +559,75 @@ function maan(){
   };
 }
 
+
+/* ================= 3b. WAAROM VERANDERT DE MAAN? ================= */
+// Van bovenaf: de zon links, de aarde in het midden, de maan draait eromheen (tegen de klok in, zoals echt).
+// De zon verlicht altijd de linkerhelft van de maan. Onderin: zo zie je de maan vanaf de aarde.
+function waaromMaan(){
+  const E=[235,160], BAAN=104; let phi=0, taken=[], r=0, gedaan=0, taak=null, sleep=null;
+  // phi in graden (0 = rechts, 90 = onder); stand in de maanmaand: 0 nieuw (links, voor de zon), .5 vol (rechts)
+  const stand=()=>(((180-phi)%360+360)%360)/360;
+  const DOEL={nieuw:0,sikkel:.12,halve:.25,bijna:.38,vol:.5,bijna2:.62,halve2:.75,sikkel2:.88};
+  const NAAMNU=f=>{ const d=x=>Math.min(Math.abs(f-x),1-Math.abs(f-x)); if(d(0)<.06) return "Nieuwe maan"; if(d(.5)<.06) return "Volle maan";
+    if(d(.25)<.06||d(.75)<.06) return "Halve maan"; if(f<.25||f>.75) return "Sikkel"; return "Bijna vol" };
+  function klopt(t,f){ const d=x=>Math.min(Math.abs(f-x),1-Math.abs(f-x));
+    if(t==="halve") return d(.25)<.06||d(.75)<.06; return d(DOEL[t])<(t==="sikkel"||t==="bijna"||t==="sikkel2"||t==="bijna2"?.07:.06) }
+  function maanBoven(){ // de maan van bovenaf: linkerhelft verlicht
+    return `<circle r="15" fill="#3A3360" ${L}/><path d="M0 -15 A15 15 0 0 0 0 15Z" fill="#F4EFD2"/><circle r="15" fill="none" ${L}/>` }
+  function teken(){
+    let s=`<rect width="400" height="320" fill="#1B1442"/>${sterren(50,11)}
+      <g transform="translate(-6 160)">${planeet("zon",58)}</g>
+      ${[70,115,160,205,250].map(y=>`<path d="M62 ${y} H${y===160?180:375}" stroke="#FFE27A" stroke-width="2" stroke-dasharray="6 10" opacity=".35"/>`).join("")}
+      <circle cx="${E[0]}" cy="${E[1]}" r="${BAAN}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="4 6"/>
+      <g id="doelmaan"></g>
+      <g transform="translate(${E[0]} ${E[1]})">${planeet("aarde",24)}<path d="M0 -24 A24 24 0 0 1 0 24Z" fill="#0B0726" opacity=".55"/></g>
+      <line id="kijklijn" x1="${E[0]}" y1="${E[1]}" x2="${E[0]}" y2="${E[1]}" stroke="#7CF0FF" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/>
+      <g id="maanG" data-t="maan" style="cursor:grab">${maanBoven()}</g>
+      <text x="${E[0]+48}" y="${E[1]-BAAN-10}" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#fff" opacity=".7">↺</text>`;
+    $("scene").innerHTML=s; zet(phi,false);
+  }
+  function zet(nieuw,animeer){
+    phi=nieuw; const x=E[0]+BAAN*Math.cos(phi*Math.PI/180), y=E[1]+BAAN*Math.sin(phi*Math.PI/180);
+    const g=$("maanG"); g.classList.toggle("glijd",!!animeer); g.style.transform=`translate(${x}px,${y}px)`;
+    const l=$("kijklijn"); l.setAttribute("x2",x); l.setAttribute("y2",y);
+    const f=stand(); $("vanaarde").innerHTML=`<svg viewBox="-26 -26 52 52" aria-hidden="true">${maanSVG(f,22)}</svg><span><small>Vanaf de aarde zie je:</small><b>${NAAMNU(f)}</b></span>`;
+  }
+  function controleer(){
+    if(busy||!taak) return;
+    if(klopt(taak,stand())){ busy=true; $("doelmaan").innerHTML=""; gids("blij"); playFrom(GOOD); gedaan++; dotjes(taken.length,gedaan);
+      praat("wm|goed|"+taak,()=>later(()=>{ r++; wissel(); if(r>=taken.length) klaar(`Nu weet ${KIDS.length>1?"iedereen":"jij"} waarom de maan verandert!`,"wm|klaar"); else nieuweTaak() },700)) }
+  }
+  function nieuweTaak(){
+    taak=taken[r]; busy=false; toonBeurt(true); dotjes(taken.length,gedaan); $("doelmaan").innerHTML="";
+    // de maan begint ver van het doel
+    const doelPhi=180-360*(taak==="halve"&&!GEV?.25:DOEL[taak]); zet(doelPhi+180+rnd(-30,30),true);
+    praat("wm|"+taak,null,`${KIDS[turn]}:`);
+  }
+  function onder(){
+    const o=$("onder"); o.querySelectorAll(".maanpaneel").forEach(x=>x.remove());
+    const d=document.createElement("div"); d.className="maanpaneel";
+    d.appendChild(knop("draaiknop klein","↺",()=>{ if(busy) return; play("plop"); zet(phi-30,true); later(controleer,500) }));
+    const v=document.createElement("div"); v.id="vanaarde"; v.className="vanaarde"; d.appendChild(v);
+    d.appendChild(knop("draaiknop klein","↻",()=>{ if(busy) return; play("plop"); zet(phi+30,true); later(controleer,500) }));
+    o.appendChild(d);
+  }
+  function hoekVan(e){ const b=$("scene").getBoundingClientRect(), sx=b.width/400; return Math.atan2(e.clientY-(b.top+E[1]*sx),e.clientX-(b.left+E[0]*sx))*180/Math.PI }
+  function koppel(){
+    const svg=$("scene");
+    svg.onpointerdown=e=>{ if(busy) return; sleep=true; try{svg.setPointerCapture(e.pointerId)}catch(x){} zet(hoekVan(e),false) };
+    svg.onpointermove=e=>{ if(sleep) zet(hoekVan(e),false) };
+    svg.onpointerup=svg.onpointercancel=()=>{ if(!sleep) return; sleep=false; controleer() };
+  }
+  return {
+    start(){ scene(true); $("onder").innerHTML=""; onder(); phi=0;
+      taken=GEV?shuffle(["vol","nieuw","halve","halve2","sikkel","bijna","vol","nieuw"]):shuffle(["vol","nieuw","halve","vol","nieuw","halve"]);
+      r=0; gedaan=0; teken(); koppel(); busy=true; toonBeurt(true); dotjes(taken.length,0); praat(GEV?"wm|startg":"wm|start",()=>nieuweTaak()) },
+    help(){ if(busy||!taak) return;
+      const f=taak==="halve"&&!GEV?.25:DOEL[taak], dp=(180-360*f)*Math.PI/180;
+      $("doelmaan").innerHTML=`<g class="wijs" transform="translate(${E[0]+BAAN*Math.cos(dp)} ${E[1]+BAAN*Math.sin(dp)})"><circle r="19" fill="none" stroke="#FFD23F" stroke-width="3" stroke-dasharray="5 4"/></g>`;
+      zeg("wm|help") }
+  };
+}
 /* ================= 4. PLANETEN-PUZZEL ================= */
 function puzzel(){
   let rondes=[], c=0, open=new Set(), gekozen=null, gedaan=0, totaal=0;
@@ -710,6 +786,7 @@ const SPELLEN=[
   {pic:"🚀",naam:"Raket-race",sub:"Bliep noemt een planeet. Vlieg erheen!",sub1:"Moeilijkere raadsels: welke planeet bedoelt Bliep?",g:"01",maak:raket},
   {pic:"🌍",naam:"Dag of nacht?",sub:"Draai de aarde. Wanneer wordt het nacht bij het huisje?",sub1:"Ook ochtend en avond: waar komt de zon op?",g:"01",maak:dagnacht},
   {pic:"🌙",naam:"Maan op volgorde",sub:"Van sikkeltje tot volle maan. Wat komt eerst?",sub1:"Vijf stapjes: van nieuwe maan tot volle maan, en terug.",g:"01",maak:maan},
+  {pic:"🔦",naam:"Waarom verandert de maan?",sub:"De zon schijnt op de maan. Draai de maan om de aarde en kijk wat je ziet.",sub1:"Ook sikkels en bijna-volle manen: groeit hij, of krimpt hij?",g:"01",maak:waaromMaan},
   {pic:"🪐",naam:"Planeten-puzzel",sub:"Zet elke planeet op zijn eigen plek.",sub1:"Alle acht, zonder voorbeeld. Weet jij de volgorde?",g:"01",maak:puzzel},
   {pic:"📅",naam:"Kosmische kalender",sub:"Stel je voor: alles wat er ooit gebeurde, in één jaar.",g:"1",maak:kalender},
   {pic:"🦘",naam:"Springen op planeten",sub:"Op welke planeet spring je het hoogst?",g:"1",maak:springen},
