@@ -318,7 +318,7 @@ function klinkt(keys,elems,klaar){ // speelt klanken na elkaar en laat steeds de
   stap();
 }
 const toon=k=>groot?k.toUpperCase():k;
-function kaartWoord(){ const s=strook.join(""); return WORDS.find(w=>w[0]===s)||null }
+function kaartWoord(){ const s=strook.join(""); return [...WORDS,...GEV.lang,...GEV.spel].find(w=>w[0]===s&&CLIPS["w|"+w[0]])||null }
 function tekenStrook(){
   const w=kaartWoord();
   $("show").innerHTML=(w?`<span class="pic">${w[1]}</span>`:"")+`<span class="word${strook.length>5?" klein":""} strook">${strook.length?strook.map(k=>`<span class="kl">${toon(k)}</span>`).join(""):'<span class="leeg">tik op een letter</span>'}</span>`;
