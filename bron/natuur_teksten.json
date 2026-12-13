@@ -1,531 +1,531 @@
 {
-"f|egel": "Dit is Eef de egel. Egels eten slakken, wormen en kevers. 's Nachts gaan ze op pad.",
-"f|bij": "De bij drinkt nectar uit bloemen. Zo helpt ze de bloemen en bomen om vruchten te maken.",
-"f|vlinder": "Een vlinder was eerst een rups. Hij drinkt nectar met een lange tong, die hij kan oprollen.",
-"f|kikker": "De kikker kan heel ver springen. Hij vangt vliegjes met zijn lange plaktong.",
-"f|libel": "De libel is een supersnelle vlieger. Hij vangt muggen boven het water.",
-"f|merel": "De merel zingt al heel vroeg in de ochtend. Hij trekt regenwormen uit het gras.",
-"f|koolmees": "De koolmees heeft een geel buikje met een zwarte streep. Hij eet heel veel rupsen.",
-"f|lieveheersbeestje": "Het lieveheersbeestje eet bladluizen. Daar zijn de planten blij mee!",
-"f|eekhoorn": "De eekhoorn klimt heel snel in bomen. Met zijn grote staart houdt hij zijn evenwicht.",
-"f|zwaluw": "De zwaluw vangt vliegjes in de lucht. In de herfst vliegt hij helemaal naar Afrika.",
-"f|roodborst": "Het roodborstje is het hele jaar in Nederland. Hij zingt zelfs in de winter.",
-"f|boom": "In de appelboom wonen veel diertjes. Uit de bloesem groeien appels.",
-"f|heg": "In de heg kunnen vogels veilig een nestje bouwen.",
-"f|bloemen": "Bloemen geven nectar aan bijen en vlinders.",
-"f|bladerhoop": "In een hoop bladeren is het warm en droog. Fijn voor egels en kevertjes.",
-"f|vijver": "In de vijver wonen kikkers, en libellen leggen er hun eitjes.",
-"f|insectenhotel": "In het insectenhotel wonen wilde bijen en kevertjes.",
-"f|nestkastje": "In het nestkastje bouwt de koolmees een nest voor haar jongen.",
-"f|kikkerdril": "Kikkerdril zijn eitjes van de kikker. Daar komen dikkopjes uit.",
-"f|appel": "Appels groeien alleen als de bijen de bloesem hebben bezocht.",
-"f|paddenstoel": "Een paddenstoel ruimt dode bladeren en takken op. Je mag hem niet eten!",
-"f|vetbol": "Een vetbolletje is lekker eten voor vogels als het koud is.",
-"f|bloesem": "In de lente krijgt de appelboom roze bloesem.",
-"f|winter|egel": "Sst, Eef houdt een winterslaap. Ze slaapt tot de lente in de bladerhoop.",
-"f|winter|vijver": "De vijver is bevroren. De kikkers slapen in de modder op de bodem.",
-"f|winter|boom": "In de winter heeft de appelboom geen blaadjes. Hij rust uit tot de lente.",
-"f|winter|bloemen": "In de winter rusten de bloemen onder de grond.",
-"f|winter|insectenhotel": "In de winter slapen de lieveheersbeestjes en bijtjes in het insectenhotel.",
-"f|winter|eekhoorn": "De eekhoorn houdt geen winterslaap. Hij zoekt de nootjes die hij heeft verstopt.",
-"f|winter|koolmees": "In de winter is er weinig eten. De koolmees is blij met een vetbolletje.",
-"f|winter|merel": "De merel zoekt in de winter naar besjes.",
-"f|winter|bladerhoop": "Onder de bladeren houdt Eef haar winterslaap. Lekker warm!",
-"f|winter|roodborst": "Het roodborstje blijft de hele winter hier. Hij zingt zelfs als het sneeuwt.",
-"f|lente|boom": "In de lente krijgt de appelboom roze bloesem. De bijen komen erop af.",
-"f|lente|merel": "De merel bouwt een nest in de heg en legt blauwe eitjes.",
-"f|lente|heg": "Kijk, in de heg ligt een nestje met blauwe eitjes van de merel.",
-"f|lente|egel": "Eef is net wakker uit haar winterslaap. Ze heeft honger!",
-"f|lente|zwaluw": "De zwaluw is terug uit Afrika! Hij heeft heel ver gevlogen.",
-"f|lente|kikkerdril": "Dat is kikkerdril: allemaal eitjes van de kikker. Daar komen dikkopjes uit.",
-"f|zomer|kikker": "Uit de dikkopjes zijn kleine kikkers gegroeid.",
-"f|zomer|boom": "De bijen hebben de bloesem bezocht. Nu groeien er appeltjes.",
-"f|zomer|appel": "De appeltjes zijn nog groen en klein. In de herfst zijn ze rijp.",
-"f|herfst|eekhoorn": "De eekhoorn verstopt nootjes in de grond, voor in de winter.",
-"f|herfst|boom": "De bladeren worden geel en oranje en vallen op de grond.",
-"f|herfst|egel": "Eef eet zich dik voor de winterslaap.",
-"f|herfst|appel": "De appels zijn rijp en vallen uit de boom. Lekker!",
-"f|herfst|bladerhoop": "Van de gevallen bladeren maakt Eef straks een warm bed.",
-"f|herfst|bloemen": "In de herfst zijn de meeste bloemen uitgebloeid.",
-"f|herfst|kikker": "De kikker zoekt al een plekje voor de winter.",
-"dat|egel": "Dat is Eef de egel.",
-"dat|bij": "Dat is een bij.",
-"dat|vlinder": "Dat is een vlinder.",
-"dat|kikker": "Dat is een kikker.",
-"dat|libel": "Dat is een libel.",
-"dat|merel": "Dat is een merel.",
-"dat|koolmees": "Dat is een koolmees.",
-"dat|lieveheersbeestje": "Dat is een lieveheersbeestje.",
-"dat|eekhoorn": "Dat is een eekhoorn.",
-"dat|zwaluw": "Dat is een zwaluw.",
-"dat|roodborst": "Dat is een roodborstje.",
-"dat|boom": "Dat is de appelboom.",
-"dat|heg": "Dat is de heg.",
-"dat|bloemen": "Dat zijn de bloemen.",
-"dat|bladerhoop": "Dat is de bladerhoop.",
-"dat|vijver": "Dat is de vijver.",
-"dat|insectenhotel": "Dat is het insectenhotel.",
-"dat|nestkastje": "Dat is het nestkastje.",
-"dat|kikkerdril": "Dat is kikkerdril.",
-"dat|appel": "Dat is een appel.",
-"dat|paddenstoel": "Dat is een paddenstoel.",
-"dat|vetbol": "Dat is een vetbolletje.",
-"dat|bloesem": "Dat is bloesem.",
-"b|start": "Deze tuin is nog leeg. Maak jij er een mooie tuin van? Kies iets hieronder, en tik dan in de tuin waar het moet komen. Welke dieren komen er wonen?",
-"b|tik": "Tik nu in de tuin waar het moet komen.",
-"b|kies": "Kies eerst hieronder wat je wilt neerzetten.",
-"b|gum": "Tik op wat je wilt weghalen.",
-"b|vol": "Daar is geen plek meer voor. Haal eerst iets weg.",
-"weg|een": "Weg is hij!",
-"h|koolmees": "Het nestkastje hangt er. Maar waar vindt de koolmees eten voor haar jongen? Ze eet rupsen uit een boom.",
-"h|lieveheersbeestje": "Het insectenhotel staat er. Maar wat eet een lieveheersbeestje? Bladluizen, en die zitten op bloemen.",
-"b|help": "Kies iets hieronder, en tik dan in de tuin. Je kunt alles ook verslepen met je vinger. Sommige dieren hebben twee dingen nodig!",
-"b|klaar": "De tuin zit vol leven! Alle dieren en planten hebben elkaar nodig.",
-"k|bij": "Daar komt de bij! Ze houdt van bloemen.",
-"k|vlinder": "Daar fladdert een vlinder! Hij drinkt nectar uit de bloemen.",
-"k|kikker": "Kwaak! Een kikker springt in de vijver.",
-"k|libel": "Zoef! Een libel vliegt boven de vijver.",
-"k|egel": "Daar komt Eef de egel! Ze woont graag in de bladerhoop.",
-"k|merel": "Een merel! Hij bouwt een nestje in de heg.",
-"k|koolmees": "Een koolmees! Ze woont in het nestkastje en vangt rupsen in de boom.",
-"k|lieveheersbeestje": "Een lieveheersbeestje! Het woont in het insectenhotel en eet de bladluizen van de bloemen.",
-"k|eekhoorn": "Een eekhoorn! Hij klimt in de boom.",
-"k|appels": "Kijk! De bijen bezoeken de bloesem. Nu groeien er appels!",
-"w|bij": "De bij vliegt weg. Er zijn geen bloemen meer.",
-"w|vlinder": "De vlinder fladdert weg. Er zijn geen bloemen meer.",
-"w|kikker": "De kikker springt weg. Er is geen water meer.",
-"w|libel": "De libel vliegt weg. Er is geen water meer.",
-"w|egel": "Eef loopt weg. Ze heeft geen bladerhoop meer.",
-"w|merel": "De merel vliegt weg. Hij kan geen nestje meer bouwen.",
-"w|koolmees": "De koolmees vliegt weg. Ze mist haar huisje of haar eten.",
-"w|lieveheersbeestje": "Het lieveheersbeestje kruipt weg. Het mist zijn huisje of zijn eten.",
-"w|eekhoorn": "De eekhoorn rent weg. Er is geen boom meer.",
-"w|appels": "Zonder bijen groeien er geen appels.",
-"weg|boom": "De boom is weg.",
-"al|boom": "De boom staat erin. Mooi!",
-"weg|heg": "De heg is weg.",
-"al|heg": "De heg staat erin. Mooi!",
-"weg|bloemen": "De bloemen is weg.",
-"al|bloemen": "De bloemen staat erin. Mooi!",
-"weg|bladerhoop": "De bladerhoop is weg.",
-"al|bladerhoop": "De bladerhoop staat erin. Mooi!",
-"weg|vijver": "De vijver is weg.",
-"al|vijver": "De vijver staat erin. Mooi!",
-"weg|insectenhotel": "Het insectenhotel is weg.",
-"al|insectenhotel": "Het insectenhotel staat erin. Mooi!",
-"weg|nestkastje": "Het nestkastje is weg.",
-"al|nestkastje": "Het nestkastje staat erin. Mooi!",
-"j|start": "Ik ben Eef de egel. Kom mee door het jaar! Ik stel je vragen over de tuin. Tik het goede antwoord aan in de tuin.",
-"j|fout": "Dat is het niet. Kijk nog eens goed!",
-"j|help": "Kijk goed. Ik laat zien waar het is!",
-"j|klaar": "Een heel jaar rond! Nu weet jij hoe de tuin verandert.",
-"r|start": "Kies een seizoen, en tik op alles wat je ziet. Dan vertel ik je er iets over.",
-"s|lente": "Het is lente! De bloemen komen op en de vogels zingen.",
-"s|zomer": "Het is zomer! Het is warm en alles groeit.",
-"s|herfst": "Het is herfst! De bladeren vallen van de bomen.",
-"s|winter": "Het is winter! Het is koud, en sommige dieren slapen.",
-"s|nulente": "Het is nu lente, net als buiten! De bloemen komen op en de vogels zingen.",
-"s|nuzomer": "Het is nu zomer, net als buiten! Het is warm en alles groeit.",
-"s|nuherfst": "Het is nu herfst, net als buiten! De bladeren vallen van de bomen.",
-"s|nuwinter": "Het is nu winter, net als buiten! Het is koud, en sommige dieren slapen.",
-"q|winter|0": "Waar slaapt Eef de egel in de winter? Tik erop!",
-"q|winter|1": "Welke vogel met een rood borstje zingt ook in de winter?",
-"q|winter|2": "Wie zoekt de nootjes die hij in de herfst heeft verstopt?",
-"q|lente|0": "Wat drijft er in de vijver? Tik erop!",
-"q|lente|1": "Wie bouwt een nestje in de heg?",
-"q|lente|2": "Welke vogel is net terug uit Afrika?",
-"q|zomer|0": "Wie drinkt zoete nectar uit de bloemen?",
-"q|zomer|1": "Wie vliegt er heel snel boven de vijver?",
-"q|zomer|2": "Wie is er uit het kikkerdril gegroeid?",
-"q|herfst|0": "Wie verstopt nootjes voor de winter?",
-"q|herfst|1": "Wat valt er in de herfst uit de boom? Tik erop!",
-"q|herfst|2": "Wat groeit er in de herfst uit de grond? Tik erop!",
-"wq|woont|egel": "Waar woont de egel?",
-"wu|woont|egel": "Ja! De egel woont in de bladerhoop. Daar houdt ze ook haar winterslaap.",
-"wq|woont|kikker": "Waar woont de kikker?",
-"wu|woont|kikker": "Ja! De kikker woont in de vijver. Daar legt hij ook zijn eitjes.",
-"wq|woont|koolmees": "Waar woont de koolmees?",
-"wu|woont|koolmees": "Ja! De koolmees maakt haar nest in het nestkastje.",
-"wq|woont|merel": "Waar woont de merel?",
-"wu|woont|merel": "Ja! De merel bouwt een nest in de heg.",
-"wq|woont|lieveheersbeestje": "Waar woont het lieveheersbeestje?",
-"wu|woont|lieveheersbeestje": "Ja! In het insectenhotel kruipt het lieveheersbeestje weg als het koud is.",
-"wq|woont|eekhoorn": "Waar woont de eekhoorn?",
-"wu|woont|eekhoorn": "Ja! De eekhoorn woont hoog in de boom, in een nest van takjes.",
-"wq|woont|libel": "Waar woont de libel?",
-"wu|woont|libel": "Ja! De libel legt haar eitjes in de vijver. De jonge libellen leven eerst onder water.",
-"wq|eet|egel": "Wat eet de egel?",
-"wu|eet|egel": "Ja! Egels eten slakken. Daar zijn mensen met een moestuin blij mee.",
-"wq|eet|merel": "Wat eet de merel?",
-"wu|eet|merel": "Ja! De merel trekt regenwormen uit het gras.",
-"wq|eet|koolmees": "Wat eet de koolmees?",
-"wu|eet|koolmees": "Ja! Koolmezen eten heel veel rupsen. Een koolmeesgezin eet er duizenden!",
-"wq|eet|lieveheersbeestje": "Wat eet het lieveheersbeestje?",
-"wu|eet|lieveheersbeestje": "Ja! Het lieveheersbeestje eet bladluizen.",
-"wq|eet|eekhoorn": "Wat eet de eekhoorn?",
-"wu|eet|eekhoorn": "Ja! De eekhoorn eet nootjes. Hij verstopt ze ook voor de winter.",
-"wq|eet|bij": "Wat eet de bij?",
-"wu|eet|bij": "Ja! De bij drinkt nectar uit de bloemen.",
-"wq|eet|kikker": "Wat eet de kikker?",
-"wu|eet|kikker": "Ja! De kikker vangt muggen met zijn plaktong.",
-"wq|eet|vlinder": "Wat eet de vlinder?",
-"wu|eet|vlinder": "Ja! De vlinder drinkt nectar uit de bloemen.",
-"ww|start": "Ik vraag je iets over de dieren. Tik het goede plaatje aan.",
-"ww|klaar": "Goed zo! Nu weet jij wie waar woont en wie wat eet.",
-"kq|start": "In de natuur eet iedereen iets, en wordt bijna iedereen ook weer opgegeten. Dat heet een voedselketen. Weet jij wie er op het vraagteken hoort?",
-"kq|keten": "Wie hoort er op het vraagteken?",
-"kq|klaar": "Knap! Nu weet jij hoe alles in de natuur samenhangt.",
-"ku|c1": "Ja! De rups eet blaadjes, de koolmees eet de rups, en de sperwer jaagt op de koolmees.",
-"ku|c3": "Ja! De slak eet blaadjes, en de egel eet de slak.",
-"ku|c4": "Ja! De kikker eet muggen, en de reiger eet de kikker.",
-"ku|c6": "Ja! Bladluizen zuigen sap uit de plant, en het lieveheersbeestje eet de bladluizen.",
-"ku|c7": "Ja! De worm eet dode blaadjes, de merel eet de worm, en de sperwer jaagt op de merel.",
-"wa|bij": "Stel je voor: er zijn geen bijen meer. Wat gebeurt er dan?",
-"wau|bij": "Ja! Zonder bijen wordt de bloesem niet bezocht, en dan groeien er geen appels.",
-"wa|rups": "Er zijn geen rupsen meer. Wie krijgt dan honger?",
-"wau|rups": "Ja! De koolmees heeft rupsen nodig om haar jongen te voeren.",
-"wa|gif": "Iemand spuit gif op de bladluizen. Wie heeft dan geen eten meer?",
-"wau|gif": "Ja! Het lieveheersbeestje eet bladluizen. En gif is ook slecht voor de bijen.",
-"wa|vijver": "De vijver wordt dichtgegooid. Wie moet er dan weg?",
-"wau|vijver": "Ja! De kikker heeft water nodig. De libel ook!",
-"wa|blad": "Alle bladeren worden opgeruimd. Wie heeft het dan koud in de winter?",
-"wau|blad": "Ja! De egel slaapt in de winter onder de bladeren. Laat dus een hoekje van de tuin rommelig!",
-"wa|slak": "Er zijn heel veel slakken in de tuin. Wie is daar blij mee?",
-"wau|slak": "Ja! De egel smult van slakken. Zo blijft alles in evenwicht.",
-"wi|start": "Sommige dieren lijken heel erg op elkaar. Kijk goed! Wie is het?",
-"wi|mees": "Is dit een koolmees of een pimpelmees?",
-"wi|kikker": "Is dit een kikker of een pad?",
-"wi|bij": "Is dit een bij of een zweefvlieg?",
-"wi|spoor": "Van wie is dit pootje?",
-"wi|klaar": "Wat een natuurkenners! Nu weet jij het verschil.",
-"wiu|koolmees": "Ja, een koolmees! Hij heeft een zwarte kop, witte wangen en een zwarte streep over zijn buik.",
-"wiu|pimpelmees": "Ja, een pimpelmees! Hij is kleiner en heeft een blauw petje.",
-"wiu|kikker": "Ja, een kikker! Hij heeft een gladde, natte huid en springt ver.",
-"wiu|pad": "Ja, een pad! Hij is bruin met bultjes, en hij loopt meer dan dat hij springt.",
-"wiu|bij": "Ja, een bij! Ze is harig en verzamelt stuifmeel.",
-"wiu|zweefvlieg": "Ja, een zweefvlieg! Hij lijkt op een wesp, maar hij kan niet steken. Hij kan stil in de lucht hangen.",
-"wiu|vogelpoot": "Ja, een vogel! Drie teentjes naar voren en één naar achteren.",
-"wiu|eendenpoot": "Ja, een eend! Tussen de tenen zitten zwemvliezen.",
-"wiu|egelpoot": "Ja, een egel! Vijf kleine teentjes, net een handje.",
-"wiu|vospoot": "Ja, een vos! Vier teentjes en een kussentje in het midden.",
-"g|start": "Hoe groeit het? Tik de plaatjes aan in de goede volgorde. Wat komt er eerst?",
-"g|fout": "Nee, dat komt later. Wat komt er eerst?",
-"g|help": "Kijk, dit plaatje komt nu!",
-"g|klaar": "Alles is gegroeid! Nu weet jij hoe het groeit.",
-"gi|vlinder": "Hoe wordt het een vlinder?",
-"gi|kikker": "Hoe wordt het een kikker?",
-"gi|bloem": "Hoe wordt het een bloem?",
-"gi|appel": "Hoe groeit een appel?",
-"gi|merel": "Hoe wordt het een merel?",
-"gk|vlinder": "De vlinder legt eitjes. Uit een eitje kruipt een rups. De rups eet en eet, en maakt een pop. Uit de pop komt een vlinder!",
-"gk|kikker": "Uit het kikkerdril komen dikkopjes. Ze krijgen pootjes, hun staart verdwijnt, en dan is het een kikker!",
-"gk|bloem": "Een zaadje in de grond krijgt water en zon. Er komt een plantje, dan een knop, en dan een bloem!",
-"gk|appel": "De appelboom bloeit. Een bij bezoekt de bloesem. Dan groeit er een klein appeltje, en in de herfst is het een rode appel!",
-"gk|merel": "De merel bouwt een nest en legt eitjes. Daar komen kuikentjes uit. Papa en mama geven ze wormen, en dan worden het grote merels.",
-"gs|eitjes": "Eitjes.",
-"gs|rups": "Een rups.",
-"gs|pop": "Een pop.",
-"gs|vlinder": "Een vlinder!",
-"gs|kikkerdril": "Kikkerdril.",
-"gs|dikkopje": "Een dikkopje.",
-"gs|pootjes": "Een dikkopje met pootjes.",
-"gs|kikker": "Een kikker!",
-"gs|zaadje": "Een zaadje.",
-"gs|kiem": "Een klein plantje.",
-"gs|knop": "Een plant met een knop.",
-"gs|bloem2": "Een bloem!",
-"gs|bloesem": "Bloesem.",
-"gs|bijbloesem": "Een bij op de bloesem.",
-"gs|groenappel": "Een klein groen appeltje.",
-"gs|rodeappel": "Een rode appel!",
-"gs|nest": "Een nest.",
-"gs|nesteitjes": "Eitjes in het nest.",
-"gs|kuikens": "Kuikentjes.",
-"gs|merel": "Een merel!",
-"sp|start": "Neem deze speurkaart mee naar buiten! Tik aan wat je hebt gevonden. Dan hangt het aan de slinger in de tuin.",
-"sp|help": "Ga naar buiten en zoek de dingen op de kaart. Heb je iets gevonden? Tik erop!",
-"sp|gevonden": "Gevonden!",
-"sp|nog": "Toch nog niet gevonden? Kijk maar goed als je buiten bent.",
-"sp|klaar": "De speurkaart is vol! Wat goed gezocht.",
-"sp|kaartlente": "De speurkaart van de lente.",
-"sp|kaartzomer": "De speurkaart van de zomer.",
-"sp|kaartherfst": "De speurkaart van de herfst.",
-"sp|kaartwinter": "De speurkaart van de winter.",
-"sp|dennenappel": "Een dennenappel komt van de den. Er zitten zaadjes in, en die eten eekhoorns graag.",
-"sp|mos": "Mos is zacht en groen, ook in de winter. Het groeit op stenen en op bomen.",
-"sp|veer": "Een veer is van een vogel. Vogels verliezen soms een veer, en dan groeit er een nieuwe.",
-"sp|vogelpoot": "Een pootafdruk in de modder of in de sneeuw. Welk dier is hier gelopen?",
-"sp|hulst": "De rode besjes van de hulst zijn eten voor vogels. Voor mensen zijn ze giftig, dus niet opeten!",
-"sp|ijs": "Als het vriest, wordt water ijs. Kijk, ijspegels!",
-"sp|takknop": "Aan de kale takken zitten al knoppen. Daar komen in de lente nieuwe blaadjes uit.",
-"sp|madeliefje": "Het madeliefje gaat 's avonds dicht, en 's ochtends weer open.",
-"sp|paardenbloem": "Uit de gele paardenbloem wordt later een pluizenbol. Blaas maar!",
-"sp|bloesem": "Uit de bloesem groeien later vruchten, als de bijen langs zijn geweest.",
-"sp|kikkerdril": "Kikkerdril zijn eitjes van de kikker. Kijk er goed naar, maar laat ze in het water.",
-"sp|lieveheersbeestje": "Tel de stippen van het lieveheersbeestje! Het eet bladluizen.",
-"sp|slak": "Een slak draagt zijn huisje op zijn rug. Hij houdt van nat weer.",
-"sp|nesteitjes": "Een vogelnest! Kijk van een afstandje, dan schrikt de vogel niet.",
-"sp|merel": "Hoor je de merel zingen? Het mannetje is zwart met een oranje snavel.",
-"sp|klaproos": "De klaproos is felrood en groeit langs de kant van de weg.",
-"sp|mier": "Mieren werken samen. Ze kunnen dingen dragen die veel zwaarder zijn dan zijzelf.",
-"sp|braam": "Bramen zijn rijp als ze zwart zijn. Lekker, maar pas op voor de stekels!",
-"sp|klaver": "Vind je een klavertje vier? Dat brengt geluk! Bijen houden van de bloemetjes van klaver.",
-"sp|eikel": "Een eikel komt van de eik. Eekhoorns verstoppen eikels, en zo groeien er nieuwe eiken.",
-"sp|kastanje": "Een kastanje zit in een stekelig jasje. Niet opeten, wel mee knutselen!",
-"sp|herfstblad": "In de herfst worden de bladeren geel, oranje en rood, en dan vallen ze.",
-"sp|spinnenweb": "De spin maakt een web om vliegjes te vangen. Met dauw erop zie je het goed.",
-"sp|helikopter": "Het zaadje van de esdoorn draait als een helikoptertje naar beneden. Gooi het maar omhoog!",
-"sp|worm": "De regenworm maakt de grond los en eet dode blaadjes. Hij is heel belangrijk voor de tuin.",
-"sp|maand0": "De speurkaart van januari.",
-"sp|maand1": "De speurkaart van februari.",
-"sp|maand2": "De speurkaart van maart.",
-"sp|maand3": "De speurkaart van april.",
-"sp|maand4": "De speurkaart van mei.",
-"sp|maand5": "De speurkaart van juni.",
-"sp|maand6": "De speurkaart van juli.",
-"sp|maand7": "De speurkaart van augustus.",
-"sp|maand8": "De speurkaart van september.",
-"sp|maand9": "De speurkaart van oktober.",
-"sp|maand10": "De speurkaart van november.",
-"sp|maand11": "De speurkaart van december.",
-"sp|sneeuwklokje": "Het sneeuwklokje bloeit als eerste, soms als er nog sneeuw ligt.",
-"sp|katjes": "De katjes van de hazelaar hangen al vroeg aan de struik. Ze zitten vol geel stuifmeel.",
-"sp|krokus": "De krokus is een van de eerste bloemen voor de bijen. Hij gaat open als de zon schijnt.",
-"sp|dikkopje": "Dikkopjes zwemmen in de sloot. Straks krijgen ze pootjes en worden het kikkers.",
-"sp|rups": "Een rups eet heel veel blaadjes. Later wordt hij een vlinder.",
-"sp|rodeappel": "De appels zijn rijp. Ook vogels en wespen smullen ervan.",
-"sp|zwaluw": "Zwaluwen vliegen snel en laag over het gras om vliegjes te vangen.",
-"sp|koolmees": "Hoor je de koolmees? Hij roept: tie-tuu, tie-tuu.",
-"qg|winter|0": "Wat hangt er in de boom, als eten voor de vogels? Tik erop!",
-"qg|winter|1": "Waar houden de kikkers hun winterslaap? Tik erop!",
-"qg|winter|2": "Welke vogel is in de winter blij met het vetbolletje?",
-"qg|winter|3": "Waar slapen de lieveheersbeestjes in de winter?",
-"qg|lente|0": "Welke vogel legt blauwe eitjes in de heg?",
-"qg|lente|1": "Wie eet de bladluizen van de jonge plantjes?",
-"qg|lente|2": "Wie is net wakker na de winterslaap, en heeft honger?",
-"qg|lente|3": "Waar komen straks de dikkopjes uit? Tik erop!",
-"qg|zomer|0": "Waar legt de libel haar eitjes? Tik erop!",
-"qg|zomer|1": "Welk dier was eerst een rups, en daarna een pop?",
-"qg|zomer|2": "Dankzij wie groeien er appels? Tik op dat diertje!",
-"qg|zomer|3": "Wie eet heel veel rupsen om haar jongen te voeren?",
-"qg|herfst|0": "Wie ruimt de dode bladeren op, maar is geen dier?",
-"qg|herfst|1": "Wie eet zich nu dik voor de winterslaap?",
-"qg|herfst|2": "Welke vogel met een rood borstje blijft de hele winter in de tuin?",
-"qg|herfst|3": "Wie zoekt al een plekje in de modder voor de winter?",
-"vragen": {
-"winter": [
-{
-"k": "q|winter|0",
-"goed": [
-"egel",
-"bladerhoop"
-]
-},
-{
-"k": "q|winter|1",
-"goed": [
-"roodborst"
-]
-},
-{
-"k": "q|winter|2",
-"goed": [
-"eekhoorn"
-]
-}
-],
-"lente": [
-{
-"k": "q|lente|0",
-"goed": [
-"kikkerdril"
-]
-},
-{
-"k": "q|lente|1",
-"goed": [
-"merel"
-]
-},
-{
-"k": "q|lente|2",
-"goed": [
-"zwaluw"
-]
-}
-],
-"zomer": [
-{
-"k": "q|zomer|0",
-"goed": [
-"bij",
-"vlinder"
-]
-},
-{
-"k": "q|zomer|1",
-"goed": [
-"libel"
-]
-},
-{
-"k": "q|zomer|2",
-"goed": [
-"kikker"
-]
-}
-],
-"herfst": [
-{
-"k": "q|herfst|0",
-"goed": [
-"eekhoorn"
-]
-},
-{
-"k": "q|herfst|1",
-"goed": [
-"appel",
-"boom"
-]
-},
-{
-"k": "q|herfst|2",
-"goed": [
-"paddenstoel"
-]
-}
-]
-},
-"vragenG": {
-"winter": [
-{
-"k": "qg|winter|0",
-"goed": [
-"vetbol"
-]
-},
-{
-"k": "qg|winter|1",
-"goed": [
-"vijver"
-]
-},
-{
-"k": "qg|winter|2",
-"goed": [
-"koolmees"
-]
-},
-{
-"k": "qg|winter|3",
-"goed": [
-"insectenhotel"
-]
-}
-],
-"lente": [
-{
-"k": "qg|lente|0",
-"goed": [
-"merel",
-"heg"
-]
-},
-{
-"k": "qg|lente|1",
-"goed": [
-"lieveheersbeestje"
-]
-},
-{
-"k": "qg|lente|2",
-"goed": [
-"egel"
-]
-},
-{
-"k": "qg|lente|3",
-"goed": [
-"kikkerdril"
-]
-}
-],
-"zomer": [
-{
-"k": "qg|zomer|0",
-"goed": [
-"vijver"
-]
-},
-{
-"k": "qg|zomer|1",
-"goed": [
-"vlinder"
-]
-},
-{
-"k": "qg|zomer|2",
-"goed": [
-"bij"
-]
-},
-{
-"k": "qg|zomer|3",
-"goed": [
-"koolmees"
-]
-}
-],
-"herfst": [
-{
-"k": "qg|herfst|0",
-"goed": [
-"paddenstoel"
-]
-},
-{
-"k": "qg|herfst|1",
-"goed": [
-"egel"
-]
-},
-{
-"k": "qg|herfst|2",
-"goed": [
-"roodborst"
-]
-},
-{
-"k": "qg|herfst|3",
-"goed": [
-"kikker"
-]
-}
-]
-},
-"z|egel": "Waar is Eef de egel?",
-"z|bij": "Zoek de bij!",
-"z|vlinder": "Waar is de vlinder?",
-"z|kikker": "Waar zit de kikker?",
-"z|libel": "Zoek de libel!",
-"z|merel": "Waar is de merel? Hij is helemaal zwart.",
-"z|koolmees": "Zoek de koolmees, met zijn gele buikje!",
-"z|lieveheersbeestje": "Waar is het lieveheersbeestje?",
-"z|eekhoorn": "Zoek de eekhoorn!",
-"z|zwaluw": "Waar vliegt de zwaluw?",
-"z|roodborst": "Zoek het roodborstje!",
-"z|kikkerdril": "Waar is het kikkerdril?",
-"z|appel": "Zoek een appel!",
-"z|paddenstoel": "Waar is de paddenstoel?",
-"z|vetbol": "Zoek het vetbolletje!",
-"z|boom": "Waar is de appelboom?",
-"z|heg": "Zoek de heg!",
-"z|bloemen": "Waar zijn de bloemen?",
-"z|bladerhoop": "Zoek de bladerhoop!",
-"z|vijver": "Waar is de vijver?",
-"z|insectenhotel": "Zoek het insectenhotel!",
-"z|nestkastje": "Waar is het nestkastje?",
-"z|start": "Ik noem iets uit de tuin. Kun jij het vinden? Tik erop!",
-"z|klaar": "Alles gevonden! Jij bent een echte speurneus."
+ "f|egel": "Dit is Eef de egel. Egels eten slakken, wormen en kevers. 's Nachts gaan ze op pad.",
+ "f|bij": "De bij drinkt nectar uit bloemen. Zo helpt ze de bloemen en bomen om vruchten te maken.",
+ "f|vlinder": "Een vlinder was eerst een rups. Hij drinkt nectar met een lange tong, die hij kan oprollen.",
+ "f|kikker": "De kikker kan heel ver springen. Hij vangt vliegjes met zijn lange plaktong.",
+ "f|libel": "De libel is een supersnelle vlieger. Hij vangt muggen boven het water.",
+ "f|merel": "De merel zingt al heel vroeg in de ochtend. Hij trekt regenwormen uit het gras.",
+ "f|koolmees": "De koolmees heeft een geel buikje met een zwarte streep. Hij eet heel veel rupsen.",
+ "f|lieveheersbeestje": "Het lieveheersbeestje eet bladluizen. Daar zijn de planten blij mee!",
+ "f|eekhoorn": "De eekhoorn klimt heel snel in bomen. Met zijn grote staart houdt hij zijn evenwicht.",
+ "f|zwaluw": "De zwaluw vangt vliegjes in de lucht. In de herfst vliegt hij helemaal naar Afrika.",
+ "f|roodborst": "Het roodborstje is het hele jaar in Nederland. Hij zingt zelfs in de winter.",
+ "f|boom": "In de appelboom wonen veel diertjes. Uit de bloesem groeien appels.",
+ "f|heg": "In de heg kunnen vogels veilig een nestje bouwen.",
+ "f|bloemen": "Bloemen geven nectar aan bijen en vlinders.",
+ "f|bladerhoop": "In een hoop bladeren is het warm en droog. Fijn voor egels en kevertjes.",
+ "f|vijver": "In de vijver wonen kikkers, en libellen leggen er hun eitjes.",
+ "f|insectenhotel": "In het insectenhotel wonen wilde bijen en kevertjes.",
+ "f|nestkastje": "In het nestkastje bouwt de koolmees een nest voor haar jongen.",
+ "f|kikkerdril": "Kikkerdril zijn eitjes van de kikker. Daar komen dikkopjes uit.",
+ "f|appel": "Appels groeien alleen als de bijen de bloesem hebben bezocht.",
+ "f|paddenstoel": "Een paddenstoel ruimt dode bladeren en takken op. Je mag hem niet eten!",
+ "f|vetbol": "Een vetbolletje is lekker eten voor vogels als het koud is.",
+ "f|bloesem": "In de lente krijgt de appelboom roze bloesem.",
+ "f|winter|egel": "Sst, Eef houdt een winterslaap. Ze slaapt tot de lente in de bladerhoop.",
+ "f|winter|vijver": "De vijver is bevroren. De kikkers slapen in de modder op de bodem.",
+ "f|winter|boom": "In de winter heeft de appelboom geen blaadjes. Hij rust uit tot de lente.",
+ "f|winter|bloemen": "In de winter rusten de bloemen onder de grond.",
+ "f|winter|insectenhotel": "In de winter slapen de lieveheersbeestjes en bijtjes in het insectenhotel.",
+ "f|winter|eekhoorn": "De eekhoorn houdt geen winterslaap. Hij zoekt de nootjes die hij heeft verstopt.",
+ "f|winter|koolmees": "In de winter is er weinig eten. De koolmees is blij met een vetbolletje.",
+ "f|winter|merel": "De merel zoekt in de winter naar besjes.",
+ "f|winter|bladerhoop": "Onder de bladeren houdt Eef haar winterslaap. Lekker warm!",
+ "f|winter|roodborst": "Het roodborstje blijft de hele winter hier. Hij zingt zelfs als het sneeuwt.",
+ "f|lente|boom": "In de lente krijgt de appelboom roze bloesem. De bijen komen erop af.",
+ "f|lente|merel": "De merel bouwt een nest in de heg en legt blauwe eitjes.",
+ "f|lente|heg": "Kijk, in de heg ligt een nestje met blauwe eitjes van de merel.",
+ "f|lente|egel": "Eef is net wakker uit haar winterslaap. Ze heeft honger!",
+ "f|lente|zwaluw": "De zwaluw is terug uit Afrika! Hij heeft heel ver gevlogen.",
+ "f|lente|kikkerdril": "Dat is kikkerdril: allemaal eitjes van de kikker. Daar komen dikkopjes uit.",
+ "f|zomer|kikker": "Uit de dikkopjes zijn kleine kikkers gegroeid.",
+ "f|zomer|boom": "De bijen hebben de bloesem bezocht. Nu groeien er appeltjes.",
+ "f|zomer|appel": "De appeltjes zijn nog groen en klein. In de herfst zijn ze rijp.",
+ "f|herfst|eekhoorn": "De eekhoorn verstopt nootjes in de grond, voor in de winter.",
+ "f|herfst|boom": "De bladeren worden geel en oranje en vallen op de grond.",
+ "f|herfst|egel": "Eef eet zich dik voor de winterslaap.",
+ "f|herfst|appel": "De appels zijn rijp en vallen uit de boom. Lekker!",
+ "f|herfst|bladerhoop": "Van de gevallen bladeren maakt Eef straks een warm bed.",
+ "f|herfst|bloemen": "In de herfst zijn de meeste bloemen uitgebloeid.",
+ "f|herfst|kikker": "De kikker zoekt al een plekje voor de winter.",
+ "dat|egel": "Dat is Eef de egel.",
+ "dat|bij": "Dat is een bij.",
+ "dat|vlinder": "Dat is een vlinder.",
+ "dat|kikker": "Dat is een kikker.",
+ "dat|libel": "Dat is een libel.",
+ "dat|merel": "Dat is een merel.",
+ "dat|koolmees": "Dat is een koolmees.",
+ "dat|lieveheersbeestje": "Dat is een lieveheersbeestje.",
+ "dat|eekhoorn": "Dat is een eekhoorn.",
+ "dat|zwaluw": "Dat is een zwaluw.",
+ "dat|roodborst": "Dat is een roodborstje.",
+ "dat|boom": "Dat is de appelboom.",
+ "dat|heg": "Dat is de heg.",
+ "dat|bloemen": "Dat zijn de bloemen.",
+ "dat|bladerhoop": "Dat is de bladerhoop.",
+ "dat|vijver": "Dat is de vijver.",
+ "dat|insectenhotel": "Dat is het insectenhotel.",
+ "dat|nestkastje": "Dat is het nestkastje.",
+ "dat|kikkerdril": "Dat is kikkerdril.",
+ "dat|appel": "Dat is een appel.",
+ "dat|paddenstoel": "Dat is een paddenstoel.",
+ "dat|vetbol": "Dat is een vetbolletje.",
+ "dat|bloesem": "Dat is bloesem.",
+ "b|start": "Deze tuin is nog leeg. Maak jij er een mooie tuin van? Kies iets hieronder, en tik dan in de tuin waar het moet komen. Welke dieren komen er wonen?",
+ "b|tik": "Tik nu in de tuin waar het moet komen.",
+ "b|kies": "Kies eerst hieronder wat je wilt neerzetten.",
+ "b|gum": "Tik op wat je wilt weghalen.",
+ "b|vol": "Daar is geen plek meer voor. Haal eerst iets weg.",
+ "weg|een": "Weg is hij!",
+ "h|koolmees": "Het nestkastje hangt er. Maar waar vindt de koolmees eten voor haar jongen? Ze eet rupsen uit een boom.",
+ "h|lieveheersbeestje": "Het insectenhotel staat er. Maar wat eet een lieveheersbeestje? Bladluizen, en die zitten op bloemen.",
+ "b|help": "Kies iets hieronder, en tik dan in de tuin. Je kunt alles ook verslepen met je vinger. Sommige dieren hebben twee dingen nodig!",
+ "b|klaar": "De tuin zit vol leven! Alle dieren en planten hebben elkaar nodig.",
+ "k|bij": "Daar komt de bij! Ze houdt van bloemen.",
+ "k|vlinder": "Daar fladdert een vlinder! Hij drinkt nectar uit de bloemen.",
+ "k|kikker": "Kwaak! Een kikker springt in de vijver.",
+ "k|libel": "Zoef! Een libel vliegt boven de vijver.",
+ "k|egel": "Daar komt Eef de egel! Ze woont graag in de bladerhoop.",
+ "k|merel": "Een merel! Hij bouwt een nestje in de heg.",
+ "k|koolmees": "Een koolmees! Ze woont in het nestkastje en vangt rupsen in de boom.",
+ "k|lieveheersbeestje": "Een lieveheersbeestje! Het woont in het insectenhotel en eet de bladluizen van de bloemen.",
+ "k|eekhoorn": "Een eekhoorn! Hij klimt in de boom.",
+ "k|appels": "Kijk! De bijen bezoeken de bloesem. Nu groeien er appels!",
+ "w|bij": "De bij vliegt weg. Er zijn geen bloemen meer.",
+ "w|vlinder": "De vlinder fladdert weg. Er zijn geen bloemen meer.",
+ "w|kikker": "De kikker springt weg. Er is geen water meer.",
+ "w|libel": "De libel vliegt weg. Er is geen water meer.",
+ "w|egel": "Eef loopt weg. Ze heeft geen bladerhoop meer.",
+ "w|merel": "De merel vliegt weg. Hij kan geen nestje meer bouwen.",
+ "w|koolmees": "De koolmees vliegt weg. Ze mist haar huisje of haar eten.",
+ "w|lieveheersbeestje": "Het lieveheersbeestje kruipt weg. Het mist zijn huisje of zijn eten.",
+ "w|eekhoorn": "De eekhoorn rent weg. Er is geen boom meer.",
+ "w|appels": "Zonder bijen groeien er geen appels.",
+ "weg|boom": "De boom is weg.",
+ "al|boom": "De boom staat erin. Mooi!",
+ "weg|heg": "De heg is weg.",
+ "al|heg": "De heg staat erin. Mooi!",
+ "weg|bloemen": "De bloemen zijn weg.",
+ "al|bloemen": "De bloemen staan erin. Mooi!",
+ "weg|bladerhoop": "De bladerhoop is weg.",
+ "al|bladerhoop": "De bladerhoop staat erin. Mooi!",
+ "weg|vijver": "De vijver is weg.",
+ "al|vijver": "De vijver staat erin. Mooi!",
+ "weg|insectenhotel": "Het insectenhotel is weg.",
+ "al|insectenhotel": "Het insectenhotel staat erin. Mooi!",
+ "weg|nestkastje": "Het nestkastje is weg.",
+ "al|nestkastje": "Het nestkastje staat erin. Mooi!",
+ "j|start": "Ik ben Eef de egel. Kom mee door het jaar! Ik stel je vragen over de tuin. Tik het goede antwoord aan in de tuin.",
+ "j|fout": "Dat is het niet. Kijk nog eens goed!",
+ "j|help": "Kijk goed. Ik laat zien waar het is!",
+ "j|klaar": "Een heel jaar rond! Nu weet jij hoe de tuin verandert.",
+ "r|start": "Kies een seizoen, en tik op alles wat je ziet. Dan vertel ik je er iets over.",
+ "s|lente": "Het is lente! De bloemen komen op en de vogels zingen.",
+ "s|zomer": "Het is zomer! Het is warm en alles groeit.",
+ "s|herfst": "Het is herfst! De bladeren vallen van de bomen.",
+ "s|winter": "Het is winter! Het is koud, en sommige dieren slapen.",
+ "s|nulente": "Het is nu lente, net als buiten! De bloemen komen op en de vogels zingen.",
+ "s|nuzomer": "Het is nu zomer, net als buiten! Het is warm en alles groeit.",
+ "s|nuherfst": "Het is nu herfst, net als buiten! De bladeren vallen van de bomen.",
+ "s|nuwinter": "Het is nu winter, net als buiten! Het is koud, en sommige dieren slapen.",
+ "q|winter|0": "Waar slaapt Eef de egel in de winter? Tik erop!",
+ "q|winter|1": "Welke vogel met een rood borstje zingt ook in de winter?",
+ "q|winter|2": "Wie zoekt de nootjes die hij in de herfst heeft verstopt?",
+ "q|lente|0": "Wat drijft er in de vijver? Tik erop!",
+ "q|lente|1": "Wie bouwt een nestje in de heg?",
+ "q|lente|2": "Welke vogel is net terug uit Afrika?",
+ "q|zomer|0": "Wie drinkt zoete nectar uit de bloemen?",
+ "q|zomer|1": "Wie vliegt er heel snel boven de vijver?",
+ "q|zomer|2": "Wie is er uit het kikkerdril gegroeid?",
+ "q|herfst|0": "Wie verstopt nootjes voor de winter?",
+ "q|herfst|1": "Wat valt er in de herfst uit de boom? Tik erop!",
+ "q|herfst|2": "Wat groeit er in de herfst uit de grond? Tik erop!",
+ "wq|woont|egel": "Waar woont de egel?",
+ "wu|woont|egel": "Ja! De egel woont in de bladerhoop. Daar houdt ze ook haar winterslaap.",
+ "wq|woont|kikker": "Waar woont de kikker?",
+ "wu|woont|kikker": "Ja! De kikker woont in de vijver. Daar legt hij ook zijn eitjes.",
+ "wq|woont|koolmees": "Waar woont de koolmees?",
+ "wu|woont|koolmees": "Ja! De koolmees maakt haar nest in het nestkastje.",
+ "wq|woont|merel": "Waar woont de merel?",
+ "wu|woont|merel": "Ja! De merel bouwt een nest in de heg.",
+ "wq|woont|lieveheersbeestje": "Waar woont het lieveheersbeestje?",
+ "wu|woont|lieveheersbeestje": "Ja! In het insectenhotel kruipt het lieveheersbeestje weg als het koud is.",
+ "wq|woont|eekhoorn": "Waar woont de eekhoorn?",
+ "wu|woont|eekhoorn": "Ja! De eekhoorn woont hoog in de boom, in een nest van takjes.",
+ "wq|woont|libel": "Waar woont de libel?",
+ "wu|woont|libel": "Ja! De libel legt haar eitjes in de vijver. De jonge libellen leven eerst onder water.",
+ "wq|eet|egel": "Wat eet de egel?",
+ "wu|eet|egel": "Ja! Egels eten slakken. Daar zijn mensen met een moestuin blij mee.",
+ "wq|eet|merel": "Wat eet de merel?",
+ "wu|eet|merel": "Ja! De merel trekt regenwormen uit het gras.",
+ "wq|eet|koolmees": "Wat eet de koolmees?",
+ "wu|eet|koolmees": "Ja! Koolmezen eten heel veel rupsen. Een koolmeesgezin eet er duizenden!",
+ "wq|eet|lieveheersbeestje": "Wat eet het lieveheersbeestje?",
+ "wu|eet|lieveheersbeestje": "Ja! Het lieveheersbeestje eet bladluizen.",
+ "wq|eet|eekhoorn": "Wat eet de eekhoorn?",
+ "wu|eet|eekhoorn": "Ja! De eekhoorn eet nootjes. Hij verstopt ze ook voor de winter.",
+ "wq|eet|bij": "Wat eet de bij?",
+ "wu|eet|bij": "Ja! De bij drinkt nectar uit de bloemen.",
+ "wq|eet|kikker": "Wat eet de kikker?",
+ "wu|eet|kikker": "Ja! De kikker vangt muggen met zijn plaktong.",
+ "wq|eet|vlinder": "Wat eet de vlinder?",
+ "wu|eet|vlinder": "Ja! De vlinder drinkt nectar uit de bloemen.",
+ "ww|start": "Ik vraag je iets over de dieren. Tik het goede plaatje aan.",
+ "ww|klaar": "Goed zo! Nu weet jij wie waar woont en wie wat eet.",
+ "kq|start": "In de natuur eet iedereen iets, en wordt bijna iedereen ook weer opgegeten. Dat heet een voedselketen. Weet jij wie er op het vraagteken hoort?",
+ "kq|keten": "Wie hoort er op het vraagteken?",
+ "kq|klaar": "Knap! Nu weet jij hoe alles in de natuur samenhangt.",
+ "ku|c1": "Ja! De rups eet blaadjes, de koolmees eet de rups, en de sperwer jaagt op de koolmees.",
+ "ku|c3": "Ja! De slak eet blaadjes, en de egel eet de slak.",
+ "ku|c4": "Ja! De kikker eet muggen, en de reiger eet de kikker.",
+ "ku|c6": "Ja! Bladluizen zuigen sap uit de plant, en het lieveheersbeestje eet de bladluizen.",
+ "ku|c7": "Ja! De worm eet dode blaadjes, de merel eet de worm, en de sperwer jaagt op de merel.",
+ "wa|bij": "Stel je voor: er zijn geen bijen meer. Wat gebeurt er dan?",
+ "wau|bij": "Ja! Zonder bijen wordt de bloesem niet bezocht, en dan groeien er geen appels.",
+ "wa|rups": "Er zijn geen rupsen meer. Wie krijgt dan honger?",
+ "wau|rups": "Ja! De koolmees heeft rupsen nodig om haar jongen te voeren.",
+ "wa|gif": "Iemand spuit gif op de bladluizen. Wie heeft dan geen eten meer?",
+ "wau|gif": "Ja! Het lieveheersbeestje eet bladluizen. En gif is ook slecht voor de bijen.",
+ "wa|vijver": "De vijver wordt dichtgegooid. Wie moet er dan weg?",
+ "wau|vijver": "Ja! De kikker heeft water nodig. De libel ook!",
+ "wa|blad": "Alle bladeren worden opgeruimd. Wie heeft het dan koud in de winter?",
+ "wau|blad": "Ja! De egel slaapt in de winter onder de bladeren. Laat dus een hoekje van de tuin rommelig!",
+ "wa|slak": "Er zijn heel veel slakken in de tuin. Wie is daar blij mee?",
+ "wau|slak": "Ja! De egel smult van slakken. Zo blijft alles in evenwicht.",
+ "wi|start": "Sommige dieren lijken heel erg op elkaar. Kijk goed! Wie is het?",
+ "wi|mees": "Is dit een koolmees of een pimpelmees?",
+ "wi|kikker": "Is dit een kikker of een pad?",
+ "wi|bij": "Is dit een bij of een zweefvlieg?",
+ "wi|spoor": "Van wie is dit pootje?",
+ "wi|klaar": "Wat een natuurkenners! Nu weet jij het verschil.",
+ "wiu|koolmees": "Ja, een koolmees! Hij heeft een zwarte kop, witte wangen en een zwarte streep over zijn buik.",
+ "wiu|pimpelmees": "Ja, een pimpelmees! Hij is kleiner en heeft een blauw petje.",
+ "wiu|kikker": "Ja, een kikker! Hij heeft een gladde, natte huid en springt ver.",
+ "wiu|pad": "Ja, een pad! Hij is bruin met bultjes, en hij loopt meer dan dat hij springt.",
+ "wiu|bij": "Ja, een bij! Ze is harig en verzamelt stuifmeel.",
+ "wiu|zweefvlieg": "Ja, een zweefvlieg! Hij lijkt op een wesp, maar hij kan niet steken. Hij kan stil in de lucht hangen.",
+ "wiu|vogelpoot": "Ja, een vogel! Drie teentjes naar voren en één naar achteren.",
+ "wiu|eendenpoot": "Ja, een eend! Tussen de tenen zitten zwemvliezen.",
+ "wiu|egelpoot": "Ja, een egel! Vijf kleine teentjes, net een handje.",
+ "wiu|vospoot": "Ja, een vos! Vier teentjes en een kussentje in het midden.",
+ "g|start": "Hoe groeit het? Tik de plaatjes aan in de goede volgorde. Wat komt er eerst?",
+ "g|fout": "Nee, dat komt later. Wat komt er eerst?",
+ "g|help": "Kijk, dit plaatje komt nu!",
+ "g|klaar": "Alles is gegroeid! Nu weet jij hoe het groeit.",
+ "gi|vlinder": "Hoe wordt het een vlinder?",
+ "gi|kikker": "Hoe wordt het een kikker?",
+ "gi|bloem": "Hoe wordt het een bloem?",
+ "gi|appel": "Hoe groeit een appel?",
+ "gi|merel": "Hoe wordt het een merel?",
+ "gk|vlinder": "De vlinder legt eitjes. Uit een eitje kruipt een rups. De rups eet en eet, en maakt een pop. Uit de pop komt een vlinder!",
+ "gk|kikker": "Uit het kikkerdril komen dikkopjes. Ze krijgen pootjes, hun staart verdwijnt, en dan is het een kikker!",
+ "gk|bloem": "Een zaadje in de grond krijgt water en zon. Er komt een plantje, dan een knop, en dan een bloem!",
+ "gk|appel": "De appelboom bloeit. Een bij bezoekt de bloesem. Dan groeit er een klein appeltje, en in de herfst is het een rode appel!",
+ "gk|merel": "De merel bouwt een nest en legt eitjes. Daar komen kuikentjes uit. Papa en mama geven ze wormen, en dan worden het grote merels.",
+ "gs|eitjes": "Eitjes.",
+ "gs|rups": "Een rups.",
+ "gs|pop": "Een pop.",
+ "gs|vlinder": "Een vlinder!",
+ "gs|kikkerdril": "Kikkerdril.",
+ "gs|dikkopje": "Een dikkopje.",
+ "gs|pootjes": "Een dikkopje met pootjes.",
+ "gs|kikker": "Een kikker!",
+ "gs|zaadje": "Een zaadje.",
+ "gs|kiem": "Een klein plantje.",
+ "gs|knop": "Een plant met een knop.",
+ "gs|bloem2": "Een bloem!",
+ "gs|bloesem": "Bloesem.",
+ "gs|bijbloesem": "Een bij op de bloesem.",
+ "gs|groenappel": "Een klein groen appeltje.",
+ "gs|rodeappel": "Een rode appel!",
+ "gs|nest": "Een nest.",
+ "gs|nesteitjes": "Eitjes in het nest.",
+ "gs|kuikens": "Kuikentjes.",
+ "gs|merel": "Een merel!",
+ "sp|start": "Neem deze speurkaart mee naar buiten! Tik aan wat je hebt gevonden. Dan hangt het aan de slinger in de tuin.",
+ "sp|help": "Ga naar buiten en zoek de dingen op de kaart. Heb je iets gevonden? Tik erop!",
+ "sp|gevonden": "Gevonden!",
+ "sp|nog": "Toch nog niet gevonden? Kijk maar goed als je buiten bent.",
+ "sp|klaar": "De speurkaart is vol! Wat goed gezocht.",
+ "sp|kaartlente": "De speurkaart van de lente.",
+ "sp|kaartzomer": "De speurkaart van de zomer.",
+ "sp|kaartherfst": "De speurkaart van de herfst.",
+ "sp|kaartwinter": "De speurkaart van de winter.",
+ "sp|dennenappel": "Een dennenappel komt van de den. Er zitten zaadjes in, en die eten eekhoorns graag.",
+ "sp|mos": "Mos is zacht en groen, ook in de winter. Het groeit op stenen en op bomen.",
+ "sp|veer": "Een veer is van een vogel. Vogels verliezen soms een veer, en dan groeit er een nieuwe.",
+ "sp|vogelpoot": "Een pootafdruk in de modder of in de sneeuw. Welk dier is hier gelopen?",
+ "sp|hulst": "De rode besjes van de hulst zijn eten voor vogels. Voor mensen zijn ze giftig, dus niet opeten!",
+ "sp|ijs": "Als het vriest, wordt water ijs. Kijk, ijspegels!",
+ "sp|takknop": "Aan de kale takken zitten al knoppen. Daar komen in de lente nieuwe blaadjes uit.",
+ "sp|madeliefje": "Het madeliefje gaat 's avonds dicht, en 's ochtends weer open.",
+ "sp|paardenbloem": "Uit de gele paardenbloem wordt later een pluizenbol. Blaas maar!",
+ "sp|bloesem": "Uit de bloesem groeien later vruchten, als de bijen langs zijn geweest.",
+ "sp|kikkerdril": "Kikkerdril zijn eitjes van de kikker. Kijk er goed naar, maar laat ze in het water.",
+ "sp|lieveheersbeestje": "Tel de stippen van het lieveheersbeestje! Het eet bladluizen.",
+ "sp|slak": "Een slak draagt zijn huisje op zijn rug. Hij houdt van nat weer.",
+ "sp|nesteitjes": "Een vogelnest! Kijk van een afstandje, dan schrikt de vogel niet.",
+ "sp|merel": "Hoor je de merel zingen? Het mannetje is zwart met een oranje snavel.",
+ "sp|klaproos": "De klaproos is felrood en groeit langs de kant van de weg.",
+ "sp|mier": "Mieren werken samen. Ze kunnen dingen dragen die veel zwaarder zijn dan zijzelf.",
+ "sp|braam": "Bramen zijn rijp als ze zwart zijn. Lekker, maar pas op voor de stekels!",
+ "sp|klaver": "Vind je een klavertje vier? Dat brengt geluk! Bijen houden van de bloemetjes van klaver.",
+ "sp|eikel": "Een eikel komt van de eik. Eekhoorns verstoppen eikels, en zo groeien er nieuwe eiken.",
+ "sp|kastanje": "Een kastanje zit in een stekelig jasje. Niet opeten, wel mee knutselen!",
+ "sp|herfstblad": "In de herfst worden de bladeren geel, oranje en rood, en dan vallen ze.",
+ "sp|spinnenweb": "De spin maakt een web om vliegjes te vangen. Met dauw erop zie je het goed.",
+ "sp|helikopter": "Het zaadje van de esdoorn draait als een helikoptertje naar beneden. Gooi het maar omhoog!",
+ "sp|worm": "De regenworm maakt de grond los en eet dode blaadjes. Hij is heel belangrijk voor de tuin.",
+ "sp|maand0": "De speurkaart van januari.",
+ "sp|maand1": "De speurkaart van februari.",
+ "sp|maand2": "De speurkaart van maart.",
+ "sp|maand3": "De speurkaart van april.",
+ "sp|maand4": "De speurkaart van mei.",
+ "sp|maand5": "De speurkaart van juni.",
+ "sp|maand6": "De speurkaart van juli.",
+ "sp|maand7": "De speurkaart van augustus.",
+ "sp|maand8": "De speurkaart van september.",
+ "sp|maand9": "De speurkaart van oktober.",
+ "sp|maand10": "De speurkaart van november.",
+ "sp|maand11": "De speurkaart van december.",
+ "sp|sneeuwklokje": "Het sneeuwklokje bloeit als eerste, soms als er nog sneeuw ligt.",
+ "sp|katjes": "De katjes van de hazelaar hangen al vroeg aan de struik. Ze zitten vol geel stuifmeel.",
+ "sp|krokus": "De krokus is een van de eerste bloemen voor de bijen. Hij gaat open als de zon schijnt.",
+ "sp|dikkopje": "Dikkopjes zwemmen in de sloot. Straks krijgen ze pootjes en worden het kikkers.",
+ "sp|rups": "Een rups eet heel veel blaadjes. Later wordt hij een vlinder.",
+ "sp|rodeappel": "De appels zijn rijp. Ook vogels en wespen smullen ervan.",
+ "sp|zwaluw": "Zwaluwen vliegen snel en laag over het gras om vliegjes te vangen.",
+ "sp|koolmees": "Hoor je de koolmees? Hij roept: tie-tuu, tie-tuu.",
+ "qg|winter|0": "Wat hangt er in de boom, als eten voor de vogels? Tik erop!",
+ "qg|winter|1": "Waar houden de kikkers hun winterslaap? Tik erop!",
+ "qg|winter|2": "Welke vogel is in de winter blij met het vetbolletje?",
+ "qg|winter|3": "Waar slapen de lieveheersbeestjes in de winter?",
+ "qg|lente|0": "Welke vogel legt blauwe eitjes in de heg?",
+ "qg|lente|1": "Wie eet de bladluizen van de jonge plantjes?",
+ "qg|lente|2": "Wie is net wakker na de winterslaap, en heeft honger?",
+ "qg|lente|3": "Waar komen straks de dikkopjes uit? Tik erop!",
+ "qg|zomer|0": "Waar legt de libel haar eitjes? Tik erop!",
+ "qg|zomer|1": "Welk dier was eerst een rups, en daarna een pop?",
+ "qg|zomer|2": "Dankzij wie groeien er appels? Tik op dat diertje!",
+ "qg|zomer|3": "Wie eet heel veel rupsen om haar jongen te voeren?",
+ "qg|herfst|0": "Wie ruimt de dode bladeren op, maar is geen dier?",
+ "qg|herfst|1": "Wie eet zich nu dik voor de winterslaap?",
+ "qg|herfst|2": "Welke vogel met een rood borstje blijft de hele winter in de tuin?",
+ "qg|herfst|3": "Wie zoekt al een plekje in de modder voor de winter?",
+ "vragen": {
+  "winter": [
+   {
+    "k": "q|winter|0",
+    "goed": [
+     "egel",
+     "bladerhoop"
+    ]
+   },
+   {
+    "k": "q|winter|1",
+    "goed": [
+     "roodborst"
+    ]
+   },
+   {
+    "k": "q|winter|2",
+    "goed": [
+     "eekhoorn"
+    ]
+   }
+  ],
+  "lente": [
+   {
+    "k": "q|lente|0",
+    "goed": [
+     "kikkerdril"
+    ]
+   },
+   {
+    "k": "q|lente|1",
+    "goed": [
+     "merel"
+    ]
+   },
+   {
+    "k": "q|lente|2",
+    "goed": [
+     "zwaluw"
+    ]
+   }
+  ],
+  "zomer": [
+   {
+    "k": "q|zomer|0",
+    "goed": [
+     "bij",
+     "vlinder"
+    ]
+   },
+   {
+    "k": "q|zomer|1",
+    "goed": [
+     "libel"
+    ]
+   },
+   {
+    "k": "q|zomer|2",
+    "goed": [
+     "kikker"
+    ]
+   }
+  ],
+  "herfst": [
+   {
+    "k": "q|herfst|0",
+    "goed": [
+     "eekhoorn"
+    ]
+   },
+   {
+    "k": "q|herfst|1",
+    "goed": [
+     "appel",
+     "boom"
+    ]
+   },
+   {
+    "k": "q|herfst|2",
+    "goed": [
+     "paddenstoel"
+    ]
+   }
+  ]
+ },
+ "vragenG": {
+  "winter": [
+   {
+    "k": "qg|winter|0",
+    "goed": [
+     "vetbol"
+    ]
+   },
+   {
+    "k": "qg|winter|1",
+    "goed": [
+     "vijver"
+    ]
+   },
+   {
+    "k": "qg|winter|2",
+    "goed": [
+     "koolmees"
+    ]
+   },
+   {
+    "k": "qg|winter|3",
+    "goed": [
+     "insectenhotel"
+    ]
+   }
+  ],
+  "lente": [
+   {
+    "k": "qg|lente|0",
+    "goed": [
+     "merel",
+     "heg"
+    ]
+   },
+   {
+    "k": "qg|lente|1",
+    "goed": [
+     "lieveheersbeestje"
+    ]
+   },
+   {
+    "k": "qg|lente|2",
+    "goed": [
+     "egel"
+    ]
+   },
+   {
+    "k": "qg|lente|3",
+    "goed": [
+     "kikkerdril"
+    ]
+   }
+  ],
+  "zomer": [
+   {
+    "k": "qg|zomer|0",
+    "goed": [
+     "vijver"
+    ]
+   },
+   {
+    "k": "qg|zomer|1",
+    "goed": [
+     "vlinder"
+    ]
+   },
+   {
+    "k": "qg|zomer|2",
+    "goed": [
+     "bij"
+    ]
+   },
+   {
+    "k": "qg|zomer|3",
+    "goed": [
+     "koolmees"
+    ]
+   }
+  ],
+  "herfst": [
+   {
+    "k": "qg|herfst|0",
+    "goed": [
+     "paddenstoel"
+    ]
+   },
+   {
+    "k": "qg|herfst|1",
+    "goed": [
+     "egel"
+    ]
+   },
+   {
+    "k": "qg|herfst|2",
+    "goed": [
+     "roodborst"
+    ]
+   },
+   {
+    "k": "qg|herfst|3",
+    "goed": [
+     "kikker"
+    ]
+   }
+  ]
+ },
+ "z|egel": "Waar is Eef de egel?",
+ "z|bij": "Zoek de bij!",
+ "z|vlinder": "Waar is de vlinder?",
+ "z|kikker": "Waar zit de kikker?",
+ "z|libel": "Zoek de libel!",
+ "z|merel": "Waar is de merel? Hij is helemaal zwart.",
+ "z|koolmees": "Zoek de koolmees, met zijn gele buikje!",
+ "z|lieveheersbeestje": "Waar is het lieveheersbeestje?",
+ "z|eekhoorn": "Zoek de eekhoorn!",
+ "z|zwaluw": "Waar vliegt de zwaluw?",
+ "z|roodborst": "Zoek het roodborstje!",
+ "z|kikkerdril": "Waar is het kikkerdril?",
+ "z|appel": "Zoek een appel!",
+ "z|paddenstoel": "Waar is de paddenstoel?",
+ "z|vetbol": "Zoek het vetbolletje!",
+ "z|boom": "Waar is de appelboom?",
+ "z|heg": "Zoek de heg!",
+ "z|bloemen": "Waar zijn de bloemen?",
+ "z|bladerhoop": "Zoek de bladerhoop!",
+ "z|vijver": "Waar is de vijver?",
+ "z|insectenhotel": "Zoek het insectenhotel!",
+ "z|nestkastje": "Waar is het nestkastje?",
+ "z|start": "Ik noem iets uit de tuin. Kun jij het vinden? Tik erop!",
+ "z|klaar": "Alles gevonden! Jij bent een echte speurneus."
 }
