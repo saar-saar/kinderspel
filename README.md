@@ -14,8 +14,10 @@ Het is een gewone website zonder server of database: alleen HTML, JavaScript en 
 | Klok kijken | `klok.html` | hele uren, halve uren en kwartieren met Sjaak de schildpad en Chiel de cheetah. Gevorderd: per 5 minuten, digitale klok, hoe laat is het straks |
 | Koken | `koken.html` | recepten, warm of koud, let op de pan, afwassen, lekkers versieren |
 | Vreemde Vogels | `vogels.html` | memory, rijtjes, wat is er weg, wie hoort er niet bij, zeg mij na. Gevorderd: vogel-sudoku en zwaardere versies van elk spel |
+| Natuur | `natuur.html` | de tuin van Egel Eef: maak een tuin voor dieren, wie woont waar, het jaar rond, groeien, buiten speuren (speurkaart per maand), zoek het! Gevorderd: wie eet wie, wie is het |
+| Ruimte | `ruimte.html` | het ruimteschip van robot Bliep: raket-race, dag of nacht, maan op volgorde, planeten-puzzel. Gevorderd: kosmische kalender, springen op planeten, hoe ver is het |
 
-In Sommen, Lezen, Klok kijken en Vreemde Vogels kies je in het menu **🐣 Beginner** of **🦉 Gevorderd** (ongeveer groep 5). Die keuze wordt per spel onthouden.
+In Sommen, Lezen, Klok kijken, Vreemde Vogels, Natuur en Ruimte kies je in het menu **🐣 Beginner** of **🦉 Gevorderd** (ongeveer groep 5). Die keuze wordt per spel onthouden.
 
 Gedeeld door alle pagina's:
 
@@ -23,6 +25,8 @@ Gedeeld door alle pagina's:
 
 - `clips-nl.js`: de ingesproken teksten van het kleurenspel en de kleurplaat (de andere spellen hebben hun geluid in hun eigen bestand)
 - `ouders.js`: de speeltijd-timer voor ouders (het klokje rechtsboven op het startscherm, code `9999`)
+- `voortgang.js`: onthoudt per kind welke sommen en woorden nog lastig zijn, zodat die af en toe stil terugkomen (geen punten of meldingen)
+- `sw.js`: zorgt dat de spellen ook zonder internet werken, nadat de site één keer online is geopend
 - `manifest.webmanifest`, `icon-192.png`, `icon-512.png`: zodat je de site als app op het beginscherm van een telefoon of tablet kunt zetten
 
 ## Online zetten met GitHub Pages
@@ -44,3 +48,9 @@ Dubbelklik op `index.html`. Alles werkt dan zonder internet, alleen het letterty
 - De ouderscode is een drempel voor kinderen, geen echte beveiliging.
 - Spelers, speeltijd en kleurplaten worden alleen op het toestel zelf bewaard (in de browser). Op een ander toestel voeg je de spelers opnieuw toe.
 - De stem is een computerstem (Piper, Vlaamse stem). Eigen opnames kunnen later de fragmenten vervangen.
+
+## Bronbestanden
+
+In `bron/` staan de sjablonen en teksten waaruit `natuur.html` en `ruimte.html` worden gemaakt.
+`python3 bron/maak.py bron/ruimte_template.html bron/ruimte_teksten.json ruimte.html ruimte.html` bouwt het spel opnieuw:
+alleen nieuwe of gewijzigde zinnen worden opnieuw ingesproken (met de Piper-stem `nl-rdh-medium`), de rest wordt hergebruikt.
