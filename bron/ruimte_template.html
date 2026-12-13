@@ -679,51 +679,74 @@ function puzzel(){
   };
 }
 
-/* ================= 5. KOSMISCHE KALENDER (gevorderd) ================= */
-const MAANDEN=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
-// maand (0-11) en dag; volgens de kosmische kalender van een heelal van 13,8 miljard jaar
-const GEBEURT=[
-  {id:"oerknal",emo:"💥",m:0,d:1},{id:"sterrenstelsels",emo:"🌌",m:0,d:26},{id:"melkweg",emo:"🌀",m:2,d:1},
-  {id:"zon",emo:"☀️",m:8,d:9},{id:"leven",emo:"🦠",m:8,d:21},{id:"zuurstof",emo:"🫧",m:9,d:29},
-  {id:"dieren",emo:"🪼",m:11,d:7},{id:"vissen",emo:"🐟",m:11,d:17},{id:"planten",emo:"🌿",m:11,d:19},{id:"insecten",emo:"🐞",m:11,d:21},
-  {id:"dinos",emo:"🦕",m:11,d:25},{id:"zoogdieren",emo:"🐭",m:11,d:26},{id:"bloemen",emo:"🌸",m:11,d:28},{id:"dinosweg",emo:"☄️",m:11,d:30},
-  {id:"mensen",emo:"🧑",m:11,d:31},{id:"boeren",emo:"🌾",m:11,d:31}
+/* ================= 5. DE TIJDLIJN VAN ALLES (gevorderd) ================= */
+// Eén lang lint: links de oerknal (13,8 miljard jaar geleden), rechts nu. Geen maanden of getallen nodig:
+// je tikt waar iets hoort, en ziet waar het echt hoort. Daarna vergroten we het laatste stukje.
+const HEELAL=13.8;          // miljard jaar
+const ZOOM=0.85;            // het vergrote stukje: de laatste 0,85 miljard jaar
+const TIJD=[ // miljard jaar geleden
+  {id:"sterrenstelsels",emo:"🌌",ouder:12.85,lint:1},{id:"zon",emo:"☀️",ouder:4.57,lint:1},{id:"leven",emo:"🦠",ouder:3.8,lint:1},{id:"dieren",emo:"🪼",ouder:.67,lint:1},
+  {id:"vissen",emo:"🐟",ouder:.53,lint:2},{id:"planten",emo:"🌿",ouder:.45,lint:2},{id:"dinos",emo:"🦕",ouder:.23,lint:2},{id:"dinosweg",emo:"☄️",ouder:.066,lint:2}
 ];
-function kalender(){
-  let rondes=[], r=0, gedaan=0, ev=null, fase="maand", pogingen=0;
-  function maandGrid(){
-    $("kalgrid").className="kalgrid"; $("kalgrid").innerHTML="";
-    MAANDEN.forEach((m,i)=>$("kalgrid").appendChild(Object.assign(knop("kalknop",m.slice(0,3),b=>kies(i,b)),{title:m})));
-  }
-  function dagGrid(){
-    const g=$("kalgrid"); g.className="kalgrid dagen"; g.innerHTML="";
-    for(let d=1;d<=31;d++) g.appendChild(knop("kalknop",String(d),b=>kies(d,b)));
+function tijdlijn(){
+  const X0=26, X1=374, Y1=112, Y2=250, W=X1-X0;
+  let r=0, gedaan=0, ev=null, geplaatst=[], zoom=false;
+  const fracVan=(e,l)=>l===1?1-e.ouder/HEELAL:1-e.ouder/ZOOM;
+  const xVan=f=>X0+W*f;
+  function lint(y,kleur1,kleur2,id){ return `<defs><linearGradient id="${id}"><stop offset="0" stop-color="${kleur1}"/><stop offset="1" stop-color="${kleur2}"/></linearGradient></defs>
+    <rect x="${X0-4}" y="${y-9}" width="${W+8}" height="18" rx="9" fill="url(#${id})" ${L}/>` }
+  const tekstje=(x,y,t,k,anker)=>`<text x="${x}" y="${y}" text-anchor="${anker||"middle"}" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="${k||"#fff"}" pointer-events="none">${t}</text>`;
+  function speld(x,y,emo,nieuw){ return `<g transform="translate(${x.toFixed(1)} ${y})" pointer-events="none"><g class="${nieuw?"komt":""}"><path d="M0 -9 V-24" stroke="#fff" stroke-width="2"/><circle cy="-36" r="15" fill="#FFF8E1" ${L}/><text y="-30" text-anchor="middle" font-size="18">${emo}</text></g></g>` }
+  function teken(extra){
+    let s=`<rect width="400" height="320" fill="#1B1442"/>${sterren(40,5)}`+tekstje(X0,40,"Het hele verhaal","#B8B0E8","start")+lint(Y1,"#2A1B6E","#7C5CE6","lint1")+
+      tekstje(X0,Y1+30,"💥 oerknal","#FFD23F","start")+tekstje(X1,Y1+30,"nu","#7CF0FF","end");
+    if(zoom){
+      const za=xVan(1-ZOOM/HEELAL);
+      s+=`<rect x="${za-3}" y="${Y1-14}" width="${X1-za+7}" height="28" rx="8" fill="none" stroke="#FFD23F" stroke-width="3"/>
+        <path d="M${za-3} ${Y1+14} L${X0-4} ${Y2-10} M${X1+4} ${Y1+14} L${X1+4} ${Y2-10}" stroke="#FFD23F" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/>
+        <path d="M${za-3} ${Y1+14} L${X0-4} ${Y2-10} L${X1+4} ${Y2-10} L${X1+4} ${Y1+14}Z" fill="#FFD23F" opacity=".06"/>`+
+        tekstje(X0,Y2+30,"🔍 het laatste stukje, vergroot","#FFD23F","start")+lint(Y2,"#2E6B4A","#5DBB4A","lint2")+tekstje(X1,Y2+30,"nu","#7CF0FF","end");
+    }
+    geplaatst.forEach(g=>{ s+=speld(xVan(fracVan(g,1)),Y1,g.emo,g===extra&&g.lint===1); if(zoom&&g.ouder<ZOOM) s+=speld(xVan(fracVan(g,2)),Y2,g.emo,g===extra) });
+    $("scene").innerHTML=s;
   }
   function toon(){
-    ev=rondes[r]; fase="maand"; pogingen=0; busy=false; toonBeurt(true); dotjes(rondes.length,gedaan);
-    $("vak").innerHTML=`<div class="kalkaart"><span class="kalemo">${ev.emo}</span><b>${TEKST["kn|"+ev.id]}</b></div><p class="kalvraag" id="kalvraag">In welke maand?</p><div id="kalgrid"></div>`;
-    maandGrid(); praat("kq|"+ev.id,null,`${KIDS[turn]}:`);
+    ev=TIJD[r]; busy=false; toonBeurt(true); dotjes(TIJD.length+1,gedaan);
+    $("tijdkaart").innerHTML=`<span class="kalemo">${ev.emo}</span><b>${TEKST["kn|"+ev.id]}</b>`;
+    praat("tq|"+ev.id,null,`${KIDS[turn]}:`);
   }
-  function kies(w,b){
-    if(busy) return;
-    const goed=fase==="maand"?ev.m:ev.d, ok=fase==="maand"?w===goed:Math.abs(w-goed)<=1;
-    if(ok){
-      b.classList.add("right"); playFrom(GOOD); gids("blij");
-      if(fase==="maand"&&ev.m===11&&ev.d>1){ busy=true; later(()=>{ fase="dag"; pogingen=0; busy=false; $("kalvraag").textContent="December! En welke dag?"; dagGrid(); praat("k|dag") },900); return }
-      busy=true; gedaan++; dotjes(rondes.length,gedaan);
-      praat("ka|"+ev.id,()=>later(()=>{ r++; wissel(); if(r>=rondes.length) klaar(`Wat een reis door de tijd! ${wieWeet()} nu hoe oud alles is.`,"k|klaar"); else toon() },800));
-    }else{
-      pogingen++; b.classList.add("wrong"); schud(b); playFrom(BAD); gids("sip");
-      const later_=w<goed; zeg(later_?"k|later":"k|eerder"); $("tekst").innerHTML=TEKST[later_?"k|later":"k|eerder"];
-      if(pogingen>=3) wijs([...$("kalgrid").children][fase==="maand"?goed:goed-1]);
-    }
+  function tik(e){
+    if(busy||!ev) return; busy=true;
+    const b=$("scene").getBoundingClientRect(), sx=(e.clientX-b.left)/b.width*400;
+    const l=ev.lint, gok=Math.max(0,Math.min(1,(sx-X0)/W)), echt=fracVan(ev,l), y=l===1?Y1:Y2;
+    const ok=Math.abs(gok-echt)<=(l===1?.07:.09);
+    // eerst waar je tikte, dan valt het speldje op de echte plek, met een pijltje ertussen
+    const gx=xVan(gok), ex=xVan(echt);
+    $("scene").insertAdjacentHTML("beforeend",`<g pointer-events="none"><path d="M${gx} ${y+12} l-7 12 h14z" fill="#F2542D" ${L}/>${ok?"":`<path d="M${gx} ${y+30} H${ex}" stroke="#FFD23F" stroke-width="3" stroke-dasharray="5 4"/><path d="M${ex} ${y+30} l${ex>gx?-8:8} -5 v10z" fill="#FFD23F"/>`}</g>`);
+    play("plop");
+    later(()=>{ geplaatst.push(ev); teken(ev);
+      if(ok){ gids("blij"); playFrom(GOOD) } else { gids("sip"); play("ding") }
+      gedaan++; dotjes(TIJD.length+1,gedaan);
+      zeg([ok?"tl|goed":"tl|bijna","tl|"+ev.id],()=>later(volgende,700)); $("tekst").innerHTML=`${TEKST[ok?"tl|goed":"tl|bijna"]} ${TEKST["tl|"+ev.id]}`;
+    },900);
+  }
+  function volgende(){
+    r++; wissel();
+    if(r<TIJD.length&&TIJD[r].lint===2&&!zoom){ zoom=true; teken(); busy=true; praat("tl|zoom",()=>later(toon,500)); return }
+    if(r>=TIJD.length){ finale(); return }
+    toon();
+  }
+  function finale(){
+    busy=true; teken(); $("tijdkaart").innerHTML=`<span class="kalemo">🧑</span><b>${TEKST["kn|mensen"]}</b>`;
+    $("scene").insertAdjacentHTML("beforeend",`<g pointer-events="none"><path d="M${X1} ${Y2+12} V${Y2+40}" stroke="#7CF0FF" stroke-width="1"/><text x="${X1-4}" y="${Y2+58}" text-anchor="end" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#7CF0FF">🧑 de mensen: dit dunne streepje!</text></g>`);
+    gids("blij"); play("twinkel"); gedaan++; dotjes(TIJD.length+1,gedaan);
+    praat("tl|mensen",()=>later(()=>klaar(`Wat een lang verhaal! ${wieWeet()} nu hoe oud alles is.`,"tl|klaar"),1200));
   }
   return {
-    start(){ scene(false);
-      const nietDec=shuffle(GEBEURT.filter(e=>e.m<11)), dec=shuffle(GEBEURT.filter(e=>e.m===11&&!["dinos","mensen"].includes(e.id)));
-      rondes=[...nietDec.slice(0,3),...dec.slice(0,3),GEBEURT.find(e=>e.id==="dinos"),GEBEURT.find(e=>e.id==="mensen")].sort((a,b)=>a.m-b.m||a.d-b.d);
-      r=0; gedaan=0; busy=true; toonBeurt(true); dotjes(rondes.length,0); praat("k|start",()=>toon()) },
-    help(){ if(busy||!ev) return; wijs([...$("kalgrid").children][fase==="maand"?ev.m:ev.d-1]); zeg("a|help") }
+    start(){ scene(true); $("onder").innerHTML=`<div class="kalkaart" id="tijdkaart"></div>`; r=0; gedaan=0; geplaatst=[]; zoom=false; teken();
+      $("scene").onclick=tik; busy=true; toonBeurt(true); dotjes(TIJD.length+1,0); praat("tl|start",()=>toon()) },
+    help(){ if(busy||!ev) return; const l=ev.lint, x=xVan(fracVan(ev,l)), y=l===1?Y1:Y2;
+      $("scene").insertAdjacentHTML("beforeend",`<g class="wijs" pointer-events="none"><circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#FFD23F" stroke-width="3" stroke-dasharray="5 4"/></g>`); zeg("a|help") }
   };
 }
 
@@ -810,7 +833,7 @@ const SPELLEN=[
   {pic:"🌙",naam:"Maan op volgorde",sub:"Van sikkeltje tot volle maan. Wat komt eerst?",sub1:"Vijf stapjes: van nieuwe maan tot volle maan, en terug.",g:"01",maak:maan},
   {pic:"🔦",naam:"Waarom verandert de maan?",sub:"De zon schijnt op de maan. Draai de maan om de aarde en kijk wat je ziet.",sub1:"Ook sikkels en bijna-volle manen: groeit hij, of krimpt hij?",g:"01",maak:waaromMaan},
   {pic:"🪐",naam:"Planeten-puzzel",sub:"Zet elke planeet op zijn eigen plek.",sub1:"Alle acht, zonder voorbeeld. Weet jij de volgorde?",g:"01",maak:puzzel},
-  {pic:"📅",naam:"Kosmische kalender",sub:"Stel je voor: alles wat er ooit gebeurde, in één jaar.",g:"1",maak:kalender},
+  {pic:"🧵",naam:"De tijdlijn van alles",sub:"Van de oerknal tot nu, op één lang lint. Waar horen de dinosaurussen?",g:"1",maak:tijdlijn},
   {pic:"🦘",naam:"Springen op planeten",sub:"Op welke planeet spring je het hoogst?",g:"1",maak:springen},
   {pic:"🎈",naam:"Hoe ver is het?",sub:"Als de zon een skippybal is, waar is de aarde dan?",g:"1",maak:ver}
 ];
