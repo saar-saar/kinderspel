@@ -296,7 +296,8 @@ function wordHTML(w,cls){return w[2].map((k,i)=>`<span class="kl${cls&&i===0?" "
 
 
 /* ---------- letterkaart (vrij spelen) en maak het woord ---------- */
-const ABC="abcdefghijklmnopqrstuvwxyz".split(""), GROEP=["aa","ee","oo","uu","ie","oe","eu","ui","ei","ij","ou","au"];
+// x en y staan niet op de letterkaart: die klanken komen in de eerste leeswoorden niet voor
+const ABC="abcdefghijklmnopqrstuvwz".split(""), GROEP=["aa","ee","oo","uu","ie","oe","eu","ui","ei","ij","ou","au"];
 const KLINKER="aeiouy";
 let groot=false, strook=[], reeks=0;
 function klinkt(keys,elems,klaar){ // speelt klanken na elkaar en laat steeds de klank oplichten
