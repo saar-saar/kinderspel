@@ -326,7 +326,7 @@ function tekenStrook(){
 function leesStrook(){
   if(!strook.length) return;
   const kl=[...$("show").querySelectorAll(".kl")], w=kaartWoord();
-  klinkt(strook.map(k=>"klank|"+k),kl,()=>{ if(w){ react("jump"); playFrom(GOOD); zeg(["kaart|woord","w|"+w[0]]) } });
+  klinkt(strook.map(k=>"klank|"+k),kl,()=>{ if(w){ react("jump"); playFrom(GOOD); zeg("kaart|woord") /* het woord lezen ze zelf: Jan zegt alleen de klanken */ } });
 }
 function kaart(first){
   $("turns").hidden=true; $("helpBtn").style.visibility="hidden";
