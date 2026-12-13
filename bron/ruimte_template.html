@@ -159,12 +159,8 @@ h1 span{display:block;color:var(--groen);-webkit-text-stroke:3px var(--ink);pain
 
 /* ruimte */
 #scene{background:#1B1442}
-#raket{transform-box:view-box;transform-origin:0 0}
-#raket.vliegt{transition:transform 1.15s ease-in-out}
 .vlam{animation:vlam .15s infinite alternate;transform-box:fill-box;transform-origin:50% 0}
 @keyframes vlam{to{transform:scaleY(1.35)}}
-#aardeRot{transform-box:view-box}
-#aardeRot.glijd{transition:transform .45s ease-in-out}
 .draai{display:flex;gap:12px;justify-content:center;margin-top:8px}
 .draaiknop{font-family:var(--display);font-weight:800;font-size:20px;padding:8px 18px}
 .bak{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:6px}
@@ -180,9 +176,8 @@ h1 span{display:block;color:var(--groen);-webkit-text-stroke:3px var(--ink);pain
 .opties.vijf .opt{min-height:84px;font-size:12px;padding:4px 1px}
 .opties.vijf .opt svg{width:46px;height:46px}
 .maankaart{background:#2A2250;color:#fff}
-#maanG{transform-box:view-box}
 .straal{animation:straal 1.2s linear infinite}@keyframes straal{to{stroke-dashoffset:-24}}
-.draaiknop{touch-action:none;user-select:none;-webkit-user-select:none}#maanG.glijd{transition:transform .45s ease-in-out}
+.draaiknop{touch-action:none;user-select:none;-webkit-user-select:none}
 .maanpaneel{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px}
 .vanaarde{flex:1;display:flex;align-items:center;gap:10px;background:#1B1442;color:#fff;border:4px solid var(--ink);border-radius:20px;padding:6px 12px;max-width:260px}
 .vanaarde svg{width:64px;height:64px;flex:none}
@@ -394,6 +389,12 @@ function klaar(tekst,key){ clearTimers(); show("win"); $("winText").textContent=
 function scene(aan){ $("scene").toggleAttribute("hidden",!aan); $("vak").hidden=aan; if(!aan) $("vak").innerHTML=""; const s=$("scene"); s.onclick=s.onpointerdown=s.onpointermove=s.onpointerup=s.onpointercancel=null }
 function dotjes(n,gedaan){ const d=document.createElement("div"); d.className="dots"; for(let i=0;i<n;i++){const e=document.createElement("i"); if(i<gedaan)e.className="got"; d.appendChild(e)} const o=$("onder"); o.querySelectorAll(".dots").forEach(x=>x.remove()); o.prepend(d) }
 function wijs(el){ if(!el) return; el.classList.remove("wijs"); void el.getBoundingClientRect(); el.classList.add("wijs") }
+// soepel van a naar b in ms milliseconden; zetF(x) wordt elk beeldje aangeroepen (werkt in elke browser, ook Safari)
+let tweenId=0;
+function tween(a,b,ms,zetF,klaarF){ const id=++tweenId, t0=performance.now();
+  const stap=t=>{ if(id!==tweenId) return; const u=Math.min(1,Math.max(0,(t-t0)/ms)), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; zetF(a+(b-a)*e); if(u<1) requestAnimationFrame(stap); else if(klaarF) klaarF() };
+  requestAnimationFrame(stap) }
+function stopTween(){ tweenId++ }
 function hup(el){ if(!el) return; el.classList.remove("raak"); void el.getBoundingClientRect(); el.classList.add("raak") }
 function schud(el){ if(!el) return; el.classList.remove("mis"); void el.getBoundingClientRect(); el.classList.add("mis") }
 // wat raak je aan in de tekening? het kleinste ding bij je vinger; wat precies onder je vinger zit telt dubbel
@@ -437,15 +438,13 @@ function vraagSpel(maakRondes,startKey,klaarTekst,klaarKey){
 function raket(){
   const N=8; let doelen=[], r=0, gedaan=0, doel=null, waar=[70,300], hoek=0;
   function teken(){
-    $("scene").innerHTML=zonnestelsel({labels:GEV})+`<g id="raket" style="transform:translate(${waar[0]}px,${waar[1]}px) rotate(${hoek}deg)">${RAKET}</g>`;
+    $("scene").innerHTML=zonnestelsel({labels:GEV})+`<g id="raket" transform="translate(${waar[0]} ${waar[1]}) rotate(${hoek})">${RAKET}</g>`;
   }
   function vlieg(naar,cb){
     const rk=$("raket"), dx=naar[0]-waar[0], dy=naar[1]-waar[1];
     hoek=Math.atan2(dy,dx)*180/Math.PI+90;
-    rk.classList.add("vliegt"); play("zoef");
-    rk.style.transform=`translate(${waar[0]}px,${waar[1]}px) rotate(${hoek}deg)`;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{ rk.style.transform=`translate(${naar[0]}px,${naar[1]}px) rotate(${hoek}deg)` }));
-    waar=naar; later(()=>{ rk.classList.remove("vliegt"); cb() },1250);
+    play("zoef"); const van=waar; waar=naar;
+    tween(0,1,1150,u=>rk.setAttribute("transform",`translate(${(van[0]+dx*u).toFixed(1)} ${(van[1]+dy*u).toFixed(1)}) rotate(${hoek.toFixed(1)})`),()=>later(cb,100));
   }
   function vraag(){ doel=doelen[r]; busy=false; toonBeurt(true); dotjes(N,gedaan); praat((GEV?"rg|":"rb|")+doel,null,`${KIDS[turn]}:`) }
   function kies(t,el){
@@ -477,7 +476,7 @@ function dagnacht(){
     let s=`<rect width="400" height="320" fill="#1B1442"/>${sterren(60,3)}
       <g transform="translate(22 165)">${planeet("zon",52)}</g>
       <path d="M78 ${C[1]-R} L${C[0]} ${C[1]-R} M78 ${C[1]+R} L${C[0]} ${C[1]+R}" stroke="#FFE27A" stroke-width="1" stroke-dasharray="2 6" opacity=".35"/>
-      <g id="aardeRot" style="transform:rotate(${rot}deg);transform-origin:${C[0]}px ${C[1]}px">
+      <g id="aardeRot" transform="rotate(${rot} ${C[0]} ${C[1]})">
         <circle cx="${C[0]}" cy="${C[1]}" r="${R}" fill="#3E8EDE" ${L}/>
         <path d="${LAND}" transform="translate(${C[0]} ${C[1]})" fill="#5DBB4A" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
         <g id="huisje" transform="rotate(${h0+90} ${C[0]} ${C[1]}) translate(${C[0]} ${C[1]-R})">
@@ -491,7 +490,9 @@ function dagnacht(){
     $("scene").innerHTML=s; kleur();
   }
   function kleur(){ const st=stand(), raam=$("raam"); if(raam) raam.setAttribute("fill",st.nacht?"#FFD23F":"#9FD8FF") }
-  function zet(nieuw,animeer){ rot=nieuw; const g=$("aardeRot"); g.classList.toggle("glijd",!!animeer); g.style.transform=`rotate(${rot}deg)`; later(kleur,animeer?450:0) }
+  let getekend=0; // de hoek die nu op het scherm staat
+  function draaiNaar(x){ getekend=x; const g=$("aardeRot"); if(g) g.setAttribute("transform",`rotate(${x.toFixed(1)} ${C[0]} ${C[1]})`) }
+  function zet(nieuw,animeer){ rot=nieuw; if(animeer) tween(getekend,nieuw,450,draaiNaar,kleur); else { stopTween(); draaiNaar(nieuw); kleur() } }
   function controleer(){
     if(busy||!taak) return; const st=stand();
     if(st[taak]){ busy=true; gids("blij"); playFrom(GOOD); gedaan++; dotjes(N(),gedaan);
@@ -594,9 +595,10 @@ function waaromMaan(){
       <text x="${E[0]+48}" y="${E[1]-BAAN-10}" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#fff" opacity=".7">↺</text>`;
     $("scene").innerHTML=s; zet(phi,false);
   }
-  function zet(nieuw,animeer){
+  function zet(nieuw,animeer){ if(animeer) tween(phi,nieuw,450,plaats); else { stopTween(); plaats(nieuw) } }
+  function plaats(nieuw){
     phi=nieuw; const x=E[0]+BAAN*Math.cos(phi*Math.PI/180), y=E[1]+BAAN*Math.sin(phi*Math.PI/180);
-    const g=$("maanG"); g.classList.toggle("glijd",!!animeer); g.style.transform=`translate(${x}px,${y}px)`;
+    const g=$("maanG"); if(!g) return; g.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
     const l=$("kijklijn"); l.setAttribute("x2",x); l.setAttribute("y2",y);
     $("zichtkant").setAttribute("transform",`rotate(${phi+180})`);
     // het labeltje staat aan de buitenkant van de baan, zodat het niet over de aarde valt
