@@ -96,6 +96,18 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,15vw,76px);li
 .bonrij{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:2px}
 .bonding{display:flex;flex-direction:column;align-items:center;font-size:24px;line-height:1}
 .bonding small{font-size:11px;font-weight:700;margin-top:1px}
+.voorraad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#E9D3B0;border:3px solid var(--ink);border-radius:18px;padding:8px;margin-bottom:12px;box-shadow:inset 0 -6px 0 #D2B48A}
+.voorraad span{display:flex;flex-direction:column;align-items:center;font-size:32px;line-height:1.05;background:#FFF8EC;border-radius:10px;padding:4px 2px}
+.voorraad small{font-size:10px;font-weight:700;line-height:1.1;text-align:center;margin-top:2px}
+.maakkeus .opt{min-height:0;padding:8px 4px;gap:2px}
+.maakkeus .opt b{font-size:44px}
+.maakkeus .opt span{font-size:15px}
+.maakkeus .opt.wrong{opacity:1}
+.maakkeus .opt.wrong>b,.maakkeus .opt.wrong>span{opacity:.35}
+.nodig{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:20px;line-height:1.1}
+.nodig i{font-style:normal;position:relative;border-radius:6px;padding:0 1px}
+.nodig i.weg{background:#FFD9D0;outline:2px solid #F2542D}
+.nodig i.weg::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:3px;background:#F2542D;transform:rotate(-30deg)}
 .opts.kast{grid-template-columns:repeat(4,1fr);gap:8px}
 .opts.kast .opt{min-height:84px;padding:6px 2px}
 .opts.kast .opt b{font-size:clamp(30px,9vw,42px)}
@@ -773,7 +785,7 @@ const GERECHT={
     stappen:[["handen",1],["kneden",1,"kneed"],["balletjes",1,"rol"],["bakplaat"],["oven",1,"wacht"],["proeven",1]]}
 };
 let vorigGerecht="";
-function kook(){
+function kook(vast){
   let g, gerechtId, gast, keuze=[], nodig={}, gepakt={}, stappen=[], si=0, fase="", leesVoor=()=>{};
   const naamVan=id=>(ETEN[id]||RAAR[id])[1], emoVan=id=>(ETEN[id]||RAAR[id])[0];
   function bestelZinnen(){ return ["g|"+gast,"o|"+gerechtId,...keuze.map((k,i)=>(i?"o|en|":"o|met|")+k)] }
@@ -871,12 +883,12 @@ function kook(){
   return {
     start(){
       // niet twee keer achter elkaar hetzelfde gerecht
-      gerechtId=pick(Object.keys(GERECHT).filter(k=>k!==vorigGerecht)); vorigGerecht=gerechtId; g=GERECHT[gerechtId];
+      gerechtId=vast||pick(Object.keys(GERECHT).filter(k=>k!==vorigGerecht)); vorigGerecht=gerechtId; g=GERECHT[gerechtId];
       gast=pick(Object.keys(GASTEN));
       keuze=shuffle(g.keuze).slice(0,g.keuze.length?(GEV||g.veel?2:1)+(g.veel&&GEV?1:0):0);
       nodig={}; (GEV?g.basis:(g.basisB||g.basis)).forEach(k=>nodig[k]=(g.aantal&&g.aantal[k])||1); keuze.forEach(k=>nodig[k]=1);
       gepakt={}; stappen=g.stappen.filter(s=>GEV||s[1]); si=0;
-      bestelling();
+      if(vast){ keuze=[]; kookStappen() } else bestelling();
     },
     help(){
       if(fase==="kast"){ board(bon(true)+`<div class="zin">${naam()}, pak wat we nodig hebben!</div>`);
@@ -890,12 +902,65 @@ function kook(){
   };
 }
 
+/* ---------- Wat kunnen we maken? (gevorderd) ---------- */
+// De kast staat al vol. Van één gerecht is alles er, bij de andere twee mist iets. Kies, en kook het dan.
+function maken(){
+  let doel, kaarten=[], inKast=[], fase="", kok=null;
+  const naamVan=id=>(ETEN[id]||RAAR[id])[1], emoVan=id=>(ETEN[id]||RAAR[id])[0];
+  const mist=id=>GERECHT[id].basis.filter(k=>!inKast.includes(k));
+  function kies(){
+    fase="kies"; busy=false; toonBeurt(); dots(1,0);
+    board(`<div class="zin">${naam()}, kijk goed in de kast. Wat kunnen we maken?</div>`);
+    const st=$("stage"); st.innerHTML="";
+    const kast=document.createElement("div"); kast.className="voorraad";
+    kast.innerHTML=inKast.map(k=>`<span>${emoVan(k)}<small>${naamVan(k)}</small></span>`).join("");
+    const o=document.createElement("div"); o.className="opts drie maakkeus";
+    kaarten.forEach(id=>{ const g=GERECHT[id];
+      const b=knop("opt",`<b>${g.emo}</b><span>${g.naam}</span><div class="nodig">${g.basis.map(k=>`<i data-k="${k}">${emoVan(k)}</i>`).join("")}</div>`,b=>{
+        if(busy||b.classList.contains("wrong")) return;
+        const m=mist(id);
+        if(!m.length){ busy=true; b.classList.add("right"); goed();
+          zeg("kan|"+id,()=>{ wissel(); fase="kook"; kok=kook(id); kok.start() }) }
+        else{ fout(b); m.forEach(k=>b.querySelector(`[data-k="${k}"]`).classList.add("weg")); zeg(["mis|"+m[0],"nee|"+id]) }
+      }); o.appendChild(b) });
+    st.appendChild(kast); st.appendChild(o); o.dataset.goed=kaarten.indexOf(doel);
+    zeg("mk|start");
+  }
+  return {
+    start(){
+      // het doel, en twee gerechten waarvoor precies iets ontbreekt (nooit water)
+      doel=pick(Object.keys(GERECHT).filter(k=>k!==vorigGerecht));
+      const basis=GERECHT[doel].basis;
+      const kan=Object.keys(GERECHT).filter(k=>k!==doel&&GERECHT[k].basis.some(x=>!basis.includes(x)&&x!=="water"));
+      const lokers=shuffle(kan).slice(0,2);
+      const weg=lokers.map(k=>pick(GERECHT[k].basis.filter(x=>!basis.includes(x)&&x!=="water")));
+      const set=new Set(basis);
+      lokers.forEach(k=>GERECHT[k].basis.forEach(x=>{ if(!weg.includes(x)) set.add(x) }));
+      const extra=shuffle(Object.keys(ETEN).filter(x=>!set.has(x)&&!weg.includes(x)&&x!=="water")).slice(0,set.size<8?2:1);
+      extra.forEach(x=>set.add(x));
+      inKast=shuffle([...set, pick(Object.keys(RAAR))]);
+      kaarten=shuffle([doel,...lokers]); kok=null;
+      kies();
+    },
+    stop(){ if(kok&&kok.stop) kok.stop() },
+    help(){
+      if(fase==="kook"&&kok){ kok.help(); return }
+      if(busy) return; const o=$("stage").querySelector(".maakkeus"); if(!o) return;
+      const fouten=[...o.children].filter((b,k)=>k!=o.dataset.goed&&!b.classList.contains("wrong"));
+      if(fouten.length){ const b=pick(fouten), id=kaarten[[...o.children].indexOf(b)];
+        mist(id).forEach(k=>b.querySelector(`[data-k="${k}"]`).classList.add("weg")); b.classList.add("wrong") }
+      zeg("mk|help");
+    }
+  };
+}
+
 /* ---------- menu en start ---------- */
 const SPELLEN=[
   {pic:"👩‍🍳",naam:"Wat koken we vandaag?",sub:"Met een boodschappenlijstje",sub1:"Zelf weten wat erin moet",maak:kook},
   {pic:"🔥❄️",naam:"Warm of koud?",naam1:"Waar bewaar je het?",pic1:"🧊🗄️",sub:"Warm maken of koud houden",sub1:"Vriezer, koelkast of kast",maak:warmkoud},
   {pic:"🍳⏰",naam:"Let op de pan!",sub:"Twee pannen",sub1:"Drie pannen, en sneller heet",maak:multitask},
   {pic:"🧽",naam:"Afwassen",sub:"Poets alle vlekken weg",sub1:"Het schoonste eerst!",maak:afwassen},
+  {pic:"🗄️🤔",naam:"Wat kunnen we maken?",sub:"Kijk wat er in de kast staat",alleenGev:true,maak:maken},
   {pic:"🎨🍩",naam:"Lekkers versieren",sub:"Vrij versieren, voor iedereen",maak:versieren}
 ];
 let huidig=null;
@@ -906,7 +971,7 @@ function startSpel(s){
 }
 function goMenu(){clearTimers(); stil(); if(G&&G.stop) G.stop(); G=null; show("menu")}
 function tekenMenu(){ $("modes").innerHTML="";
-  SPELLEN.forEach(s=>$("modes").appendChild(knop("mode",`<b>${GEV&&s.pic1||s.pic}</b><strong>${GEV&&s.naam1||s.naam}</strong>${s.sub?`<small>${GEV&&s.sub1||s.sub}</small>`:""}`,()=>{play("plop"); startSpel(s)}))) }
+  SPELLEN.filter(s=>GEV||!s.alleenGev).forEach(s=>$("modes").appendChild(knop("mode",`<b>${GEV&&s.pic1||s.pic}</b><strong>${GEV&&s.naam1||s.naam}</strong>${s.sub?`<small>${GEV&&s.sub1||s.sub}</small>`:""}`,()=>{play("plop"); startSpel(s)}))) }
 tekenMenu();
 document.querySelectorAll("#niv button").forEach(b=>{ b.classList.toggle("on",(b.dataset.n==="1")===GEV); b.addEventListener("click",()=>{
   GEV=b.dataset.n==="1"; try{ localStorage.setItem("koken:groep",GEV?"1":"0") }catch(e){} play("plop");
