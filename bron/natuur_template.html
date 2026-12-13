@@ -63,7 +63,7 @@ h1 span{display:block;color:var(--groen);-webkit-text-stroke:3px var(--ink);pain
 .wolk:before{content:"";position:absolute;left:-13px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:var(--ink);border-left:0}
 .wolk b{font-family:var(--display);font-size:19px;line-height:1.15}
 .tuinvak{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#tuin{width:100%;max-height:100%;aspect-ratio:400/320;border:4px solid var(--ink);border-radius:22px;background:#9FD8FF;display:block}
+#tuin{width:100%;max-height:100%;aspect-ratio:400/320;border:4px solid var(--ink);border-radius:22px;background:#BFE3E8;display:block}
 #tuin [data-t]{cursor:pointer}
 #tuin .plek{fill:rgba(255,255,255,.35);stroke:var(--ink);stroke-width:2.5;stroke-dasharray:7 6}
 #tuin .plus{font-family:var(--display);font-weight:800;font-size:26px;fill:var(--ink);opacity:.55}
@@ -75,6 +75,13 @@ h1 span{display:block;color:var(--groen);-webkit-text-stroke:3px var(--ink);pain
 .mis{animation:shake .4s;transform-box:fill-box;transform-origin:center}
 .wijs{animation:wijs .55s 4;transform-box:fill-box;transform-origin:center}
 .vlok{animation:val 6s linear infinite}
+.wieg{transform-box:fill-box;transform-origin:50% 100%;animation:wieg 6s ease-in-out infinite}
+.wieg.b{animation-duration:7.5s;animation-delay:-2s}
+.wieg.c{animation-duration:8s;animation-delay:-4s}
+@keyframes wieg{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.drijf{animation:drijf 50s ease-in-out infinite alternate}
+@keyframes drijf{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.wieg,.drijf{animation:none}}
 .blad{animation:dwarrel 5s ease-in infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @keyframes fladder{25%{transform:translate(6px,-5px) rotate(4deg)}50%{transform:translate(0,-9px)}75%{transform:translate(-6px,-4px) rotate(-4deg)}}
@@ -283,16 +290,64 @@ const ZICHT={
 };
 const dier=(t,x,y,inner,cls,s)=>`<g data-t="${t}" transform="translate(${x} ${y})${s?` scale(${s})`:""}"><g class="${cls||""}">${inner}</g></g>`;
 
+// zacht wiebelende vorm (wolk, boomkruin, struik): vast patroon, dus elke keer hetzelfde
+function blob(cx,cy,rx,ry,n,seed){
+  let s=seed, p=[]; const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, f=.86+r()*.22; p.push([cx+Math.cos(a)*rx*f, cy+Math.sin(a)*ry*f]) }
+  let d=`M${((p[n-1][0]+p[0][0])/2).toFixed(1)} ${((p[n-1][1]+p[0][1])/2).toFixed(1)}`;
+  for(let i=0;i<n;i++){ const q=p[i], v=p[(i+1)%n]; d+=` Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${((q[0]+v[0])/2).toFixed(1)} ${((q[1]+v[1])/2).toFixed(1)}` }
+  return d+"Z";
+}
+// grassprieten: rijtje smalle bladen die rustig meewiegen
+function sprieten(n,y0,y1,h0,h1,kl,seed,extra){
+  let s=seed, o=""; const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  for(let i=0;i<n;i++){
+    const x=r()*420-10, y=y0+r()*(y1-y0), h=h0+r()*(h1-h0), w=6+r()*7, b=(r()-.5)*22;
+    o+=`<path class="wieg${i%3?" b":""}${i%5?"":" c"}" d="M${(x-w/2).toFixed(1)} ${y.toFixed(1)} C${(x-w/2+b*.3).toFixed(1)} ${(y-h*.5).toFixed(1)} ${(x+b*.7).toFixed(1)} ${(y-h*.85).toFixed(1)} ${(x+b).toFixed(1)} ${(y-h).toFixed(1)} C${(x+b*.6).toFixed(1)} ${(y-h*.8).toFixed(1)} ${(x+w/2+b*.3).toFixed(1)} ${(y-h*.45).toFixed(1)} ${(x+w/2).toFixed(1)} ${y.toFixed(1)}Z" fill="${kl[Math.floor(r()*kl.length)]}" ${extra||""}/>`;
+  }
+  return o;
+}
+const HEUVEL={lente:["#B5DB98","#9ACB7A"],zomer:["#A9CF8F","#8DBF6E"],herfst:["#D2C487","#BFAE6A"],winter:["#EEF2F8","#E2E9F2"]};
+const SPRIET={lente:["#5FA052","#4E8F45","#6DB35A"],zomer:["#4E8F45","#5FA052","#3F7A3A"],herfst:["#A49A4E","#8E8640","#B7A85A"],winter:["#9DB0A0","#8AA08E"]};
 function luchtSVG(S){
-  const winter=S==="winter";
+  const winter=S==="winter", herfst=S==="herfst", Ld=`stroke="${INK}" stroke-width="2" stroke-linejoin="round"`;
   let s=`<rect width="400" height="320" fill="${LUCHT[S]}"/>`;
-  if(S==="zomer"||S==="lente") s+=`<circle cx="360" cy="40" r="22" fill="#FFD23F" ${L}/>`;
-  if(!winter) s+=`<g fill="#fff" opacity=".9"><ellipse cx="70" cy="40" rx="30" ry="12"/><ellipse cx="92" cy="32" rx="20" ry="12"/><ellipse cx="290" cy="60" rx="24" ry="9"/></g>`;
-  else s+=`<g fill="#fff" opacity=".95"><ellipse cx="110" cy="40" rx="50" ry="16"/><ellipse cx="300" cy="34" rx="60" ry="18"/></g>`;
-  s+=`<path d="M0 150 Q100 136 200 148 T400 144 V320 H0Z" fill="${GRAS[S]}"/>`;
-  if(winter) s+=`<g fill="#7CC24E" opacity=".5"><path d="M30 200 l3 -8 3 8z"/><path d="M160 230 l3 -8 3 8z"/><path d="M250 205 l3 -8 3 8z"/></g>`;
-  else s+=`<g fill="${INK}" opacity=".12"><path d="M30 200 l3 -8 3 8z"/><path d="M160 230 l3 -8 3 8z"/><path d="M250 205 l3 -8 3 8z"/><path d="M120 190 l3 -8 3 8z"/></g>`;
+  if(S==="zomer"||S==="lente") s+=`<circle cx="356" cy="42" r="21" fill="#FFD866" ${Ld}/>`;
+  s+=`<g class="drijf" fill="${winter?"#FFFFFF":herfst?"#FBEBDD":"#F6EAF2"}" ${Ld}><path d="${blob(78,44,40,15,9,3)}"/><path d="${blob(262,34,34,12,8,8)}"/></g>`;
+  // verre heuvels
+  s+=`<path d="M0 118 Q90 92 190 110 T400 100 V320 H0Z" fill="${HEUVEL[S][0]}" ${Ld}/>`;
+  s+=`<path d="M0 136 Q110 112 230 130 T400 122 V320 H0Z" fill="${HEUVEL[S][1]}" ${Ld}/>`;
+  // reuzenbloemen achter alles, aan de randen
+  s+=reuzen(S);
+  // gras achteraan
+  s+=winter?sprieten(14,148,154,10,22,SPRIET[S],5,`stroke="${INK}" stroke-width="1.2"`):sprieten(34,146,156,26,62,SPRIET[S],5,`stroke="${INK}" stroke-width="1.3"`);
+  s+=`<path d="M0 150 Q100 138 200 148 T400 144 V320 H0Z" fill="${GRAS[S]}" ${Ld}/>`;
+  if(!winter) s+=`<g fill="${INK}" opacity=".12"><path d="M30 200 l3 -8 3 8z"/><path d="M160 230 l3 -8 3 8z"/><path d="M250 205 l3 -8 3 8z"/><path d="M120 190 l3 -8 3 8z"/></g>`;
   return s;
+}
+// hoge bloemen aan de randen: geven het gevoel dat je klein bent, tussen het gras
+function reuzen(S){
+  const winter=S==="winter", herfst=S==="herfst", st=winter||herfst?"#9C8F5A":"#86BD5E";
+  const steel=(d)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${st}" stroke-width="3.6" stroke-linecap="round"/>`;
+  let s=`<g class="wieg b">`+steel("M14 160 C 10 110 16 70 34 40");
+  if(winter) s+=`<path d="M24 40 Q34 30 44 40 Z" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+  else if(herfst) s+=`<g transform="translate(34 40)" stroke="${INK}" stroke-width="1.6"><path d="M-10 4 Q-10 -14 0 -14 Q10 -14 10 4 Z" fill="#7A5134"/><path d="M-8 4 L-16 18 M8 4 L16 18 M0 6 L0 20" stroke="#9C8F5A" stroke-width="2.5"/></g>`;
+  else s+=`<path d="M17 118 C -6 106 -10 124 -6 132 C 6 132 14 126 17 118 Z" fill="#6DB35A" stroke="${INK}" stroke-width="1.5"/>
+    <g transform="translate(34 40) rotate(-12)" stroke="${INK}" stroke-width="1.6"><g fill="${S==="lente"?"#F6B7C6":"#F7A6BA"}">
+    <path d="M0 2 C -20 4 -34 14 -38 24 C -26 24 -12 16 -3 6 Z"/><path d="M0 2 C -12 10 -20 22 -18 34 C -9 26 -3 15 0 6 Z"/><path d="M0 2 C 0 14 3 27 8 35 C 12 24 8 12 3 5 Z"/><path d="M0 2 C 12 8 22 19 26 30 C 17 27 8 17 3 6 Z"/><path d="M0 2 C 20 3 33 10 40 18 C 28 21 13 15 3 6 Z"/></g>
+    <path d="M-15 3 Q-14 -20 0 -21 Q14 -20 15 3 Q0 8 -15 3 Z" fill="#E8643B"/><g fill="#B8401F" stroke="none"><circle cx="-5" cy="-9" r="1.6"/><circle cx="4" cy="-13" r="1.6"/><circle cx="3" cy="-4" r="1.4"/><circle cx="-9" cy="-3" r="1.3"/></g></g>`;
+  s+=`</g><g class="wieg">`+steel("M392 160 C 396 110 390 66 370 46 C 356 34 338 40 332 50");
+  if(winter) s+=`<path d="M326 50 Q332 42 340 50 Z" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+  else if(herfst) s+=`<path d="M326 50 q6 14 12 0" fill="#9C8F5A" stroke="${INK}" stroke-width="1.6"/>`;
+  else s+=`<path d="M392 118 C 374 96 384 86 392 86 C 400 96 398 108 392 118 Z" fill="#6DB35A" stroke="${INK}" stroke-width="1.5"/>
+    <g transform="translate(332 52)" stroke="${INK}" stroke-width="1.5"><path d="M-12 0 C -12 -17 12 -17 12 0 L 17 14 L 8 10 L 0 17 L -8 10 L -17 14 Z" fill="#5B8FD6"/><g fill="${INK}" stroke-width="1"><line x1="-3" y1="12" x2="-3" y2="20"/><circle cx="-3" cy="21" r="1.2"/><line x1="3" y1="12" x2="3" y2="20"/><circle cx="3" cy="21" r="1.2"/></g></g>
+    <path d="M378 64 C 386 72 392 84 390 96" fill="none" stroke="${st}" stroke-width="3"/><g transform="translate(388 100) rotate(-10)" stroke="${INK}" stroke-width="1.5"><path d="M-9 0 C -9 -13 9 -13 9 0 L 13 11 L 6 8 L 0 13 L -6 8 L -13 11 Z" fill="#5B8FD6"/></g>`;
+  return s+`</g>`;
+}
+// gras vooraan, over alles heen: je kijkt echt de tuin in (je tikt er dwars doorheen)
+function voorgrond(S){
+  if(S==="winter") return `<g pointer-events="none"><path d="M-5 324 Q40 304 90 318 Q150 302 210 318 Q270 300 330 316 Q370 304 405 318 V330 H-5Z" fill="#fff" stroke="${INK}" stroke-width="2"/></g>`;
+  return `<g pointer-events="none">`+sprieten(16,326,330,22,52,SPRIET[S],11,`stroke="${INK}" stroke-width="1.3"`)+`</g>`;
 }
 
 // één ding uit de tuin, getekend op zijn vaste plek. o: {zicht:Set, aanBoom:bool}
@@ -305,7 +360,8 @@ function itemSVG(k,S,o){
       <path d="M170 98 l10 1 M258 94 l-10 2 M210 70 l8 0" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
     else{
       const c=lente?"#7CC24E":herfst?"#E8891C":"#3E9E3A", c2=herfst?"#F2C200":c;
-      s+=`<g ${L}><circle cx="215" cy="98" r="54" fill="${c}"/><circle cx="175" cy="118" r="34" fill="${c2}"/><circle cx="255" cy="116" r="34" fill="${c}"/><circle cx="215" cy="62" r="32" fill="${c2}"/></g>`;
+      const licht=lente?"#9FD67A":herfst?"#F2C200":"#5DB55A";
+      s+=`<g class="wieg c" ${L}><path d="${blob(215,96,74,58,11,4)}" fill="${c}"/><path d="${blob(200,80,38,24,8,9)}" fill="${licht}" stroke-width="1.8"/><path d="${blob(246,118,22,14,7,2)}" fill="${licht}" stroke-width="1.8"/></g>`;
       if(lente&&ziet("bloesem")) [[190,80],[230,70],[250,110],[180,125],[215,105],[200,50],[240,130],[165,105],[262,95],[222,140]].forEach(([x,y])=>s+=`<g fill="#FFC0DA" stroke="${INK}" stroke-width="1"><circle cx="${x}" cy="${y}" r="4.5"/></g><circle cx="${x}" cy="${y}" r="1.5" fill="#F2C200"/>`);
     }
     s+=`</g>`;
@@ -321,7 +377,8 @@ function itemSVG(k,S,o){
   }
   if(k==="heg"){
     const kl=winter?"#4F7A55":"#2E7D32";
-    s+=`<g data-t="heg"><g fill="${kl}" ${L}><ellipse cx="26" cy="178" rx="32" ry="34"/><ellipse cx="72" cy="172" rx="34" ry="38"/><ellipse cx="108" cy="184" rx="22" ry="26"/></g>
+    s+=`<g data-t="heg"><g fill="${kl}" ${L}><path d="${blob(26,178,34,36,9,6)}"/><path d="${blob(72,172,36,40,10,12)}"/><path d="${blob(108,184,24,28,8,1)}"/></g>
+      ${winter?"":`<g fill="#4FA052" stroke="${INK}" stroke-width="1.5"><path d="${blob(64,156,16,10,7,5)}"/><path d="${blob(22,166,12,8,6,7)}"/></g>`}
       <g fill="${INK}" opacity=".18"><circle cx="20" cy="170" r="3"/><circle cx="64" cy="160" r="3"/><circle cx="84" cy="188" r="3"/><circle cx="40" cy="196" r="3"/></g>`;
     if(winter) s+=`<path d="M0 150 Q26 136 52 146 Q72 128 98 140 Q110 150 124 166" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;
     if(lente) s+=`<g transform="translate(96 152)"><path d="M-12 0 Q0 12 12 0 Z" fill="#8B5A2B" ${L}/><circle cx="-4" cy="-1" r="3" fill="#7EC8E3"/><circle cx="3" cy="-1" r="3" fill="#7EC8E3"/></g>`;
@@ -334,7 +391,10 @@ function itemSVG(k,S,o){
       ${winter?`<path d="M326 132 L352 114 L378 132" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`:""}</g>`;
   }
   if(k==="vijver"){
-    s+=`<g data-t="vijver"><ellipse cx="322" cy="283" rx="70" ry="26" fill="${winter?"#CDEBF7":"#5BB8E8"}" ${L}/>`;
+    s+=`<g data-t="vijver">`;
+    if(!winter) s+=`<g class="wieg b"><path d="M262 284 C 258 256 262 236 268 222" stroke="${INK}" stroke-width="5" fill="none"/><path d="M262 284 C 258 256 262 236 268 222" stroke="#6DA852" stroke-width="3" fill="none"/><rect x="263" y="216" width="9" height="20" rx="4.5" fill="#7A5134" ${L} stroke-width="1.6"/></g>
+      <g class="wieg"><path d="M384 282 C 388 258 384 240 378 228" stroke="${INK}" stroke-width="5" fill="none"/><path d="M384 282 C 388 258 384 240 378 228" stroke="#6DA852" stroke-width="3" fill="none"/><rect x="373" y="222" width="9" height="18" rx="4.5" fill="#7A5134" ${L} stroke-width="1.6"/></g>`;
+    s+=`<ellipse cx="322" cy="283" rx="70" ry="26" fill="${winter?"#CDEBF7":"#7EC4D8"}" ${L}/>`;
     if(winter) s+=`<path d="M280 280 l30 -6 M318 290 l40 -8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
     else s+=`<g fill="#5DBB4A" stroke="${INK}" stroke-width="1.8"><path d="M340 274 a12 6 0 1 0 1 0 z"/><path d="M290 288 a9 5 0 1 0 1 0 z"/></g><path d="M300 276 q8 -3 16 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
     s+=`</g>`;
@@ -350,10 +410,11 @@ function itemSVG(k,S,o){
     const KL=["#FF6F91","#FFD23F","#8A5CF6","#FF8A2A","#4FC3F7","#FF6F91"];
     s+=`<g data-t="bloemen">`;
     KL.forEach((c,i)=>{ const x=132+i*19, h=winter?6:herfst?(i%2?18:26):34+(i%3)*6, y=306-h;
-      s+=`<path d="M${x} 306 V${y}" stroke="${winter||herfst?"#8C7A4A":"#3E9E3A"}" stroke-width="3.5" stroke-linecap="round"/>`;
+      s+=`<g class="wieg${i%2?" b":""}"><path d="M${x} 306 V${y}" stroke="${winter||herfst?"#8C7A4A":"#3E9E3A"}" stroke-width="3.5" stroke-linecap="round"/>`;
       if(!winter&&!(herfst&&i%2)) s+=herfst?`<circle cx="${x}" cy="${y}" r="5" fill="#B08040" stroke="${INK}" stroke-width="1.5"/>`
         :`<g fill="${c}" stroke="${INK}" stroke-width="1.5">${[0,72,144,216,288].map(a=>`<circle cx="${(x+Math.cos(a*Math.PI/180)*6).toFixed(1)}" cy="${(y+Math.sin(a*Math.PI/180)*6).toFixed(1)}" r="5"/>`).join("")}</g><circle cx="${x}" cy="${y}" r="3.5" fill="#FFE066" stroke="${INK}" stroke-width="1.2"/>`;
       if(!winter) s+=`<path d="M${x} ${y+16} q-8 -4 -10 2 q6 3 10 -2z" fill="${herfst?"#8C7A4A":"#5DBB4A"}" stroke="${INK}" stroke-width="1"/>`;
+      s+=`</g>`;
     });
     if(winter) s+=`<path d="M124 306 h110" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
     s+=`</g>`;
@@ -391,6 +452,7 @@ function tuinSVG(st){
   // gevallen appels: een eigen groepje, bovenop de bloemen, zodat je ze goed kunt aantikken
   if(S==="herfst"&&st.zicht.has("appels")) s+=`<g data-t="appel">`+[[188,258],[246,262]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#E32322" stroke="${INK}" stroke-width="2"/><path d="M${x} ${y-9} q2 -5 6 -5" stroke="#6B4226" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("")+`</g>`;
   DIERVOLGORDE.forEach(t=>{ if(st.zicht.has(t)) s+=dierSVG(t,S,o) });
+  s+=voorgrond(S);
   if(S==="winter") for(let i=0;i<16;i++) s+=`<circle class="vlok" style="animation-delay:-${(i*.41).toFixed(2)}s" cx="${(i*53)%400}" cy="0" r="${2+i%3}" fill="#fff" opacity=".9"/>`;
   return s;
 }
@@ -408,7 +470,7 @@ function eigenTuinSVG(geplaatst,dieren,appels,nieuw,sleepId){
     if(isHost) DIERVOLGORDE.forEach(d=>{ if(dieren.has(d)&&NODIG[d][0]===p.k) s+=dierSVG(d,"zomer",{kom:nieuw}) });
     s+=`</g>`;
   });
-  return s;
+  return s+voorgrond("zomer");
 }
 
 // welk ding raak je aan? Het kleinste dat onder je vinger zit, met wat ruimte eromheen (kleine vingers, kleine diertjes)
