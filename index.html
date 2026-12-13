@@ -925,7 +925,16 @@ function magSpelen(){
   if(!Spelers.alle().length) nieuweSpeler(); else { bewerk=false; tekenWie(); $("wieHint").textContent="Tik eerst op je naam."; wiebel($("wie")); }
   return false;
 }
-function ga(url){ if(magSpelen()) location.href=url; }
+function ga(url){ if(magSpelen()){ toonLader(); location.href=url } }
+/* laat zien dat er iets gebeurt terwijl een groot spel laadt */
+function toonLader(){
+  if(document.getElementById("lader")) return;
+  const l=document.createElement("div"); l.id="lader"; l.setAttribute("aria-label","Even geduld");
+  l.innerHTML='<style>@keyframes laderStip{0%,80%,100%{transform:scale(.5);opacity:.35}40%{transform:scale(1);opacity:1}}#lader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(255,248,225,.85)}#lader i{width:18px;height:18px;border-radius:50%;animation:laderStip 1.2s infinite}#lader i:nth-child(2){animation-delay:.2s}#lader i:nth-child(3){animation-delay:.4s}</style><i style="background:#F2542D"></i><i style="background:#FFC93C"></i><i style="background:#12A886"></i>';
+  document.body.appendChild(l);
+}
+/* terug met de knop van de browser: lader weer weg */
+window.addEventListener("pageshow",()=>{ const l=document.getElementById("lader"); if(l) l.remove() });
 
 // ---------- Startscherm ----------
 $("hKleuren").onclick=()=>{ if(magSpelen()) $("home").classList.remove("open"); };

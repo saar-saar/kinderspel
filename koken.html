@@ -234,6 +234,14 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,15vw,76px);li
 </style>
 </head>
 <body>
+<div id="lader" aria-label="Even geduld, het spel wordt geladen" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#FFF8E1;opacity:0;animation:laderIn .3s .4s forwards;transition:opacity .3s">
+<style>@keyframes laderIn{to{opacity:1}}@keyframes laderHup{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}@keyframes laderStip{0%,80%,100%{transform:scale(.5);opacity:.35}40%{transform:scale(1);opacity:1}}#lader .e{font-size:86px;animation:laderHup 1.1s ease-in-out infinite}#lader .s{display:flex;gap:14px}#lader .s i{width:18px;height:18px;border-radius:50%;animation:laderStip 1.2s infinite}#lader .s i:nth-child(2){animation-delay:.2s}#lader .s i:nth-child(3){animation-delay:.4s}</style>
+<div class="e">🍳</div><div class="s"><i style="background:#F2542D"></i><i style="background:#FFC93C"></i><i style="background:#12A886"></i></div></div>
+<script>
+/* lader: weg zodra de hele pagina (met alle geluiden) binnen is */
+document.addEventListener("DOMContentLoaded",function(){var l=document.getElementById("lader");if(!l)return;l.style.animation="none";l.style.opacity="0";setTimeout(function(){l.remove()},350)});
+</script>
+
 <script src="spelers.js"></script>
 
 <main class="screen on" id="menu">
