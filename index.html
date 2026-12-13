@@ -530,7 +530,7 @@ function nieuweVraag(){
       if(k===doel){
         sterren++; $("stars").textContent=sterren;
         flits("🎉"); zeg("g|"+k[0]);
-        setTimeout(()=>{ wissel(); if(secties.raad.classList.contains("open")) nieuweVraag(); },1800);
+        naZeggen(()=>{ wissel(); if(secties.raad.classList.contains("open")) nieuweVraag(); });
       }else{ wiebel(c); zeg("f|"+k[0]); }
     };
     o.appendChild(c);
@@ -574,7 +574,7 @@ function startVerzamel(f){
         const s=mand.children[zHeb]; s.classList.add("vol"); s.style.background=k[1];
         zHeb++; if(zHeb<zNodig) wissel();
         if(zHeb===zNodig){
-          setTimeout(()=>{ flits("🏆"); zeg("h|"+f.naam); $("klaar").classList.add("open"); },700);
+          naZeggen(()=>{ flits("🏆"); zeg("h|"+f.naam); $("klaar").classList.add("open"); },300);
         }
       }else{ wiebel(b); zeg("x|"+k[0]); }
     };
@@ -618,6 +618,15 @@ function dichtstbijzijndeNaam(rgb){
   const lab=rgb2lab(rgb); let best=null,bd=1e9;
   NAMEN.forEach(([nm,l])=>{const d=deltaE(lab,l); if(d<bd){bd=d;best=nm;}});
   return best;
+}
+// wacht tot Jan uitgesproken is (ook als een zin uit stukjes bestaat), dan nog even rust
+function naZeggen(fn,rust=500){
+  const t0=Date.now();
+  const kijk=()=>{
+    const stil=(speler.paused||speler.ended)&&!speler.onended;
+    if((stil&&Date.now()-t0>700)||Date.now()-t0>7000) setTimeout(fn,rust); else setTimeout(kijk,120);
+  };
+  setTimeout(kijk,120);
 }
 function zegReeks(keys){
   const rest=keys.slice(1);
@@ -948,7 +957,7 @@ function controleer(){
   if(d<=4){
     mBezig=true; mSter++; $("mSter").textContent=mSter; flits("🎉");
     zeg(heeftClip("n|"+mDoel.naam)?"g|"+mDoel.naam:"n|"+mDoel.naam);
-    setTimeout(()=>{ wissel(); if(vModus==="maak") nieuwDoel(); },2800);
+    naZeggen(()=>{ wissel(); if(vModus==="maak") nieuwDoel(); },700);
   }else if(inKom.length>=MAX_SCHEP){ wiebel($("leeg")); zeg("k|vol"); }
 }
 function zetVerf(v){
