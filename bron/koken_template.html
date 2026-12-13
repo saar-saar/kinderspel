@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: een keukentje. Tegeltjes op de achtergrond, een aanrecht (bord) bovenin, de keuzes eronder,
+     en onderaan een rijtje groenten dat meeleeft: springen bij goed, de ui huilt bij fout. */
+  --paper:#FFF8E1;
+  --tegel:#FFE3EC;
+  --ink:#2B1B5A;
+  --tomato:#F2542D;
+  --mint:#12A886;
+  --sky:#2F7BEA;
+  --gum:#FF8FC7;
+  --lees:"Andika","Comic Sans MS","Trebuchet MS",sans-serif;
+  --display:"Baloo 2","Trebuchet MS",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--tegel);
+  background-image:linear-gradient(rgba(255,255,255,.75) 3px,transparent 3px),linear-gradient(90deg,rgba(255,255,255,.75) 3px,transparent 3px);
+  background-size:46px 46px;color:var(--ink);font-family:var(--lees);
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:manipulation}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:4px solid var(--ink);border-radius:22px;background:var(--paper);
+  box-shadow:0 6px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+.screen{display:none;height:100%;max-width:560px;margin:0 auto;padding:14px 16px;flex-direction:column;gap:10px}
+.screen.on{display:flex}
+.small{padding:6px 14px;font-family:var(--display);font-weight:800;font-size:16px;border-width:3px;box-shadow:0 4px 0 var(--ink);border-radius:16px}
+.helpbtn{background:var(--ink);color:#fff;font-size:18px}
+
+/* menu */
+.kopje{display:flex;align-items:center;gap:8px}
+.kopje svg{width:92px;height:100px;flex:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,15vw,76px);line-height:.85;transform:rotate(-3deg);
+  color:var(--gum);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.sub{font-size:17px;line-height:1.3}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;overflow-y:auto;padding:4px 4px 12px;align-content:start}
+.mode{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;text-align:center}
+.mode b{font-size:46px;line-height:1.15}
+.mode strong{font-family:var(--display);font-size:19px;line-height:1.1}
+.mode:nth-child(1){background:#FFC2DD}.mode:nth-child(2){background:#C8EBB0}.mode:nth-child(3){background:#BDE0FF}
+.mode:nth-child(4){background:#FFD79A}.mode:nth-child(5){background:#BFEBDD}.mode:nth-child(6){background:#E4D3FF}.mode:nth-child(7){background:#FFE08A}
+.mode:nth-child(odd){transform:rotate(-1.2deg)}.mode:nth-child(even){transform:rotate(1.2deg)}
+.mode:active{transform:translateY(5px)}
+
+/* spel */
+.top{display:flex;justify-content:space-between;gap:10px}
+.turns{display:flex;gap:6px 8px;justify-content:center;flex-wrap:wrap}
+.kid{font-family:var(--display);font-weight:800;font-size:20px;line-height:1;padding:6px 14px;border-radius:999px;border:3px solid transparent;opacity:.45;transition:opacity .2s,transform .2s}
+.kid.on{background:var(--paper);border-color:var(--ink);opacity:1;transform:scale(1.05);color:var(--tomato)}
+.kid.on:after{content:" mag!";color:var(--ink);font-size:14px}
+.board{background:var(--paper);border:4px solid var(--ink);border-radius:26px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;justify-content:center;text-align:center}
+.board .pic{font-size:clamp(56px,17vw,80px);line-height:1.1}
+.board .naam{font-weight:700;font-size:28px;line-height:1.1}
+.board .zin{font-size:18px;line-height:1.3;max-width:34ch}
+.strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.strip i{font-style:normal;font-size:24px;line-height:1;width:40px;height:40px;border-radius:12px;border:3px dashed rgba(43,27,90,.35);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;color:rgba(43,27,90,.4)}
+.strip i.vol{border:3px solid var(--ink);background:#fff;animation:pop .4s}
+.strip i.nu{border-color:var(--tomato);border-style:solid;color:var(--tomato)}
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding:2px 4px 8px}
+
+/* keuzes */
+.opts{display:grid;gap:12px;flex:1;min-height:0;align-content:start}
+.opts.drie{grid-template-columns:repeat(3,1fr)}
+.opts.drie .opt{min-height:160px}
+.opts.twee{grid-template-columns:1fr 1fr;align-content:stretch}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px;min-height:120px}
+.opt b{font-size:clamp(44px,14vw,64px);line-height:1.1}
+.opt span{font-weight:700;font-size:16px;line-height:1.15}
+.opt.warm{background:#FFB08A}.opt.koud{background:#B5DBFF}
+.opts.twee .opt b{font-size:clamp(60px,20vw,96px)}
+.opts.twee .opt span{font-size:22px}
+.opt.wrong{animation:shake .4s;opacity:.3;pointer-events:none}
+.opt.right{animation:jump .7s;background:#A8E6D6}
+.opt.tip{animation:tip .5s 3}
+.opt.lees{border-color:var(--tomato);background:#FFE08A;box-shadow:0 6px 0 var(--tomato)}
+
+/* niveau */
+.niv{display:flex;gap:8px;justify-content:center;flex:none}
+.niv button{font-family:var(--display);font-weight:800;font-size:17px;padding:5px 14px;border-width:3px;box-shadow:0 3px 0 var(--ink);border-radius:999px;background:var(--paper)}
+.niv button.on{background:var(--ink);color:#fff}
+/* wat koken we vandaag? */
+.bon{display:flex;align-items:center;gap:10px;width:100%;text-align:left}
+.bongast{font-size:44px;line-height:1}
+.bon b{font-size:20px}
+.bonrij{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:2px}
+.bonding{display:flex;flex-direction:column;align-items:center;font-size:24px;line-height:1}
+.bonding small{font-size:11px;font-weight:700;margin-top:1px}
+.opts.kast{grid-template-columns:repeat(4,1fr);gap:8px}
+.opts.kast .opt{min-height:84px;padding:6px 2px}
+.opts.kast .opt b{font-size:clamp(30px,9vw,42px)}
+.opts.kast .opt span{font-size:12.5px}
+.opt.gepakt{opacity:.35;pointer-events:none;background:#A8E6D6}
+.doevak{flex:1;display:flex;align-items:center;justify-content:center}
+.doeknop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 28px;border-radius:30px;background:#FFE08A}
+.doeknop b{font-size:96px;line-height:1}
+.doeknop.wiebel b{animation:wiebel .35s}
+.doeknop.flip b{animation:flip .7s}
+@keyframes wiebel{25%{transform:rotate(-18deg) scale(1.1)}75%{transform:rotate(18deg) scale(1.1)}}
+@keyframes flip{50%{transform:translateY(-60px) rotateX(180deg)}100%{transform:rotateX(360deg)}}
+.tel{display:flex;gap:6px}.tel i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:#fff}.tel i.got{background:var(--tomato)}
+.oven{display:flex;flex-direction:column;align-items:center;gap:12px}.oven b{font-size:96px;line-height:1;animation:wiebel 1s infinite}
+.balk{width:220px;height:22px;border:4px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.balk i{display:block;height:100%;width:0;background:var(--tomato);transition:width 3.8s linear}
+.bord{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.bord b{font-size:110px;line-height:1;padding:20px;border-radius:50%;background:#fff;border:5px solid var(--ink);animation:jump 1s 2}
+.bordbeleg{font-size:34px;display:flex;gap:6px}
+/* afwassen */
+.sink{position:relative;flex:1;min-height:220px;background:#BDE0FF;border:4px solid var(--ink);border-radius:26px;overflow:hidden;touch-action:none;
+  display:flex;align-items:center;justify-content:center;
+  background-image:radial-gradient(circle at 20% 80%,rgba(255,255,255,.7) 0 18px,transparent 19px),radial-gradient(circle at 78% 22%,rgba(255,255,255,.6) 0 26px,transparent 27px),radial-gradient(circle at 60% 88%,rgba(255,255,255,.6) 0 14px,transparent 15px)}
+.vaat{position:relative;font-size:clamp(150px,48vw,220px);line-height:1;transition:transform .3s}
+.vaat.blink{animation:jump .7s}
+.vlek{position:absolute;width:20%;aspect-ratio:1/1;border-radius:46% 54% 60% 40%/50% 42% 58% 50%;background:#7A4A1E;opacity:.88;transform:translate(-50%,-50%);transition:opacity .2s,scale .2s}
+.vlek.weg{opacity:0;scale:.2;pointer-events:none}
+.vlek.tip{animation:tip .5s 3}
+.bel{position:absolute;width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.5);pointer-events:none;animation:bel .8s forwards}
+.glim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;pointer-events:none;animation:pop .6s}
+@keyframes bel{to{transform:translateY(-70px) scale(1.5);opacity:0}}
+
+/* versieren */
+.maak{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:7px}
+.bovenrij{flex:1;min-height:120px;max-height:240px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.cake{height:100%;min-width:0;display:flex;justify-content:center}
+.cake svg{height:100%;width:auto;max-width:100%;position:relative;z-index:5}
+.groenten svg.hapt{animation:hapt .65s}
+@keyframes hapt{30%{transform:scale(1.7) rotate(-10deg)}55%{transform:scale(1.5,1.2)}80%{transform:scale(1.6) rotate(8deg)}}
+.rij{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rij button{width:42px;height:42px;border-radius:50%;border-width:3px;box-shadow:0 4px 0 var(--ink);font-size:24px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center}
+.rij button.on{outline:4px solid var(--tomato);outline-offset:2px}
+.knoppen{display:flex;flex-direction:column;gap:12px;flex:none}
+.ander{font-family:var(--display);font-weight:800;font-size:17px;line-height:1.1;padding:10px 10px;background:#FFE08A;flex:none}
+.rij button{font-family:var(--display);font-weight:800}
+.eet{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1;padding:10px 14px;background:var(--mint);color:#fff;flex:none}
+
+/* let op de pan */
+/* keuken: boven een achterwand van tegeltjes met keukenspullen aan een rail, daaronder de kookplaat */
+.fornuis{position:relative;z-index:0;display:flex;gap:44px;justify-content:center;align-items:flex-end;border:4px solid var(--ink);border-radius:22px;padding:46px 30px 12px 10px;flex:none;overflow:hidden;
+  background:
+    linear-gradient(var(--ink),var(--ink)) 0 38px/100% 4px no-repeat,
+    linear-gradient(#3B3355,#3B3355) 0 40px/100% 100% no-repeat,
+    linear-gradient(var(--ink),var(--ink)) 0 9px/100% 3px no-repeat,
+    repeating-linear-gradient(90deg,transparent 0 24px,rgba(43,27,90,.22) 24px 26px),
+    repeating-linear-gradient(0deg,transparent 0 17px,rgba(43,27,90,.22) 17px 19px),
+    #C9ECF7}
+.fornuis:before{content:"🥄 🍴 🧤";position:absolute;left:12px;top:9px;font-size:19px;line-height:1.2;letter-spacing:2px}
+.fornuis:after{content:"🧂 🫖";position:absolute;right:12px;top:11px;font-size:20px;line-height:1.2;letter-spacing:2px}
+.vlam{position:absolute;z-index:-1;font-size:26px;line-height:1;transform-origin:50% 90%;
+  transform:scale(calc(.45 + var(--h)*.011));opacity:calc(.4 + var(--h)*.006);animation:vlam .35s infinite alternate}
+.vlam.a{left:-9px;bottom:-9px}.vlam.b{left:33%;bottom:-15px;animation-delay:.12s}.vlam.c{left:-17px;top:30%;animation-delay:.2s}.vlam.d{right:-12px;top:6%;animation-delay:.07s}
+@keyframes vlam{from{rotate:-7deg}to{rotate:7deg}}
+/* de pan van bovenaf: een rand die volloopt (groen, oranje, rood) rond een koekenpan met steel */
+.pan{--h:0;--kl:#12A886;position:relative;width:92px;height:92px;border-radius:50%;padding:9px;
+  box-shadow:0 5px 0 var(--ink),0 0 calc(4px + var(--h)*.28px) calc(var(--h)*.1px) #FF7A1A;
+  background:conic-gradient(var(--kl) calc(var(--h)*1%),#fff 0);display:block}
+.pan .steel{position:absolute;left:80%;top:68%;width:46px;height:17px;border-radius:9px;background:#C98A4B;border:4px solid var(--ink);transform:rotate(38deg);transform-origin:0 50%}
+.pan .bodem{position:relative;width:100%;height:100%;border-radius:50%;border:4px solid var(--ink);
+  background:radial-gradient(circle,#9A9AB0 0 58%,#5A5A70 59%);display:flex;align-items:center;justify-content:center}
+.pan .eten{font-size:36px;line-height:1;display:inline-block}
+.pan .eten.flip{animation:flip .5s}
+.pan .tik{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font-family:var(--display);font-weight:800;font-size:17px;line-height:1;
+  background:var(--tomato);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 9px;opacity:0}
+.pan.heet .tik{opacity:1;animation:tikje .5s infinite}
+@keyframes tikje{50%{transform:translateX(-50%) translateY(6px)}}
+.pan .rook{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:34px;opacity:0;transition:opacity .2s}
+.pan.heet .bodem{animation:shake .4s infinite}
+.pan.zwart .rook{opacity:1}
+.pan.zwart .bodem{background:radial-gradient(circle,#444 0 58%,#222 59%)}
+@keyframes flip{50%{transform:translateY(-34px) rotate(180deg)}100%{transform:rotate(360deg)}}
+.taak{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.pakgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.pak{font-size:34px;line-height:1.15;padding:5px 0;border-radius:18px;transition:transform .25s,opacity .25s}
+.pak.weg{transform:scale(0);opacity:0;pointer-events:none}
+.pak.wrong{animation:shake .4s;opacity:.3;pointer-events:none}
+.grootknop{font-size:70px;line-height:1.1;padding:12px 34px;background:#FFE08A}
+.grootknop b{display:inline-block}
+.grootknop b.flip{animation:flip .4s}
+.tel{display:flex;gap:8px}
+.tel i{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);background:var(--paper)}
+.tel i.got{background:var(--mint);animation:pop .3s}
+
+/* publiek van groenten + voortgang */
+.onder{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex:none}
+.groenten{display:flex;gap:2px}
+.groenten svg{width:46px;height:54px;transform-origin:50% 100%}
+.groenten.blij svg{animation:jump .7s}
+.groenten.blij svg:nth-child(2){animation-delay:.08s}.groenten.blij svg:nth-child(3){animation-delay:.16s}.groenten.blij svg:nth-child(4){animation-delay:.24s}
+.groenten.sip svg{animation:shake .4s}
+.traan{opacity:0}
+.groenten.sip .traan{opacity:1;animation:traan .9s}
+@keyframes traan{from{transform:translateY(-4px)}to{transform:translateY(10px)}}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
+.dots i{width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);background:var(--paper)}
+.dots i.got{background:var(--tomato)}
+
+@keyframes jump{0%,100%{transform:none}25%{transform:translateY(-18px) rotate(-8deg) scale(1.08,.95)}55%{transform:translateY(0) scale(1.1,.85)}75%{transform:translateY(-7px) rotate(6deg)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px) rotate(-5deg)}75%{transform:translateX(7px) rotate(5deg)}}
+@keyframes tip{50%{transform:scale(1.15) rotate(4deg)}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* feest */
+#win{justify-content:center;align-items:center;text-align:center;gap:16px}
+#win .pic{font-size:120px;line-height:1;animation:jump 1s infinite}
+#win h2{font-family:var(--display);font-weight:800;font-size:clamp(52px,17vw,90px);line-height:.85;color:var(--gum);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;transform:rotate(-4deg)}
+#win p{font-size:21px;font-weight:700;line-height:1.3}
+#win .groenten svg{width:64px;height:76px;animation:jump 1s infinite}
+.big{font-family:var(--display);font-weight:800;font-size:24px;padding:10px 24px;background:var(--mint);color:#fff}
+.big.alt{background:var(--paper);color:var(--ink)}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media (max-height:640px){.opt{min-height:90px}.board .pic{font-size:48px}.groenten svg{width:36px;height:42px}}
+</style>
+</head>
+<body>
+<script src="spelers.js"></script>
+
+<main class="screen on" id="menu">
+  <div><button class="small" id="home">Naar start</button></div>
+  <div class="kopje"><span id="kiki"></span><h1>Koken!</h1></div>
+  <p class="sub">Met Kiki Cupcake en de groenten. Wat gaan we doen?</p>
+  <div class="niv" id="niv"><button data-n="0">🐣 Beginner</button><button data-n="1">🦉 Gevorderd</button></div>
+  <div class="modes" id="modes"></div>
+</main>
+
+<main class="screen" id="game">
+  <div class="top">
+    <button class="small" id="back">Terug</button>
+    <button class="small helpbtn" id="helpBtn">Help mij!</button>
+    <button class="small" id="mute" aria-pressed="false">Geluid aan</button>
+  </div>
+  <div class="turns" id="turns"></div>
+  <div class="board" id="board" aria-live="polite"></div>
+  <div id="stage"></div>
+  <div class="onder"><div class="groenten" id="groenten"></div><div class="dots" id="dots"></div></div>
+</main>
+
+<main class="screen" id="win">
+  <div class="pic" id="winPic"></div>
+  <h2>Klaar!</h2>
+  <p id="winText"></p>
+  <div class="groenten" id="winGroenten"></div>
+  <div class="row">
+    <button class="big" id="again">Nog een keer</button>
+    <button class="big alt" id="other">Iets anders</button>
+  </div>
+</main>
+
+<script>
+const DATA = {"pak": [["🥚", "ei", "eieren"], ["🍓", "aardbei", "aardbeien"], ["🍌", "banaan", "bananen"], ["🥕", "wortel", "wortels"], ["🍎", "appel", "appels"], ["🍋", "citroen", "citroenen"], ["🧀", "kaas", "stukken kaas"], ["🥛", "melk", "glazen melk"]], "recepten": [{"id": "cupcake", "naam": "Cupcakes bakken", "pic": "🧁", "klaar": "De cupcakes zijn klaar. Eet smakelijk!", "stappen": [["🧼", "Handen wassen", "Eerst wassen we onze handen met zeep."], ["📖", "Recept lezen", "Dan lezen we het recept. Wat hebben we nodig?"], ["🥚", "Alles klaarzetten", "We zetten alles klaar: meel, eieren, boter en suiker."], ["🥣", "Roeren", "Alles gaat in de kom. Roeren maar, tot het beslag glad is!"], ["🧁", "In de vormpjes", "We scheppen het beslag in de vormpjes."], ["🔥", "De oven in", "De vormpjes gaan in de warme oven. De oven is heet! Dat doet een grote mens."], ["⏰", "Wachten", "Nu wachten we tot de wekker gaat. De cupcakes worden groot en bruin."], ["🍓", "Versieren", "De cupcakes zijn afgekoeld. Nu mogen we ze versieren!"], ["🧽", "Afwassen", "Tot slot wassen we alles af. Dan is de keuken weer schoon."]]}, {"id": "pepernoot", "naam": "Pepernoten bakken", "pic": "🍪", "klaar": "De pepernoten zijn klaar. Eet smakelijk!", "stappen": [["🧼", "Handen wassen", "Eerst wassen we onze handen met zeep."], ["🥣", "Alles in de kom", "Meel, boter, suiker en speculaaskruiden gaan in de kom."], ["👐", "Kneden", "Kneden maar, met je handen! Tot het een grote bal deeg is."], ["🟤", "Balletjes rollen", "We rollen heel veel kleine balletjes."], ["🟫", "Op de bakplaat", "De balletjes gaan op de bakplaat. Niet te dicht bij elkaar!"], ["🔥", "De oven in", "De bakplaat gaat in de warme oven. De oven is heet! Dat doet een grote mens."], ["⏰", "Wachten", "Nu wachten we tot de wekker gaat. Mmm, wat ruikt dat lekker!"], ["😋", "Proeven", "De pepernoten zijn afgekoeld. Proeven maar!"], ["🧽", "Afwassen", "Tot slot wassen we alles af. Dan is de keuken weer schoon."]]}, {"id": "ijs", "naam": "IJsjes maken", "pic": "🍦", "klaar": "De ijsjes zijn klaar. Lekker koud!", "stappen": [["🧼", "Handen wassen", "Eerst wassen we onze handen met zeep."], ["🍓", "Fruit wassen", "We wassen het fruit onder de kraan."], ["🥣", "Prakken", "We prakken het fruit met een vork, tot het moes is."], ["🧃", "Sap erbij", "Er gaat een beetje sap bij."], ["🥄", "In de vormpjes", "We scheppen het in de vormpjes, met een stokje erin."], ["❄️", "De vriezer in", "De vormpjes gaan in de vriezer. Daar is het ijskoud!"], ["⏰", "Wachten", "Nu wachten we heel lang, tot het ijs hard is."], ["🧽", "Afwassen", "Tot slot wassen we alles af. Dan is de keuken weer schoon."]]}], "wk": [["🍦", "ijsje", "koud", "IJs moet koud blijven. Anders smelt het!"], ["🍲", "soep", "warm", "Soep maken we warm in de pan."], ["🥛", "melk", "koud", "Melk bewaren we in de koelkast. Dan blijft hij lekker."], ["🍕", "pizza", "warm", "Pizza bakken we in de hete oven."], ["🧈", "boter", "koud", "Boter bewaren we koud. Anders wordt hij zacht."], ["🥞", "pannenkoek", "warm", "Pannenkoeken bakken we in een warme pan."], ["🧊", "ijsklontjes", "koud", "IJsklontjes maken we in de vriezer. Daar is het ijskoud."], ["🍳", "ei", "warm", "Een ei bakken we in een warme pan."], ["🧀", "kaas", "koud", "Kaas bewaren we in de koelkast."], ["🍞", "brood", "warm", "Brood bakken we in de warme oven."], ["🍿", "popcorn", "warm", "Popcorn knalt als het heel warm wordt!"], ["🥤", "limonade", "koud", "Limonade is het lekkerst als hij koud is."], ["🍵", "thee", "warm", "Voor thee maken we water heel heet."], ["🥗", "sla", "koud", "Sla blijft knapperig in de koelkast."], ["🧁", "cupcakes", "warm", "Cupcakes bakken we in de warme oven."]], "vaat": [["🍽️", "bord", "Het bord blinkt weer.", 0], ["🥣", "kom", "De kom is weer schoon.", 1], ["🥄", "lepel", "De lepel glimt.", 1], ["🥛", "glas", "Het glas is weer helder.", 0], ["☕", "beker", "De beker is weer schoon.", 1], ["🍳", "pan", "De pan is weer schoon.", 1]]};
+const CLIPS = /*CLIPS*/;
+const TEKST = /*TEKST*/;   // zinnen van het nieuwe spel Wat koken we vandaag? (de oudere spellen hebben alleen fragmenten)
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const SP=window.Spelers?Spelers.actief():[{naam:"Jij",dier:"🙂"}];   // wie speelt er (zie spelers.js)
+const KIDS=SP.map(s=>s.naam), KOP=SP.map(s=>s.dier);
+const SPELERS=KIDS.map((_,i)=>i);
+const WIENAAM=window.Spelers?Spelers.namen():"Jij";
+
+/* ---------- tekeningen ---------- */
+const INK="#2B1B5A";
+const GEZICHT={
+  blij:`<circle cx="84" cy="158" r="5"/><circle cx="116" cy="158" r="5"/><path d="M88 172q12 12 24 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
+  knipoog:`<circle cx="84" cy="158" r="5"/><path d="M110 158h12" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M88 172q12 12 24 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
+  tong:`<circle cx="84" cy="158" r="5"/><circle cx="116" cy="158" r="5"/><path d="M88 170h24" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M96 171v8a6 6 0 0 0 12 0v-8z" fill="#F2542D" stroke="${INK}" stroke-width="3"/>`,
+  slaap:`<path d="M78 158q6 5 12 0M110 158q6 5 12 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><ellipse cx="100" cy="174" rx="5" ry="6"/>`
+};
+const SPRINKEL={
+  geen:"",
+  bont:[[70,112,"#F2542D",20],[92,100,"#2F7BEA",-30],[118,108,"#FFD23F",40],[130,120,"#12A886",-15],[84,84,"#FFD23F",60],[112,82,"#F2542D",-40],[100,66,"#2F7BEA",10],[60,122,"#12A886",70],[140,112,"#F2542D",15]]
+    .map(([x,y,c,r])=>`<rect x="${x-6}" y="${y-2.5}" width="12" height="5" rx="2.5" fill="${c}" stroke="${INK}" stroke-width="1.5" transform="rotate(${r} ${x} ${y})"/>`).join(""),
+  bolletjes:[[68,114],[90,104],[116,112],[134,120],[86,86],[114,84],[100,68],[150,116],[52,120]]
+    .map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${["#fff","#FFD23F","#F2542D"][i%3]}" stroke="${INK}" stroke-width="1.5"/>`).join("")
+};
+function cupcake(o){
+  o=Object.assign({kleur:"#FF8FC7",top:"🍒",spr:"geen",face:"blij"},o);
+  return `<svg viewBox="0 0 200 220" aria-hidden="true">
+    <path d="M48 130h104l-13 76H61z" fill="#F7B267" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M72 134l5 68M100 134v68M128 134l-5 68" stroke="${INK}" stroke-width="3" opacity=".25"/>
+    <g fill="${o.kleur}" stroke="${INK}" stroke-width="6"><ellipse cx="100" cy="118" rx="64" ry="25"/><ellipse cx="100" cy="92" rx="48" ry="22"/><ellipse cx="100" cy="68" rx="30" ry="17"/></g>
+    ${SPRINKEL[o.spr]||""}
+    <text x="100" y="56" font-size="44" text-anchor="middle">${o.top}</text>
+    <g fill="${INK}">${GEZICHT[o.face]}</g>
+  </svg>`;
+}
+const OOG=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${x+.8}" cy="${y+.8}" r="2" fill="${INK}"/>`;
+const LACH=(x,y)=>`<path d="M${x-6} ${y}q6 6 12 0" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
+const GROENTEN=[
+  // wortel
+  `<svg viewBox="0 0 60 70"><path d="M22 14q-6-10-12-8M30 12V2M38 14q6-10 12-8" stroke="#12A886" stroke-width="5" stroke-linecap="round" fill="none"/>
+   <path d="M14 20q16-10 32 0q-4 30-16 46q-12-16-16-46z" fill="#FF8A2A" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>${OOG(24,32)}${OOG(36,32)}${LACH(30,41)}</svg>`,
+  // broccoli
+  `<svg viewBox="0 0 60 70"><path d="M22 36h16l3 30H19z" fill="#B9E08A" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+   <g fill="#2E9E3E" stroke="${INK}" stroke-width="3.5"><circle cx="16" cy="28" r="12"/><circle cx="44" cy="28" r="12"/><circle cx="30" cy="18" r="14"/></g>
+   <circle cx="30" cy="30" r="10" fill="#2E9E3E"/>${OOG(25,48)}${OOG(35,48)}${LACH(30,56)}</svg>`,
+  // tomaat
+  `<svg viewBox="0 0 60 70"><circle cx="30" cy="42" r="24" fill="#F2542D" stroke="${INK}" stroke-width="3.5"/>
+   <path d="M30 20l-10-6 6 8-10 2 10 2 4 6 4-6 10-2-10-2 6-8z" fill="#12A886" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${OOG(22,40)}${OOG(38,40)}${LACH(30,50)}</svg>`,
+  // ui (huilt bij een fout antwoord)
+  `<svg viewBox="0 0 60 70"><path d="M30 6q2 10 0 14" stroke="#12A886" stroke-width="5" stroke-linecap="round"/>
+   <path d="M30 16q24 12 22 30t-22 20q-20-2-22-20t22-30z" fill="#E7C6F5" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M30 20q-10 16-6 42M30 20q10 16 6 42" stroke="${INK}" stroke-width="2" opacity=".25" fill="none"/>${OOG(22,40)}${OOG(38,40)}${LACH(30,50)}
+   <g class="traan" fill="#2F7BEA" stroke="${INK}" stroke-width="1.5"><path d="M18 46q-4 6 0 8q4-2 0-8z"/><path d="M42 46q-4 6 0 8q4-2 0-8z"/></g></svg>`
+];
+
+/* ---------- geluid ---------- */
+let muted=false, ctx=null, zegId=0;
+try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+const speler=new Audio(); speler.preload="auto";
+function zeg(keys,cb){ // speelt fragmenten achter elkaar; cb als alles klaar is
+  if(!Array.isArray(keys)) keys=[keys];
+  const id=++zegId; let done=false;
+  const klaar=()=>{ if(done||id!==zegId) return; done=true; speler.onended=null; if(cb) cb() };
+  const lijst=keys.filter(k=>CLIPS[k]);
+  if(muted||!lijst.length){ if(cb) later(klaar,900); return }
+  if(cb) later(klaar,9000*lijst.length);
+  const volgende=i=>{
+    if(id!==zegId) return;
+    if(muted||i>=lijst.length){ klaar(); return }
+    try{
+      speler.onended=()=>volgende(i+1);
+      speler.pause(); speler.src="data:audio/mpeg;base64,"+CLIPS[lijst[i]]; speler.currentTime=0;
+      const p=speler.play(); if(p&&p.catch)p.catch(()=>{});
+    }catch(e){ klaar() }
+  };
+  volgende(0);
+}
+function stil(){zegId++; try{speler.onended=null; speler.pause()}catch(e){}}
+function audio(){
+  if(muted) return null;
+  try{ if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==="suspended") ctx.resume(); return ctx }catch(e){return null}
+}
+function voice(c,{type="sine",f,dur,vol=.3,at=0,lp=0,trem=0}){
+  const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
+  o.type=type; o.frequency.setValueAtTime(f[0],t);
+  const step=dur/(f.length-1||1);
+  for(let i=1;i<f.length;i++) o.frequency.exponentialRampToValueAtTime(f[i],t+step*i);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.02);
+  g.gain.setValueAtTime(vol,t+dur*.7); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  let node=o;
+  if(lp){const fl=c.createBiquadFilter();fl.type="lowpass";fl.frequency.value=lp;node.connect(fl);node=fl}
+  if(trem){const tg=c.createGain(),l=c.createOscillator(),lg=c.createGain();
+    tg.gain.value=.5;l.type="square";l.frequency.setValueAtTime(trem[0],t);l.frequency.linearRampToValueAtTime(trem[1],t+dur);lg.gain.value=.5;
+    l.connect(lg);lg.connect(tg.gain);l.start(t);l.stop(t+dur+.05);node.connect(tg);node=tg}
+  node.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.05);
+}
+const S={
+  twinkel:c=>{[1047,1319,1568,2093].forEach((n,i)=>voice(c,{type:"triangle",f:[n,n],dur:.16,vol:.22,at:i*.08}))},
+  ding:c=>{voice(c,{type:"triangle",f:[880,880],dur:.14,vol:.28});voice(c,{type:"triangle",f:[1320,1320],dur:.35,vol:.28,at:.13})},
+  joepie:c=>{voice(c,{f:[500,950],dur:.15,vol:.28});voice(c,{f:[700,1500],dur:.28,vol:.28,at:.17})},
+  scheet:c=>voice(c,{type:"sawtooth",f:[95,70,110,48],dur:.55,vol:.5,lp:520,trem:[32,22]}),
+  boer:c=>voice(c,{type:"sawtooth",f:[130,95,150,60],dur:.7,vol:.5,lp:700,trem:[38,18]}),
+  piep:c=>voice(c,{type:"sawtooth",f:[180,95,60,40],dur:.9,vol:.45,lp:450,trem:[45,9]}),
+  kwak:c=>{voice(c,{type:"sawtooth",f:[620,380],dur:.14,vol:.3,lp:1800});voice(c,{type:"sawtooth",f:[600,340],dur:.18,vol:.3,lp:1800,at:.19})},
+  plop:c=>voice(c,{f:[900,120],dur:.1,vol:.45}),
+  bubbel:c=>voice(c,{f:[rnd(300,500),rnd(900,1300)],dur:.09,vol:.35}),
+  hap:c=>{voice(c,{type:"sawtooth",f:[300,90],dur:.12,vol:.4,lp:900});voice(c,{type:"sawtooth",f:[260,80],dur:.12,vol:.4,lp:900,at:.22});voice(c,{type:"sawtooth",f:[240,70],dur:.14,vol:.4,lp:900,at:.44})},
+  tss:c=>{const n=Math.floor(c.sampleRate*.25),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+    const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();f.type="highpass";f.frequency.value=3000;g.gain.value=.35;s.buffer=b;s.connect(f);f.connect(g);g.connect(c.destination);s.start()},
+  alarm:c=>{voice(c,{type:"square",f:[1200,1200],dur:.09,vol:.14});voice(c,{type:"square",f:[1200,1200],dur:.09,vol:.14,at:.16})},
+  tadaa:c=>{[523,659,784,1047].forEach((n,i)=>voice(c,{type:"square",f:[n,n],dur:i===3?.5:.14,vol:.15,lp:2500,at:i*.14}))}
+};
+const GOOD=["twinkel","ding","joepie"], BAD=["scheet","boer","piep","kwak"];
+let lastS="";
+function play(n){const c=audio(); if(c&&S[n]) S[n](c)}
+function playFrom(l){let n;do{n=pick(l)}while(n===lastS&&l.length>1);lastS=n;play(n)}
+
+/* ---------- gedeelde spelonderdelen ---------- */
+let G=null, turn=0, busy=false, timers=[];
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id))}
+function toonBeurt(){ const t=$("turns"); if(t.children.length!==KIDS.length) t.innerHTML=KIDS.map((k,i)=>`<span class="kid" id="kid${i}">${KOP[i]} ${k}</span>`).join(""); for(let k=0;k<KIDS.length;k++) $("kid"+k).classList.toggle("on",k===turn) }
+function wissel(){ turn=(turn+1)%KIDS.length; toonBeurt() }
+function dots(n,got){const d=$("dots"); d.innerHTML=""; for(let i=0;i<n;i++){const e=document.createElement("i"); if(i<got)e.className="got"; d.appendChild(e)}}
+function publiek(cls){const g=$("groenten"); g.classList.remove("blij","sip"); void g.getBoundingClientRect(); g.classList.add(cls)}
+function goed(){playFrom(GOOD); publiek("blij")}
+function fout(el){ if(el) el.classList.add("wrong"); playFrom(BAD); publiek("sip") }
+function board(html){$("board").innerHTML=html}
+function knop(cls,html,fn){const b=document.createElement("button"); b.className=cls; b.innerHTML=html; b.addEventListener("click",()=>fn(b)); return b}
+function naam(){return KIDS[turn]}
+function klaar(pic,tekst,clip){
+  clearTimers(); show("win"); $("winPic").textContent=pic; $("winText").textContent=tekst;
+  play("tadaa"); later(()=>zeg(clip),900);
+}
+
+/* ---------- 1. recepten: wat doen we nu? ---------- */
+function recept(r){
+  let i=0, leesVoor=()=>{}; const n=r.stappen.length;
+  function strip(){return `<div class="strip">${r.stappen.map((s,k)=>`<i class="${k<i?"vol":k===i?"nu":""}">${k<i?s[0]:k+1}</i>`).join("")}</div>`}
+  function vraag(spreek){
+    busy=false; toonBeurt(); dots(n,i);
+    board(`<div class="naam">${r.pic} ${r.naam}</div>${strip()}<div class="zin">${naam()}, wat doen we ${i===0?"eerst":"nu"}?</div>`);
+    const rest=shuffle(r.stappen.filter((s,k)=>k>i)), oud=shuffle(r.stappen.filter((s,k)=>k<i));
+    const keuzes=shuffle([r.stappen[i],...[...rest,...oud].slice(0,2)]);
+    const o=document.createElement("div"); o.className="opts drie";
+    keuzes.forEach(s=>o.appendChild(knop("opt",`<b>${s[0]}</b><span>${s[1]}</span>`,b=>{
+      if(busy) return;
+      if(s===r.stappen[i]){
+        busy=true; [...o.children].forEach(x=>x.classList.remove("lees")); b.classList.add("right"); goed(); i++; dots(n,i);
+        board(`<div class="pic">${s[0]}</div><div class="naam">${s[1]}</div><div class="zin">${s[2]}</div>`);
+        zeg(`r|${r.id}|${i-1}`,()=>{ if(i>=n) klaar(r.pic,r.klaar+" Goed gedaan, "+WIENAAM+"!",`r|${r.id}|klaar`); else {wissel(); vraag(true)} });
+      }else fout(b);
+    })));
+    const st=$("stage"); st.innerHTML=""; st.appendChild(o);
+    o.dataset.goed=keuzes.indexOf(r.stappen[i]);
+    // lees de drie keuzes een voor een voor; het plaatje dat aan de beurt is licht op
+    leesVoor=()=>{
+      const ks=[...o.children];
+      const stap=k=>{
+        if(busy||!o.isConnected) return;
+        ks.forEach(x=>x.classList.remove("lees"));
+        if(k>=ks.length) return;
+        if(ks[k].classList.contains("wrong")){ stap(k+1); return }
+        ks[k].classList.add("lees");
+        zeg(`l|${r.id}|${r.stappen.indexOf(keuzes[k])}`,()=>stap(k+1));
+      };
+      stap(0);
+    };
+    if(spreek) zeg(i===0?`r|${r.id}|start`:"wat",leesVoor);
+  }
+  return {start(){i=0; vraag(true)}, help(){
+    const o=$("stage").querySelector(".opts"); if(!o||busy) return;
+    const fouten=[...o.children].filter((b,k)=>k!=o.dataset.goed&&!b.classList.contains("wrong"));
+    if(fouten.length>1) pick(fouten).classList.add("wrong"); else o.children[o.dataset.goed].classList.add("tip");
+    zeg("help|recept",leesVoor);
+  }};
+}
+
+/* ---------- 2. warm of koud ---------- */
+function warmkoud(){
+  const N=8; let lijst=[], i=0, it=null;
+  function vraag(){
+    busy=false; toonBeurt(); dots(N,i); it=lijst[i];
+    board(`<div class="pic">${it[0]}</div><div class="naam">${it[1]}</div><div class="zin">${naam()}, moet dit warm of koud?</div>`);
+    const o=document.createElement("div"); o.className="opts twee";
+    [["warm","🔥","Warm maken"],["koud","❄️","Koud houden"]].forEach(([w,e,t])=>o.appendChild(knop("opt "+w,`<b>${e}</b><span>${t}</span>`,b=>{
+      if(busy) return;
+      if(w===it[2]){
+        busy=true; b.classList.add("right"); goed(); i++; dots(N,i);
+        board(`<div class="pic">${it[0]} ${e}</div><div class="zin">${it[3]}</div>`);
+        zeg("f|"+it[1],()=>{ if(i>=N) klaar("🔥❄️",(SPELERS.length>1?"Jullie weten":WIENAAM+" weet")+" wat warm moet en wat koud moet!","wk|klaar"); else {wissel(); vraag()} });
+      }else{ fout(); b.classList.add("wrong"); later(()=>b.classList.remove("wrong"),900) }
+    })));
+    const st=$("stage"); st.innerHTML=""; st.appendChild(o);
+    zeg("w|"+it[1]);
+  }
+  return {start(){lijst=shuffle(DATA.wk).slice(0,N); i=0; vraag()}, help(){
+    if(busy||!it) return; const b=$("stage").querySelector(".opt."+it[2]); b.classList.remove("tip"); void b.offsetWidth; b.classList.add("tip"); zeg("help|wk");
+  }};
+}
+
+/* ---------- 3. afwassen ---------- */
+function afwassen(){
+  const vaat=DATA.vaat; let i=0, over=0;
+  function poets(v,sink){
+    if(busy||v.classList.contains("weg")) return;
+    v.classList.add("weg"); over--; play("bubbel");
+    const r=v.getBoundingClientRect(), s=sink.getBoundingClientRect();
+    for(let k=0;k<3;k++){const b=document.createElement("span"); b.className="bel"; b.style.left=(r.left-s.left+rnd(0,30))+"px"; b.style.top=(r.top-s.top+rnd(0,30))+"px"; sink.appendChild(b); setTimeout(()=>b.remove(),850)}
+    if(over===0){
+      busy=true; goed(); i++; dots(vaat.length,i);
+      sink.querySelector(".vaat").classList.add("blink");
+      const g=document.createElement("div"); g.className="glim"; g.textContent="✨"; sink.appendChild(g);
+      board(`<div class="naam">Schoon!</div><div class="zin">${vaat[i-1][2]}</div>`);
+      zeg("a|"+vaat[i-1][1],()=>{ if(i>=vaat.length) klaar("🧽✨","Alles is schoon. De keuken blinkt weer!","a|klaar"); else {wissel(); ding()} });
+    }
+  }
+  function ding(){
+    busy=false; toonBeurt(); dots(vaat.length,i); const v=vaat[i];
+    board(`<div class="naam">Bah, een vies${v[3]?"e":""} ${v[1]}!</div><div class="zin">${naam()}, poets alle vlekken weg.</div>`);
+    const st=$("stage"); st.innerHTML=`<div class="sink"><div class="vaat">${v[0]}</div></div>`;
+    const sink=st.firstChild, bord=sink.querySelector(".vaat");
+    over=rnd(4,6);
+    for(let k=0;k<over;k++){
+      const e=document.createElement("span"); e.className="vlek";
+      const a=Math.random()*Math.PI*2, d=Math.random()*26;
+      e.style.left=(50+Math.cos(a)*d)+"%"; e.style.top=(50+Math.sin(a)*d)+"%"; e.style.rotate=rnd(0,360)+"deg";
+      e.style.background=pick(["#7A4A1E","#9B5A1A","#B33A1E","#5E7A1E"]);
+      bord.appendChild(e);
+    }
+    const raak=e=>{const el=document.elementFromPoint(e.clientX,e.clientY); if(el&&el.classList.contains("vlek")) poets(el,sink)};
+    sink.addEventListener("pointerdown",raak); sink.addEventListener("pointermove",e=>{ if(e.buttons||e.pointerType==="touch") raak(e) });
+    sink.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){const v=sink.querySelector(".vlek:not(.weg)"); if(v) poets(v,sink)} });
+    sink.tabIndex=0;
+    if(i===0) zeg("a|start");
+  }
+  return {start(){i=0; ding()}, help(){
+    $("stage").querySelectorAll(".vlek:not(.weg)").forEach(v=>{v.classList.remove("tip"); void v.offsetWidth; v.classList.add("tip")}); zeg("help|afwas");
+  }};
+}
+
+/* ---------- 4. lekkers versieren (vrij spelen): cupcake, donut, ijsje, taart, pizza ---------- */
+const SVGKOP=`<svg viewBox="0 0 200 220" aria-hidden="true">`;
+const gezicht=(f,tr)=>`<g fill="${INK}"${tr?` transform="${tr}"`:""}>${GEZICHT[f]}</g>`;
+const emo=(e,x,y,s)=>e?`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${e}</text>`:"";
+function donut(o){
+  const kl=["#F2542D","#2F7BEA","#FFD23F","#12A886","#fff"]; let spr="";
+  if(o.x!=="geen") for(let k=0;k<14;k++){
+    const a=(k*360/14+8)*Math.PI/180, r=k%2?40:58, x=100+Math.cos(a)*r, y=112+Math.sin(a)*r;
+    if(y>130&&Math.abs(x-100)<46) continue;        // niet over het gezicht
+    if(y<84&&Math.abs(x-100)<24&&o.top) continue;  // niet onder de topping
+    spr+=o.x==="bont"?`<rect x="${x-6}" y="${y-2.5}" width="12" height="5" rx="2.5" fill="${kl[k%4]}" stroke="${INK}" stroke-width="1.5" transform="rotate(${k*47} ${x} ${y})"/>`
+                     :`<circle cx="${x}" cy="${y}" r="4.5" fill="${kl[(k%3)+2]}" stroke="${INK}" stroke-width="1.5"/>`;
+  }
+  return SVGKOP+`<circle cx="100" cy="112" r="86" fill="#E9B872" stroke="${INK}" stroke-width="6"/>
+    <circle cx="100" cy="112" r="72" fill="${o.kleur}" stroke="${INK}" stroke-width="5"/>
+    <circle cx="100" cy="112" r="22" fill="#FFE3EC" stroke="${INK}" stroke-width="6"/>${spr}${emo(o.top,100,72,34)}${gezicht(o.face,"translate(0,-2)")}</svg>`;
+}
+function ijsje(o){
+  const n=o.x, bol=(x,y)=>`<circle cx="${x}" cy="${y}" r="34" fill="${o.kleur}" stroke="${INK}" stroke-width="6"/><path d="M${x-18} ${y-14}q8-10 20-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>`;
+  const plek=n===1?[[100,96]]:n===2?[[100,100],[100,56]]:[[72,100],[128,100],[100,58]];
+  return SVGKOP+`<path d="M60 118h80l-40 96z" fill="#E9B872" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M72 132l40 40M92 122l34 34M128 132l-40 40M108 122l-34 34" stroke="${INK}" stroke-width="2.5" opacity=".25"/>
+    ${plek.map(p=>bol(p[0],p[1])).join("")}${emo(o.top,100,n===1?68:32,30)}${gezicht(o.face,"translate(37,48) scale(.63)")}</svg>`;
+}
+function taart(o){
+  const n=o.x, kk=["#2F7BEA","#F2542D","#12A886","#FFD23F","#E24C9F"]; let k="";
+  for(let i=0;i<n;i++){const x=100+(i-(n-1)/2)*24;
+    k+=`<rect x="${x-4}" y="62" width="8" height="34" rx="3" fill="${kk[i]}" stroke="${INK}" stroke-width="3"/><path d="M${x} 42q9 11 0 18q-9-7 0-18z" fill="#FFB020" stroke="${INK}" stroke-width="2.5"/>`}
+  return SVGKOP+`<ellipse cx="100" cy="200" rx="90" ry="12" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <rect x="34" y="112" width="132" height="86" rx="14" fill="#F7D9A8" stroke="${INK}" stroke-width="6"/>
+    <rect x="28" y="94" width="144" height="32" rx="16" fill="${o.kleur}" stroke="${INK}" stroke-width="6"/>
+    <g fill="${o.kleur}" stroke="${INK}" stroke-width="5"><ellipse cx="54" cy="126" rx="10" ry="15"/><ellipse cx="86" cy="124" rx="10" ry="11"/><ellipse cx="118" cy="127" rx="10" ry="16"/><ellipse cx="148" cy="124" rx="10" ry="12"/></g>
+    <rect x="36" y="100" width="128" height="22" fill="${o.kleur}"/>
+    ${k}${[58,100,142].map(x=>emo(o.top,x,117,20)).join("")}${gezicht(o.face,"translate(0,8)")}</svg>`;
+}
+function pizza(o){
+  const P1=[[62,70],[136,66],[100,50],[42,112],[158,112],[68,170],[134,170]], P2=[[82,90],[120,92],[50,144],[150,146],[100,186]];
+  return SVGKOP+`<circle cx="100" cy="112" r="88" fill="#E9B872" stroke="${INK}" stroke-width="6"/>
+    <circle cx="100" cy="112" r="74" fill="${o.kleur}" stroke="${INK}" stroke-width="4"/>
+    <g fill="#FFE9A8" opacity=".9"><circle cx="70" cy="90" r="16"/><circle cx="128" cy="96" r="18"/><circle cx="98" cy="134" r="24"/><circle cx="60" cy="134" r="12"/><circle cx="138" cy="140" r="13"/><circle cx="100" cy="66" r="12"/></g>
+    ${P1.map(p=>emo(o.top,p[0],p[1]+9,24)).join("")}${P2.map(p=>emo(o.x,p[0],p[1]+8,20)).join("")}${gezicht(o.face,"translate(0,-36)")}</svg>`;
+}
+const PASTEL=["#FF8FC7","#8FD3FF","#FFE066","#9BE3B0","#8B5A2B","#C9A7FF"], SPRL=v=>({geen:"🚫",bont:"🌈",bolletjes:"⚪"})[v];
+const TYPES=[
+  {id:"cupcake",naam:"de cupcake",K:PASTEL,T:["🍒","🍓","⭐","🍬","🍫","💛"],X:["geen","bont","bolletjes"],xl:SPRL,x0:"geen",teken:o=>cupcake({kleur:o.kleur,top:o.top,spr:o.x,face:o.face})},
+  {id:"donut",naam:"de donut",K:PASTEL,T:["","🍓","⭐","🍬","💛","🍒"],X:["geen","bont","bolletjes"],xl:SPRL,x0:"bont",teken:donut},
+  {id:"ijsje",naam:"het ijsje",K:["#FF8FC7","#FFF3D6","#8B5A2B","#9BE3B0","#FFE066","#C9A7FF"],T:["🍒","🍓","⭐","🍬","🍫",""],X:[1,2,3],xl:v=>v,x0:2,teken:ijsje},
+  {id:"taart",naam:"de taart",K:PASTEL,T:["🍓","🍒","⭐","💛","🍬","🍫"],X:[1,2,3,4,5],xl:v=>v,x0:3,teken:taart},
+  {id:"pizza",naam:"de pizza",K:["#E8452C","#FFF3D6","#7DB548","#B5651D"],T:["🍅","🍄","🧀","🥓","🌽","🍍"],X:["","🍄","🌶️","🍍","🧀","🌽"],xl:v=>v||"🚫",x0:"",teken:pizza}
+];
+function versieren(){
+  const F=["blij","knipoog","tong","slaap"];
+  let o, ti=0;
+  function teken(){ $("stage").querySelector(".cake").innerHTML=TYPES[ti].teken(o) }
+  function rij(lijst,key,label){
+    const d=document.createElement("div"); d.className="rij";
+    lijst.forEach(v=>{
+      const b=knop(o[key]===v?"on":"",label(v),()=>{ o[key]=v; play("plop"); [...d.children].forEach(x=>x.classList.toggle("on",x===b)); teken() });
+      if(key==="kleur") b.style.background=v;
+      b.setAttribute("aria-label",key+" "+(v||"geen")); d.appendChild(b);
+    });
+    return d;
+  }
+  function nieuw(spreek){
+    busy=false; toonBeurt(); dots(0,0);
+    const t=TYPES[ti];
+    o={kleur:pick(t.K),top:pick(t.T.filter(Boolean)),x:t.x0,face:"blij"};
+    board(`<div class="naam">${naam()}, versier ${t.naam}!</div>`);
+    const st=$("stage"); st.style.overflow="visible";
+    st.innerHTML=`<div class="maak"><div class="bovenrij"><div class="cake"></div></div></div>`;
+    const m=st.firstChild, kn=m.firstChild;
+    kn.appendChild(knop("eet","Klaar!<br>Hap!",()=>{
+      if(busy) return; busy=true; play("plop");
+      // het lekkers vliegt naar een van de groenten, en die eet het op
+      const c=m.querySelector("svg"), g=pick([...$("groenten").children]);
+      const a=c.getBoundingClientRect(), b=g.getBoundingClientRect();
+      const dx=(b.left+b.width/2)-(a.left+a.width/2), dy=(b.top+b.height*.3)-(a.top+a.height/2);
+      c.style.transition="transform .9s cubic-bezier(.5,-.4,.7,1),opacity .15s .8s";
+      c.style.transform=`translate(${dx}px,${dy}px) scale(.12) rotate(200deg)`; c.style.opacity="0";
+      later(()=>{ play("hap"); g.classList.add("hapt") },850);
+      later(()=>{ g.classList.remove("hapt"); publiek("blij"); zeg("v|hap",()=>{wissel(); nieuw("")}) },1550);
+    }));
+    kn.insertBefore(knop("ander","Iets<br>anders",()=>{ if(busy) return; ti=(ti+1)%TYPES.length; play("plop"); nieuw("v|"+TYPES[ti].id) }),kn.firstChild);
+    m.appendChild(rij(t.K,"kleur",()=>""));
+    m.appendChild(rij(t.T,"top",v=>v||"🚫"));
+    m.appendChild(rij(t.X,"x",t.xl));
+    m.appendChild(rij(F,"face",v=>({blij:"🙂",knipoog:"😉",tong:"😛",slaap:"😴"})[v]));
+    teken();
+    if(spreek) zeg(spreek);
+  }
+  return {start(){ti=0; nieuw("v|start")}, help(){zeg("v|start")}};
+}
+
+/* ---------- 5. let op de pan: twee dingen tegelijk ---------- */
+function multitask(){
+  const N=6, ETEN=["🥞","🍳","🥓","🧇","🍤","🌽"], WOORD={2:"twee",3:"drie",4:"vier",5:"vijf"};
+  let k=0, burns=0, pans=[], raf=0, last=0, taak=null, vorige="", waarsch=0, alive=false;
+  const vrij=()=>speler.paused||speler.ended;
+  function nieuwEten(p){
+    p.eten=pick(ETEN); p.heat=0; p.rate=1/rnd(9,14); p.warn=false; p.uit=0; p.el.style.setProperty("--h",0);
+    p.el.querySelector(".eten").textContent=p.eten; p.el.classList.remove("heet","zwart");
+  }
+  function roer(p){
+    if(!alive||p.uit>0) return;
+    p.heat=0; p.warn=false; play("tss"); p.el.classList.remove("heet"); p.el.style.setProperty("--h",0);
+    const e=p.el.querySelector(".eten"); e.classList.remove("flip"); void e.offsetWidth; e.classList.add("flip");
+  }
+  function tick(t){
+    if(!alive) return;
+    const dt=Math.min(.1,(t-last)/1000); last=t;
+    pans.forEach(p=>{
+      if(!p.aan) return;
+      if(p.uit>0){ p.uit-=dt; if(p.uit<=0) nieuwEten(p); return }
+      p.heat+=p.rate*dt;
+      if(p.heat>=.6&&!p.warn){ p.warn=true; p.el.classList.add("heet"); if(waarsch<2&&vrij()){waarsch++; zeg("m|heet")} else play("alarm") }
+      if(p.heat>=1){
+        burns++; p.uit=1.8; p.el.classList.remove("heet"); p.el.classList.add("zwart"); p.el.querySelector(".eten").textContent="⚫"; p.el.style.setProperty("--h",100); p.el.style.setProperty("--kl","#222");
+        playFrom(BAD); publiek("sip"); if(vrij()) zeg("m|oeps");
+      }
+      p.el.style.setProperty("--h",Math.min(100,p.heat*100).toFixed(1));
+      p.el.style.setProperty("--kl",p.heat<.6?"#12A886":p.heat<.85?"#FF9F1C":"#F2542D");
+    });
+    raf=requestAnimationFrame(tick);
+  }
+  function tel(n){const d=document.createElement("div"); d.className="tel"; for(let i=0;i<n;i++) d.appendChild(document.createElement("i")); return d}
+  function taakKlaar(){
+    if(busy) return; busy=true; goed(); k++; dots(N,k); if(vrij()) zeg("goedzo");
+    later(()=>{ if(k>=N) einde(); else {wissel(); nieuweTaak()} },1100);
+  }
+  function nieuweTaak(){
+    busy=false; toonBeurt(); dots(N,k);
+    if(k>=2&&!pans[1].aan){ pans[1].aan=true; pans[1].el.hidden=false; nieuwEten(pans[1]) }
+    let soort; do{soort=pick(["zoek","schep","roer"])}while(soort===vorige); vorige=soort;
+    const t=$("taak"); t.innerHTML=""; let tekst, clip;
+    if(soort==="zoek"){
+      const it=pick(DATA.pak), n=rnd(2,3), rest=DATA.pak.filter(x=>x!==it); let heb=0;
+      tekst=`Pak ${n} ${it[2]}`; clip=`p|${n}|${it[1]}`;
+      const g=document.createElement("div"); g.className="pakgrid";
+      shuffle([...Array(n).fill(it),...Array(8-n).fill(0).map(()=>pick(rest))]).forEach(x=>g.appendChild(knop("pak",x[0],b=>{
+        if(busy) return;
+        if(x===it){ b.classList.add("weg"); play("plop"); heb++; if(heb===n) taakKlaar() }
+        else { b.classList.add("wrong"); play("kwak") }
+      })));
+      t.appendChild(g);
+    }else{
+      const n=soort==="schep"?rnd(2,5):rnd(3,5), stof=pick(["meel","suiker"]); let heb=0;
+      tekst=soort==="schep"?`Doe ${n} scheppen ${stof} in de kom`:`Roer ${n} keer in de kom`;
+      clip=soort==="schep"?`s|${n}|${stof}`:`o|${n}`;
+      const d=tel(n);
+      const b=knop("grootknop",soort==="schep"?"<b>🥄</b>🥣":"🥣<b>🥄</b>",()=>{
+        if(busy||heb>=n) return;
+        d.children[heb].classList.add("got"); heb++; play("plop");
+        const l=b.querySelector("b"); l.classList.remove("flip"); void l.offsetWidth; l.classList.add("flip");
+        if(heb===n) taakKlaar();
+      });
+      t.appendChild(b); t.appendChild(d);
+    }
+    taak={clip};
+    const pan=SPELERS.length>1?`${KIDS[(turn+1)%KIDS.length]} let op de pannen!`:"En let op de pannen!";
+    board(`<div class="naam">${naam()}: ${tekst.charAt(0).toLowerCase()+tekst.slice(1)}</div><div class="zin">🍳 ${pan}</div>`);
+    zeg(k===0?["m|start",clip]:clip);
+  }
+  function einde(){
+    alive=false; cancelAnimationFrame(raf);
+    klaar("🍳", burns===0?"Niets aangebrand! Wat een goede koks!":`Klaar! Maar er is ${burns} keer iets aangebrand. Volgende keer beter opletten!`, burns===0?"m|klaar0":"m|klaar1");
+  }
+  return {
+    start(){
+      k=0; burns=0; waarsch=0; vorige="";
+      const st=$("stage"); st.innerHTML=`<div class="fornuis" id="fornuis"></div><div class="taak" id="taak"></div>`;
+      pans=[0,1].map(i=>{
+        const p={aan:i===0,heat:0,rate:0,uit:0,warn:false,eten:""};
+        p.el=knop("pan",`<span class="vlam a">🔥</span><span class="vlam b">🔥</span><span class="vlam c">🔥</span><span class="vlam d">🔥</span><span class="steel"></span><span class="bodem"><span class="eten"></span></span><span class="tik">👆 Tik!</span><span class="rook">💨</span>`,()=>roer(p));
+        p.el.setAttribute("aria-label","pan"); p.el.hidden=i>0; $("fornuis").appendChild(p.el); nieuwEten(p); return p;
+      });
+      alive=true; last=performance.now(); raf=requestAnimationFrame(tick);
+      nieuweTaak();
+    },
+    stop(){alive=false; cancelAnimationFrame(raf)},
+    help(){ if(taak&&!busy) zeg(taak.clip); pans.forEach(p=>{ if(p.warn){p.el.classList.remove("tip"); void p.el.offsetWidth} }) }
+  };
+}
+
+/* ---------- Wat koken we vandaag? ---------- */
+// Een gast bestelt iets. Pak de boodschappen uit de kast, zet de stappen op volgorde, doe het (roeren, snijden, omdraaien) en dien op.
+// Elke keer een ander gerecht, een andere gast en ander beleg.
+const ETEN={pasta:["🍝","Pasta"],tomaat:["🍅","Tomaten"],ui:["🧅","Ui"],broccoli:["🥦","Broccoli"],paprika:["🫑","Paprika"],courgette:["🥒","Courgette"],
+  erwtjes:["🫛","Erwtjes"],kaas:["🧀","Kaas"],spinazie:["🥬","Spinazie"],ei:["🥚","Eieren"],creme:["🫙","Crème fraîche"],zalm:["🐟","Zalm"],
+  bladerdeeg:["🥐","Bladerdeeg"],meel:["🌾","Meel"],melk:["🥛","Melk"],appel:["🍎","Appel"],banaan:["🍌","Banaan"],boter:["🧈","Boter"],
+  deeg:["🫓","Pizzadeeg"],champignons:["🍄","Champignons"],olijven:["🫒","Olijven"],ananas:["🍍","Ananas"],mais:["🌽","Maïs"],wortel:["🥕","Wortel"],
+  water:["💧","Water"],aardbei:["🍓","Aardbeien"],druiven:["🍇","Druiven"],kiwi:["🥝","Kiwi"],mandarijn:["🍊","Mandarijn"],stokjes:["🥢","Stokjes"],
+  brood:["🍞","Brood"],ham:["🍖","Ham"],yoghurt:["🥣","Yoghurt"],mango:["🥭","Mango"],bessen:["🫐","Blauwe bessen"],suiker:["🍬","Suiker"],kruiden:["🫚","Kruiden"]};
+const RAAR={sok:["🧦","Sok"],knuffel:["🧸","Knuffel"],schoen:["👟","Schoen"],steen:["🪨","Steen"],slak:["🐌","Slak"],potlood:["✏️","Potlood"],ballon:["🎈","Ballon"]};
+const GASTEN={beer:"🐻",konijn:"🐰",vos:"🦊",panda:"🐼",kikker:"🐸",varken:"🐷",koala:"🐨",aap:"🐵"};
+// stappen: emoji, of het een doe-stap is (actie), en of hij ook bij beginners hoort (b)
+const STAP={handen:"🧼",waterkoken:"♨️",pastaerin:"🍝",groentesnijden:"🔪",saus:"🍅",mengen:"🥄",slinken:"🥬",mixtaart:"🥣",bladerdeeg:"🥐",mengselerin:"🥧",
+  kaasover:"🧀",oven:"♨️",beslag:"🥣",boterpan:"🧈",bakken:"🍳",omdraaien:"🥞",beleg:"😋",uitrollen:"🫓",saus2:"🍅",pizzabeleg:"🧀",punten:"🍕",
+  pruttelen:"🍲",groentenerin:"🥕",scheppen:"🥄",fruitwassen:"🚿",fruitsnijden:"🔪",prikken:"🍡",bord:"🍽️",boterbrood:"🧈",tostibeleg:"🧀",
+  tostiijzer:"♨️",doormidden:"🔪",smoothiesnijden:"🔪",blender:"🫙",mixen:"🌀",glas:"🥤",vormpjes:"🧁",afkoelen:"❄️",versieren:"🍓",
+  kneden:"🤲",balletjes:"⚪",bakplaat:"🍪",proeven:"😋"};
+const ACTIE={roer:["🥄",5],snij:["🔪",4],draai:["🥞",1],rol:["🫓",4],mix:["🌀",5],prik:["🍡",3],kneed:["🤲",4],wacht:["♨️",0]};
+const GERECHT={
+  pasta:{emo:"🍝",naam:"Pasta",basis:["pasta","tomaat","ui"],keuze:["broccoli","paprika","courgette","erwtjes"],
+    stappen:[["handen",1],["waterkoken"],["pastaerin",1],["groentesnijden",1,"snij"],["saus",1,"roer"],["mengen"]]},
+  spinazietaart:{emo:"🥧",naam:"Spinazietaart",basis:["spinazie","ei","kaas","creme","zalm","bladerdeeg"],basisB:["spinazie","ei","zalm","bladerdeeg"],aantal:{ei:2},keuze:[],
+    stappen:[["handen",1],["slinken",1,"roer"],["mixtaart",1,"mix"],["bladerdeeg",1],["mengselerin"],["kaasover"],["oven",1,"wacht"]]},
+  pannenkoeken:{emo:"🥞",naam:"Pannenkoeken",basis:["meel","melk","ei"],keuze:["appel","banaan","kaas","spinazie"],
+    stappen:[["handen",1],["beslag",1,"roer"],["boterpan"],["bakken",1],["omdraaien",1,"draai"],["beleg"]]},
+  pizza:{emo:"🍕",naam:"Pizza",basis:["deeg","tomaat","kaas"],keuze:["paprika","champignons","olijven","ananas","mais"],
+    stappen:[["handen",1],["uitrollen",1,"rol"],["saus2",1],["pizzabeleg",1],["oven",1,"wacht"],["punten"]]},
+  soep:{emo:"🍲",naam:"Groentesoep",basis:["water","ui","wortel"],keuze:["broccoli","erwtjes","tomaat","mais"],
+    stappen:[["handen",1],["groentesnijden",1,"snij"],["waterkoken"],["groentenerin",1],["pruttelen",1,"wacht"],["scheppen"]]},
+  spiesjes:{emo:"🍡",naam:"Fruitspiesjes",basis:["stokjes"],keuze:["aardbei","banaan","druiven","kiwi","mandarijn"],veel:true,
+    stappen:[["handen",1],["fruitwassen",1],["fruitsnijden",1,"snij"],["prikken",1,"prik"],["bord"]]},
+  tosti:{emo:"🥪",naam:"Tosti",basis:["brood","kaas","boter"],keuze:["tomaat","ham","spinazie"],
+    stappen:[["handen",1],["boterbrood",1],["tostibeleg",1],["tostiijzer",1,"wacht"],["doormidden"]]},
+  smoothie:{emo:"🥤",naam:"Groene smoothie",basis:["banaan","spinazie","yoghurt"],keuze:["aardbei","mango","bessen","kiwi"],
+    stappen:[["handen",1],["smoothiesnijden",1,"snij"],["blender",1],["mixen",1,"mix"],["glas"]]},
+  cupcakes:{emo:"🧁",naam:"Cupcakes",basis:["meel","suiker","ei","boter"],aantal:{ei:2},keuze:["aardbei","bessen","banaan"],
+    stappen:[["handen",1],["beslag",1,"roer"],["vormpjes",1],["oven",1,"wacht"],["afkoelen"],["versieren",1]]},
+  pepernoten:{emo:"🍪",naam:"Pepernoten",basis:["meel","suiker","boter","kruiden"],keuze:[],
+    stappen:[["handen",1],["kneden",1,"kneed"],["balletjes",1,"rol"],["bakplaat"],["oven",1,"wacht"],["proeven",1]]}
+};
+let GEV=false; try{ GEV=localStorage.getItem("koken:groep")==="1" }catch(e){}
+let vorigGerecht="";
+function kook(){
+  let g, gerechtId, gast, keuze=[], nodig={}, gepakt={}, stappen=[], si=0, fase="", leesVoor=()=>{};
+  const naamVan=id=>(ETEN[id]||RAAR[id])[1], emoVan=id=>(ETEN[id]||RAAR[id])[0];
+  function bestelZinnen(){ return ["g|"+gast,"o|"+gerechtId,...keuze.map((k,i)=>(i?"o|en|":"o|met|")+k)] }
+  function bestelTekst(){ return bestelZinnen().map(k=>TEKST[k]).join(" ") }
+  function bon(open){ // het briefje met de bestelling
+    const beleg=keuze.map(k=>`<span class="bonding">${open?emoVan(k):"❓"}<small>${open?naamVan(k):"?"}</small></span>`).join("");
+    const basis=GEV?"":Object.keys(nodig).filter(k=>!keuze.includes(k)).map(k=>`<span class="bonding">${emoVan(k)}<small>${naamVan(k)}${nodig[k]>1?" ×"+nodig[k]:""}</small></span>`).join("");
+    return `<div class="bon"><span class="bongast">${GASTEN[gast]}</span><div><b>${g.emo} ${g.naam}</b><div class="bonrij">${basis}${beleg}</div></div></div>`;
+  }
+  /* 1. de bestelling */
+  function bestelling(){
+    fase="bestel"; busy=true; toonBeurt(); dots(1,0);
+    board(`<div class="pic">${GASTEN[gast]}</div><div class="zin">${bestelTekst()}</div>`);
+    $("stage").innerHTML="";
+    zeg(bestelZinnen(),()=>later(kast,600));
+  }
+  /* 2. boodschappen uit de kast */
+  function kast(){
+    fase="kast"; busy=false; toonBeurt();
+    const totaal=Object.values(nodig).reduce((a,b)=>a+b,0), klaarN=()=>Object.keys(nodig).reduce((a,k)=>a+Math.min(gepakt[k]||0,nodig[k]),0);
+    dots(totaal,klaarN());
+    board(bon(!GEV)+`<div class="zin">${naam()}, pak wat we nodig hebben!</div>`);
+    const anderEten=shuffle(Object.keys(ETEN).filter(k=>!nodig[k]&&!(g.keuze||[]).includes(k))).slice(0,2);
+    const nietBesteld=shuffle((g.keuze||[]).filter(k=>!keuze.includes(k))).slice(0,1);
+    const raar=shuffle(Object.keys(RAAR)).slice(0,2);
+    const items=shuffle([...Object.keys(nodig),...anderEten,...nietBesteld,...raar]);
+    const o=document.createElement("div"); o.className="opts kast";
+    items.forEach(id=>o.appendChild(knop("opt kastding",`<b>${emoVan(id)}</b><span>${naamVan(id)}</span>`,b=>{
+      if(busy) return;
+      if(nodig[id]&&(gepakt[id]||0)<nodig[id]){
+        gepakt[id]=(gepakt[id]||0)+1; goed(); dots(totaal,klaarN());
+        b.classList.remove("right"); void b.offsetWidth; b.classList.add("right");
+        const vol=gepakt[id]>=nodig[id]; if(vol) b.classList.add("gepakt"); else b.querySelector("span").textContent=`${naamVan(id)} ${gepakt[id]}/${nodig[id]}`;
+        zeg(nodig[id]>1&&!vol?["i|"+id,"k|nogeen"]:"i|"+id);
+        if(klaarN()>=totaal){ busy=true; later(()=>{ zeg("k|klaar",()=>{ wissel(); kookStappen() }) },900) } else wissel();
+      }else if(nodig[id]){ zeg("k|algenoeg"); }
+      else{ fout(b); zeg(RAAR[id]?"bah|"+id:(g.keuze||[]).includes(id)?"k|nietbesteld":"k|nietinrecept") }
+    })));
+    const st=$("stage"); st.innerHTML=""; st.appendChild(o);
+    zeg("k|start");
+  }
+  /* 3. de stappen op volgorde, met doe-stappen */
+  function kookStappen(){ fase="stap"; si=0; vraag(true) }
+  function strip(){return `<div class="strip">${stappen.map((s,k)=>`<i class="${k<si?"vol":k===si?"nu":""}">${k<si?STAP[s[0]]:k+1}</i>`).join("")}</div>`}
+  function stapEmo(s){ return s[0]==="beleg"&&keuze[0]?emoVan(keuze[0]):STAP[s[0]] }
+  function vraag(spreek){
+    busy=false; toonBeurt(); dots(stappen.length,si);
+    board(`<div class="naam">${g.emo} ${g.naam}</div>${strip()}<div class="zin">${naam()}, wat doen we ${si===0?"eerst":"nu"}?</div>`);
+    const rest=shuffle(stappen.filter((s,k)=>k>si)), oud=shuffle(stappen.filter((s,k)=>k<si));
+    const keuzes=shuffle([stappen[si],...[...rest,...oud].slice(0,2)]);
+    const o=document.createElement("div"); o.className="opts drie";
+    keuzes.forEach(s=>o.appendChild(knop("opt",`<b>${stapEmo(s)}</b><span>${TEKST["st|"+s[0]]}</span>`,b=>{
+      if(busy) return;
+      if(s===stappen[si]){ busy=true; [...o.children].forEach(x=>x.classList.remove("lees")); b.classList.add("right"); goed(); doe(s) }
+      else fout(b);
+    })));
+    const st=$("stage"); st.innerHTML=""; st.appendChild(o); o.dataset.goed=keuzes.indexOf(stappen[si]);
+    leesVoor=()=>{ const ks=[...o.children];
+      const stap=k=>{ if(busy||!o.isConnected) return; ks.forEach(x=>x.classList.remove("lees")); if(k>=ks.length) return;
+        if(ks[k].classList.contains("wrong")){ stap(k+1); return } ks[k].classList.add("lees"); zeg("st|"+keuzes[k][0],()=>stap(k+1)) };
+      stap(0) };
+    if(spreek) zeg(si===0?"k|stappen":"wat",leesVoor);
+  }
+  function doe(s){
+    const verder=()=>zeg("su|"+s[0],()=>{ si++; if(si>=stappen.length) opdienen(); else { wissel(); vraag(true) } });
+    const act=s[2]; if(!act){ board(`<div class="pic">${stapEmo(s)}</div><div class="naam">${TEKST["st|"+s[0]]}</div><div class="zin">${TEKST["su|"+s[0]]}</div>`); $("stage").innerHTML=""; verder(); return }
+    const [emo,n]=ACTIE[act];
+    board(`<div class="pic">${stapEmo(s)}</div><div class="naam">${TEKST["st|"+s[0]]}</div><div class="zin">${TEKST["do|"+act]}</div>`);
+    const vak=document.createElement("div"); vak.className="doevak";
+    if(act==="wacht"){
+      vak.innerHTML=`<div class="oven"><b>${emo}</b><div class="balk"><i id="ovenbalk"></i></div></div>`;
+      $("stage").innerHTML=""; $("stage").appendChild(vak);
+      zeg("do|wacht"); requestAnimationFrame(()=>{ $("ovenbalk").style.width="100%" });
+      later(()=>{ play("ding"); board(`<div class="pic">${stapEmo(s)}</div><div class="naam">${TEKST["st|"+s[0]]}</div><div class="zin">${TEKST["su|"+s[0]]}</div>`); verder() },4000);
+      return;
+    }
+    let tel=0;
+    const knopDoe=knop("doeknop",`<b>${act==="draai"?"🥞":emo}</b><div class="tel">${"<i></i>".repeat(n)}</div>`,b=>{
+      if(tel>=n) return; tel++; play(act==="snij"?"plop":"bubbel"); b.classList.remove("wiebel"); void b.offsetWidth; b.classList.add(act==="draai"?"flip":"wiebel");
+      b.querySelectorAll(".tel i").forEach((x,k)=>x.classList.toggle("got",k<tel));
+      if(tel>=n){ later(()=>{ goed(); board(`<div class="pic">${stapEmo(s)}</div><div class="naam">${TEKST["st|"+s[0]]}</div><div class="zin">${TEKST["su|"+s[0]]}</div>`); verder() },act==="draai"?800:400) }
+    });
+    vak.appendChild(knopDoe); $("stage").innerHTML=""; $("stage").appendChild(vak);
+    zeg("do|"+act);
+  }
+  /* 4. opdienen */
+  function opdienen(){
+    fase="eet"; busy=true; dots(stappen.length,stappen.length);
+    const beleg=keuze.map(k=>`<span>${emoVan(k)}</span>`).join("");
+    const k="eet|"+rnd(1,3);
+    board(`<div class="pic">${GASTEN[gast]}</div><div class="zin">${TEKST[k]}</div>`);
+    $("stage").innerHTML=`<div class="bord"><b>${g.emo}</b><div class="bordbeleg">${beleg}</div></div>`; play("hap");
+    zeg(k,()=>later(()=>klaar(g.emo,`${g.naam} voor ${GASTEN[gast]}! Goed gekookt, ${WIENAAM}!`,"kook|klaar"),500));
+  }
+  return {
+    start(){
+      // niet twee keer achter elkaar hetzelfde gerecht
+      gerechtId=pick(Object.keys(GERECHT).filter(k=>k!==vorigGerecht)); vorigGerecht=gerechtId; g=GERECHT[gerechtId];
+      gast=pick(Object.keys(GASTEN));
+      keuze=shuffle(g.keuze).slice(0,g.keuze.length?(GEV||g.veel?2:1)+(g.veel&&GEV?1:0):0);
+      nodig={}; (GEV?g.basis:(g.basisB||g.basis)).forEach(k=>nodig[k]=(g.aantal&&g.aantal[k])||1); keuze.forEach(k=>nodig[k]=1);
+      gepakt={}; stappen=g.stappen.filter(s=>GEV||s[1]); si=0;
+      bestelling();
+    },
+    help(){
+      if(fase==="kast"){ board(bon(true)+`<div class="zin">${naam()}, pak wat we nodig hebben!</div>`);
+        const o=$("stage").querySelector(".kast"); if(o) [...o.children].forEach(b=>{ const id=Object.keys(nodig).find(k=>b.querySelector("span").textContent.startsWith(naamVan(k))&&(gepakt[k]||0)<nodig[k]); if(id) b.classList.add("tip") });
+        zeg(bestelZinnen()); return }
+      if(fase==="stap"){ const o=$("stage").querySelector(".opts"); if(!o||busy) return;
+        const fouten=[...o.children].filter((b,k)=>k!=o.dataset.goed&&!b.classList.contains("wrong"));
+        if(fouten.length>1) pick(fouten).classList.add("wrong"); else o.children[o.dataset.goed].classList.add("tip");
+        zeg("help|recept",leesVoor) }
+    }
+  };
+}
+
+/* ---------- menu en start ---------- */
+const SPELLEN=[
+  {pic:"👩‍🍳",naam:"Wat koken we vandaag?",maak:kook},
+  {pic:"🔥❄️",naam:"Warm of koud?",maak:warmkoud},
+  {pic:"🍳⏰",naam:"Let op de pan!",maak:multitask},
+  {pic:"🧽",naam:"Afwassen",maak:afwassen},
+  {pic:"🎨🍩",naam:"Lekkers versieren",maak:versieren}
+];
+let huidig=null;
+function startSpel(s){
+  clearTimers(); stil(); if(G&&G.stop) G.stop(); huidig=s; G=s.maak(); busy=false;
+  turn=rnd(0,KIDS.length-1);
+  $("stage").style.overflow=""; show("game"); G.start();
+}
+function goMenu(){clearTimers(); stil(); if(G&&G.stop) G.stop(); G=null; show("menu")}
+SPELLEN.forEach(s=>$("modes").appendChild(knop("mode",`<b>${s.pic}</b><strong>${s.naam}</strong>`,()=>{play("plop"); startSpel(s)})));
+document.querySelectorAll("#niv button").forEach(b=>{ b.classList.toggle("on",(b.dataset.n==="1")===GEV); b.addEventListener("click",()=>{
+  GEV=b.dataset.n==="1"; try{ localStorage.setItem("koken:groep",GEV?"1":"0") }catch(e){} play("plop");
+  document.querySelectorAll("#niv button").forEach(x=>x.classList.toggle("on",(x.dataset.n==="1")===GEV)) }) });
+$("kiki").innerHTML=cupcake({spr:"bont"});
+$("groenten").innerHTML=GROENTEN.join(""); $("winGroenten").innerHTML=GROENTEN.join("");
+$("groenten").addEventListener("click",()=>{playFrom(BAD); publiek("blij")});
+$("kiki").addEventListener("click",()=>playFrom(BAD));
+$("home").addEventListener("click",()=>{location.href="index.html"});
+$("back").addEventListener("click",goMenu);
+$("helpBtn").addEventListener("click",()=>{ if(G) G.help() });
+$("mute").addEventListener("click",e=>{
+  muted=!muted; if(muted){try{const f=speler.onended; speler.pause(); if(f) f()}catch(x){}} e.currentTarget.textContent=muted?"Geluid uit":"Geluid aan";
+  e.currentTarget.setAttribute("aria-pressed",String(muted)); if(!muted) play("plop");
+});
+$("again").addEventListener("click",()=>{play("plop"); startSpel(huidig)});
+$("other").addEventListener("click",goMenu);
+})();
+</script>
+<script src="ouders.js"></script>
+</body>
+</html>

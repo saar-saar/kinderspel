@@ -306,7 +306,7 @@ function knop(cls,html,fn){const b=document.createElement("button"); b.className
 const naam=()=>KIDS[turn];
 function klaar(tekst,clip){
   clearTimers(); show("win"); $("winVogel").innerHTML=huidig.gast.svg; $("winText").textContent=tekst;
-  play("tadaa"); setTimeout(()=>zeg(clip),900);
+  play("tadaa"); later(()=>zeg(clip),900);
 }
 
 /* ---------- 1. Oehoe: memory ---------- */

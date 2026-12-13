@@ -365,7 +365,7 @@ function opties(lijst,doel,opGoed){ // knoppen met tijden; de stem leest ze een 
 function weg1(){ const f=[...document.querySelectorAll(".opt:not(.wrong)")].filter(b=>!b.dataset.goed); if(f.length>1) pick(f).classList.add("wrong") }
 function klaar(tekst,clipKey){
   clearTimers(); show("win"); $("winDuo").innerHTML=icoon(SCHILDPAD)+icoon(CHEETAH); $("winText").textContent=tekst;
-  play("tadaa"); setTimeout(()=>zeg(clipKey),900);
+  play("tadaa"); later(()=>zeg(clipKey),900);
 }
 
 /* ---------- 1. Hoe laat is het? ---------- */

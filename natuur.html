@@ -490,7 +490,7 @@ function teken(st){ $("tuin").innerHTML=tuinSVG(st) }
 function feit(t,s){ return TEKST[`f|${s}|${t}`]?`f|${s}|${t}`:`f|${t}` }
 const icoon=(inner,vb)=>`<svg viewBox="${vb||"-30 -26 60 48"}" aria-hidden="true">${inner}</svg>`;
 function nuSeizoen(){ const m=new Date().getMonth(); return m<2||m===11?"winter":m<5?"lente":m<8?"zomer":"herfst" }
-function klaar(tekst,key){ clearTimers(); show("win"); $("winText").textContent=tekst; play("tadaa"); setTimeout(()=>zeg(key),900) }
+function klaar(tekst,key){ clearTimers(); show("win"); $("winText").textContent=tekst; play("tadaa"); later(()=>zeg(key),900) }
 function tik(fn){ const svg=$("tuin"); svg.onpointerdown=svg.onpointermove=svg.onpointerup=svg.onpointercancel=null;
   svg.onclick=e=>{ const el=raakAan(e.clientX,e.clientY); if(el) fn(el.dataset.t,el) } }
 

@@ -12,12 +12,12 @@ Het is een gewone website zonder server of database: alleen HTML, JavaScript en 
 | Gekke Sommen | `sommen.html` | optellen, aftrekken, wat komt erna, met monsters. Gevorderd: tafels, plus en min tot 100, eerlijk delen, grote sprongen |
 | Leren lezen | `lezen.html` | beginletters, woorden zoeken, woorden lezen. Gevorderd: lange woorden, welk woord past, klopt het, spelling (ei/ij, au/ou, d/t) |
 | Klok kijken | `klok.html` | hele uren, halve uren en kwartieren met Sjaak de schildpad en Chiel de cheetah. Gevorderd: per 5 minuten, digitale klok, hoe laat is het straks |
-| Koken | `koken.html` | recepten, warm of koud, let op de pan, afwassen, lekkers versieren |
+| Koken | `koken.html` | wat koken we vandaag? (een gast bestelt, boodschappen pakken, stappen op volgorde, roeren en snijden; tien gerechten), warm of koud, let op de pan, afwassen, lekkers versieren |
 | Vreemde Vogels | `vogels.html` | memory, rijtjes, wat is er weg, wie hoort er niet bij, zeg mij na. Gevorderd: vogel-sudoku en zwaardere versies van elk spel |
 | Natuur | `natuur.html` | de tuin van Egel Eef: maak een tuin voor dieren, wie woont waar, het jaar rond, groeien, buiten speuren (speurkaart per maand), zoek het! Gevorderd: wie eet wie, wie is het |
 | Ruimte | `ruimte.html` | het ruimteschip van robot Bliep: raket-race, dag of nacht, maan op volgorde, waarom verandert de maan, planeten-puzzel. Gevorderd: de tijdlijn van alles, springen op planeten, hoe ver is het |
 
-In Sommen, Lezen, Klok kijken, Vreemde Vogels, Natuur en Ruimte kies je in het menu **🐣 Beginner** of **🦉 Gevorderd** (ongeveer groep 5). Die keuze wordt per spel onthouden.
+In Sommen, Lezen, Klok kijken, Vreemde Vogels, Koken, Natuur en Ruimte kies je in het menu **🐣 Beginner** of **🦉 Gevorderd** (ongeveer groep 5). Die keuze wordt per spel onthouden.
 
 Gedeeld door alle pagina's:
 
@@ -51,6 +51,6 @@ Dubbelklik op `index.html`. Alles werkt dan zonder internet, alleen het letterty
 
 ## Bronbestanden
 
-In `bron/` staan de sjablonen en teksten waaruit `natuur.html` en `ruimte.html` worden gemaakt.
+In `bron/` staan de sjablonen en teksten waaruit `natuur.html`, `ruimte.html` en `koken.html` worden gemaakt.
 `python3 bron/maak.py bron/ruimte_template.html bron/ruimte_teksten.json ruimte.html ruimte.html` bouwt het spel opnieuw:
 alleen nieuwe of gewijzigde zinnen worden opnieuw ingesproken (met de Piper-stem `nl-rdh-medium`), de rest wordt hergebruikt.

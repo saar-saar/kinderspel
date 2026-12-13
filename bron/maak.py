@@ -11,11 +11,16 @@ oud = sys.argv[4] if len(sys.argv) > 4 else None
 T = json.load(open(tekstbestand, encoding="utf-8"))
 zinnen = {k: v for k, v in T.items() if isinstance(v, str)}
 cache = {}
+behoud = {}   # oude fragmenten zonder tekst in teksten.json (spellen van voor de bronbestanden): die blijven staan
+weg = tuple(T.get("_weg", []))
 if oud and os.path.exists(oud):
     h = open(oud, encoding="utf-8").read()
     oc = json.loads(re.search(r'const CLIPS = (\{.*?\});\n', h).group(1))
-    ot = json.loads(re.search(r'const TEKST = (\{.*?\});', h).group(1))
+    m = re.search(r'const TEKST = (\{.*?\});', h)
+    ot = json.loads(m.group(1)) if m else {}
     cache = {k: oc[k] for k in oc if k in ot and zinnen.get(k) == ot[k]}
+    if T.get("_behoud"):
+        behoud = {k: v for k, v in oc.items() if k not in zinnen and k not in ot and not k.startswith(weg)}
 nieuw = {k: v for k, v in zinnen.items() if k not in cache}
 print(f"{len(zinnen)} zinnen, {len(cache)} hergebruikt, {len(nieuw)} nieuw")
 if nieuw:
@@ -32,7 +37,8 @@ if nieuw:
         data = list(ex.map(enc, range(len(nieuw))))
     cache.update(dict(zip(nieuw, data)))
     shutil.rmtree(d)
-clips = {k: cache[k] for k in zinnen}
+clips = {**behoud, **{k: cache[k] for k in zinnen}}
+if behoud: print(f"{len(behoud)} oude fragmenten behouden")
 h = open(sjabloon, encoding="utf-8").read()
 for k, v in [("CLIPS", clips), ("TEKST", T)]:
     assert f"/*{k}*/" in h, k
