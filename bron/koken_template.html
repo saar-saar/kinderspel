@@ -47,6 +47,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,15vw,76px);li
 .mode{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;text-align:center}
 .mode b{font-size:46px;line-height:1.15}
 .mode strong{font-family:var(--display);font-size:19px;line-height:1.1}
+.mode small{font-size:13px;line-height:1.2;opacity:.8}
 .mode:nth-child(1){background:#FFC2DD}.mode:nth-child(2){background:#C8EBB0}.mode:nth-child(3){background:#BDE0FF}
 .mode:nth-child(4){background:#FFD79A}.mode:nth-child(5){background:#BFEBDD}.mode:nth-child(6){background:#E4D3FF}.mode:nth-child(7){background:#FFE08A}
 .mode:nth-child(odd){transform:rotate(-1.2deg)}.mode:nth-child(even){transform:rotate(1.2deg)}
@@ -391,6 +392,7 @@ function fout(el){ if(el) el.classList.add("wrong"); playFrom(BAD); publiek("sip
 function board(html){$("board").innerHTML=html}
 function knop(cls,html,fn){const b=document.createElement("button"); b.className=cls; b.innerHTML=html; b.addEventListener("click",()=>fn(b)); return b}
 function naam(){return KIDS[turn]}
+let GEV=false; try{ GEV=localStorage.getItem("koken:groep")==="1" }catch(e){}   // gevorderd?
 function klaar(pic,tekst,clip){
   clearTimers(); show("win"); $("winPic").textContent=pic; $("winText").textContent=tekst;
   play("tadaa"); later(()=>zeg(clip),900);
@@ -440,7 +442,33 @@ function recept(r){
 }
 
 /* ---------- 2. warm of koud ---------- */
+// gevorderd: waar bewaar je het? (vriezer, koelkast of kast)
+const BEWAAR=[["🍦","ijs","vriezer"],["🧊","ijsblokjes","vriezer"],["🫛","diepvrieserwtjes","vriezer"],["🐟","vissticks","vriezer"],
+  ["🥛","melk","koelkast"],["🧀","kaas","koelkast"],["🥣","yoghurt","koelkast"],["🧈","boter","koelkast"],["🥬","sla","koelkast"],["🍖","ham","koelkast"],
+  ["🍝","pasta","kast"],["🍚","rijst","kast"],["🌾","meel","kast"],["🍪","koekjes","kast"],["🥜","pindakaas","kast"],["🍫","hagelslag","kast"],["🥔","aardappelen","kast"],["🍌","bananen","kast"]];
+function bewaren(){
+  const N=8; let lijst=[], i=0, it=null;
+  const PLEK=[["vriezer","🧊","Vriezer"],["koelkast","❄️","Koelkast"],["kast","🗄️","Kast"]];
+  function vraag(){
+    busy=false; toonBeurt(); dots(N,i); it=lijst[i];
+    board(`<div class="pic">${it[0]}</div><div class="naam">${TEKST["bn|"+it[1]]}</div><div class="zin">${naam()}, waar bewaar je dit?</div>`);
+    const o=document.createElement("div"); o.className="opts drie";
+    PLEK.forEach(([w,e,t])=>o.appendChild(knop("opt "+w,`<b>${e}</b><span>${t}</span>`,b=>{
+      if(busy) return;
+      if(w===it[2]){ busy=true; b.classList.add("right"); goed(); i++; dots(N,i);
+        board(`<div class="pic">${it[0]} ${e}</div><div class="zin">${TEKST["bv|"+it[1]]}</div>`);
+        zeg("bv|"+it[1],()=>{ if(i>=N) klaar("🧊🗄️",(SPELERS.length>1?"Jullie weten":WIENAAM+" weet")+" waar alles hoort!","bw|klaar"); else {wissel(); vraag()} });
+      }else{ fout(); b.classList.add("wrong"); later(()=>b.classList.remove("wrong"),900) }
+    })));
+    const st=$("stage"); st.innerHTML=""; st.appendChild(o); o.dataset.goed=it[2];
+    zeg(i===0?["bw|start","bn|"+it[1]]:"bn|"+it[1]);
+  }
+  return {start(){lijst=shuffle(BEWAAR).slice(0,N); i=0; vraag()}, help(){
+    if(busy||!it) return; const b=$("stage").querySelector(".opt."+it[2]); b.classList.remove("tip"); void b.offsetWidth; b.classList.add("tip"); zeg("bw|help");
+  }};
+}
 function warmkoud(){
+  if(GEV) return bewaren();
   const N=8; let lijst=[], i=0, it=null;
   function vraag(){
     busy=false; toonBeurt(); dots(N,i); it=lijst[i];
@@ -464,7 +492,7 @@ function warmkoud(){
 
 /* ---------- 3. afwassen ---------- */
 function afwassen(){
-  const vaat=DATA.vaat; let i=0, over=0;
+  let vaat=DATA.vaat, i=0, over=0;
   function poets(v,sink){
     if(busy||v.classList.contains("weg")) return;
     v.classList.add("weg"); over--; play("bubbel");
@@ -478,7 +506,25 @@ function afwassen(){
       zeg("a|"+vaat[i-1][1],()=>{ if(i>=vaat.length) klaar("🧽✨","Alles is schoon. De keuken blinkt weer!","a|klaar"); else {wissel(); ding()} });
     }
   }
-  function ding(){
+  // gevorderd: het schoonste eerst, het vetste als laatste
+  const RANG={glas:1,beker:1,lepel:2,bord:3,kom:3,pan:4};
+  function kiesVolgende(){
+    busy=false; toonBeurt(); dots(vaat.length,i);
+    const rest=vaat.slice(i), minR=Math.min(...rest.map(v=>RANG[v[1]]));
+    board(`<div class="naam">Wat was je ${i?"nu":"eerst"} af?</div><div class="zin">${naam()}, het schoonste eerst, het vetste als laatste!</div>`);
+    const o=document.createElement("div"); o.className="opts drie";
+    shuffle(rest).forEach(v=>o.appendChild(knop("opt",`<b>${v[0]}</b><span>${v[1]}</span>`,b=>{
+      if(busy) return;
+      if(RANG[v[1]]===minR){ busy=true; b.classList.add("right"); play("plop");
+        const k=vaat.indexOf(v); [vaat[i],vaat[k]]=[vaat[k],vaat[i]];
+        zeg("aw|r"+minR,()=>ding(true)) }
+      else{ fout(b); zeg("aw|fout") }
+    })));
+    const st=$("stage"); st.innerHTML=""; st.appendChild(o);
+    zeg(i===0?["aw|start","aw|kies"]:"aw|kies");
+  }
+  function ding(gekozen){
+    if(GEV&&!gekozen){ kiesVolgende(); return }
     busy=false; toonBeurt(); dots(vaat.length,i); const v=vaat[i];
     board(`<div class="naam">Bah, een vies${v[3]?"e":""} ${v[1]}!</div><div class="zin">${naam()}, poets alle vlekken weg.</div>`);
     const st=$("stage"); st.innerHTML=`<div class="sink"><div class="vaat">${v[0]}</div></div>`;
@@ -495,9 +541,9 @@ function afwassen(){
     sink.addEventListener("pointerdown",raak); sink.addEventListener("pointermove",e=>{ if(e.buttons||e.pointerType==="touch") raak(e) });
     sink.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){const v=sink.querySelector(".vlek:not(.weg)"); if(v) poets(v,sink)} });
     sink.tabIndex=0;
-    if(i===0) zeg("a|start");
+    if(i===0&&!GEV) zeg("a|start");
   }
-  return {start(){i=0; ding()}, help(){
+  return {start(){ vaat=GEV?shuffle(DATA.vaat):DATA.vaat; i=0; ding() }, help(){
     $("stage").querySelectorAll(".vlek:not(.weg)").forEach(v=>{v.classList.remove("tip"); void v.offsetWidth; v.classList.add("tip")}); zeg("help|afwas");
   }};
 }
@@ -601,7 +647,7 @@ function multitask(){
   let k=0, burns=0, pans=[], raf=0, last=0, taak=null, vorige="", waarsch=0, alive=false;
   const vrij=()=>speler.paused||speler.ended;
   function nieuwEten(p){
-    p.eten=pick(ETEN); p.heat=0; p.rate=1/rnd(9,14); p.warn=false; p.uit=0; p.el.style.setProperty("--h",0);
+    p.eten=pick(ETEN); p.heat=0; p.rate=GEV?1/rnd(7,11):1/rnd(9,14); p.warn=false; p.uit=0; p.el.style.setProperty("--h",0);
     p.el.querySelector(".eten").textContent=p.eten; p.el.classList.remove("heet","zwart");
   }
   function roer(p){
@@ -634,6 +680,7 @@ function multitask(){
   function nieuweTaak(){
     busy=false; toonBeurt(); dots(N,k);
     if(k>=2&&!pans[1].aan){ pans[1].aan=true; pans[1].el.hidden=false; nieuwEten(pans[1]) }
+    if(GEV&&k>=4&&pans[2]&&!pans[2].aan){ pans[2].aan=true; pans[2].el.hidden=false; nieuwEten(pans[2]) }
     let soort; do{soort=pick(["zoek","schep","roer"])}while(soort===vorige); vorige=soort;
     const t=$("taak"); t.innerHTML=""; let tekst, clip;
     if(soort==="zoek"){
@@ -672,7 +719,7 @@ function multitask(){
     start(){
       k=0; burns=0; waarsch=0; vorige="";
       const st=$("stage"); st.innerHTML=`<div class="fornuis" id="fornuis"></div><div class="taak" id="taak"></div>`;
-      pans=[0,1].map(i=>{
+      pans=(GEV?[0,1,2]:[0,1]).map(i=>{
         const p={aan:i===0,heat:0,rate:0,uit:0,warn:false,eten:""};
         p.el=knop("pan",`<span class="vlam a">🔥</span><span class="vlam b">🔥</span><span class="vlam c">🔥</span><span class="vlam d">🔥</span><span class="steel"></span><span class="bodem"><span class="eten"></span></span><span class="tik">👆 Tik!</span><span class="rook">💨</span>`,()=>roer(p));
         p.el.setAttribute("aria-label","pan"); p.el.hidden=i>0; $("fornuis").appendChild(p.el); nieuwEten(p); return p;
@@ -725,7 +772,6 @@ const GERECHT={
   pepernoten:{emo:"🍪",naam:"Pepernoten",basis:["meel","suiker","boter","kruiden"],keuze:[],
     stappen:[["handen",1],["kneden",1,"kneed"],["balletjes",1,"rol"],["bakplaat"],["oven",1,"wacht"],["proeven",1]]}
 };
-let GEV=false; try{ GEV=localStorage.getItem("koken:groep")==="1" }catch(e){}
 let vorigGerecht="";
 function kook(){
   let g, gerechtId, gast, keuze=[], nodig={}, gepakt={}, stappen=[], si=0, fase="", leesVoor=()=>{};
@@ -846,11 +892,11 @@ function kook(){
 
 /* ---------- menu en start ---------- */
 const SPELLEN=[
-  {pic:"👩‍🍳",naam:"Wat koken we vandaag?",maak:kook},
-  {pic:"🔥❄️",naam:"Warm of koud?",maak:warmkoud},
-  {pic:"🍳⏰",naam:"Let op de pan!",maak:multitask},
-  {pic:"🧽",naam:"Afwassen",maak:afwassen},
-  {pic:"🎨🍩",naam:"Lekkers versieren",maak:versieren}
+  {pic:"👩‍🍳",naam:"Wat koken we vandaag?",sub:"Met een boodschappenlijstje",sub1:"Zelf weten wat erin moet",maak:kook},
+  {pic:"🔥❄️",naam:"Warm of koud?",naam1:"Waar bewaar je het?",pic1:"🧊🗄️",sub:"Warm maken of koud houden",sub1:"Vriezer, koelkast of kast",maak:warmkoud},
+  {pic:"🍳⏰",naam:"Let op de pan!",sub:"Twee pannen",sub1:"Drie pannen, en sneller heet",maak:multitask},
+  {pic:"🧽",naam:"Afwassen",sub:"Poets alle vlekken weg",sub1:"Het schoonste eerst!",maak:afwassen},
+  {pic:"🎨🍩",naam:"Lekkers versieren",sub:"Vrij versieren, voor iedereen",maak:versieren}
 ];
 let huidig=null;
 function startSpel(s){
@@ -859,10 +905,12 @@ function startSpel(s){
   $("stage").style.overflow=""; show("game"); G.start();
 }
 function goMenu(){clearTimers(); stil(); if(G&&G.stop) G.stop(); G=null; show("menu")}
-SPELLEN.forEach(s=>$("modes").appendChild(knop("mode",`<b>${s.pic}</b><strong>${s.naam}</strong>`,()=>{play("plop"); startSpel(s)})));
+function tekenMenu(){ $("modes").innerHTML="";
+  SPELLEN.forEach(s=>$("modes").appendChild(knop("mode",`<b>${GEV&&s.pic1||s.pic}</b><strong>${GEV&&s.naam1||s.naam}</strong>${s.sub?`<small>${GEV&&s.sub1||s.sub}</small>`:""}`,()=>{play("plop"); startSpel(s)}))) }
+tekenMenu();
 document.querySelectorAll("#niv button").forEach(b=>{ b.classList.toggle("on",(b.dataset.n==="1")===GEV); b.addEventListener("click",()=>{
   GEV=b.dataset.n==="1"; try{ localStorage.setItem("koken:groep",GEV?"1":"0") }catch(e){} play("plop");
-  document.querySelectorAll("#niv button").forEach(x=>x.classList.toggle("on",(x.dataset.n==="1")===GEV)) }) });
+  document.querySelectorAll("#niv button").forEach(x=>x.classList.toggle("on",(x.dataset.n==="1")===GEV)); tekenMenu() }) });
 $("kiki").innerHTML=cupcake({spr:"bont"});
 $("groenten").innerHTML=GROENTEN.join(""); $("winGroenten").innerHTML=GROENTEN.join("");
 $("groenten").addEventListener("click",()=>{playFrom(BAD); publiek("blij")});
