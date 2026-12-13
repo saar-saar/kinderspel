@@ -346,7 +346,7 @@ function kaart(first){
   o.appendChild(raster(GROEP,"groep"));
   if(first) zeg("kaart|start");
 }
-const KLANKEN=new Set([...ABC,...GROEP,"ng","ch"]);
+const KLANKEN=new Set([...ABC,...GROEP]);   // ng en ch doen niet mee: die klanken zijn los niet goed in te spreken
 const MAAKBAAR=WORDS.filter(w=>w[2].length>=2&&w[2].length<=4&&w[2].every(k=>KLANKEN.has(k)));
 function maak(first){
   let w=null;
