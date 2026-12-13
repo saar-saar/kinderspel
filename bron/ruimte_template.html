@@ -179,14 +179,16 @@ h1 span{display:block;color:var(--groen);-webkit-text-stroke:3px var(--ink);pain
 .straal{animation:straal 1.2s linear infinite}@keyframes straal{to{stroke-dashoffset:-24}}
 .draaiknop{touch-action:none;user-select:none;-webkit-user-select:none}
 .maanpaneel{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px}
-.vanaarde{flex:1;display:flex;align-items:center;gap:10px;background:#1B1442;color:#fff;border:4px solid var(--ink);border-radius:20px;padding:6px 12px;max-width:260px}
-.vanaarde svg{width:64px;height:64px;flex:none}
+#info{flex:none;display:flex;justify-content:center}#info:empty{display:none}
+.vanaarde{display:flex;align-items:center;gap:10px;background:#1B1442;color:#fff;border:4px solid var(--ink);border-radius:20px;padding:4px 14px;width:100%;max-width:340px}
+.vanaarde svg{width:56px;height:56px;flex:none}
 .vanaarde span{display:flex;flex-direction:column;font-family:var(--display);line-height:1.1}
 .vanaarde small{font-size:13px;opacity:.8}.vanaarde b{font-size:21px}
 .draaiknop.klein{font-size:24px;padding:6px 14px}
 .maankaart.right{opacity:.35}
 .tekstopt{min-height:76px;font-size:17px;padding:8px}
 .vraagkaart svg.breed{width:100%;max-width:340px;height:auto}
+#info .kalkaart{width:100%;padding:6px 14px;font-size:20px}#info .kalemo{font-size:40px}
 .kalkaart{display:flex;align-items:center;gap:12px;justify-content:center;background:var(--paper);border:4px solid var(--ink);border-radius:22px;padding:10px 14px;font-family:var(--display);font-size:22px;line-height:1.1}
 .kalemo{font-size:52px;line-height:1}
 .kalvraag{text-align:center;font-family:var(--display);font-weight:800;font-size:19px;margin:0}
@@ -226,6 +228,7 @@ h1 span{display:block;color:var(--groen);-webkit-text-stroke:3px var(--ink);pain
   </div>
   <div class="turns" id="turns"></div>
   <div class="board"><svg id="gids" viewBox="-40 -32 80 50" aria-hidden="true"></svg><div class="wolk"><div id="tekst" aria-live="polite"></div></div></div>
+  <div id="info"></div>
   <div class="tuinvak"><svg id="scene" viewBox="0 0 400 320" role="img" aria-label="De ruimte"></svg><div class="vak" id="vak" hidden></div></div>
   <div id="onder"></div>
 </main>
@@ -386,7 +389,7 @@ function gids(cls){const g=$("gids"); g.classList.remove("blij","sip"); void g.g
 function praat(key,cb,extra){ $("tekst").innerHTML=(extra?`<b>${extra}</b><br>`:"")+(TEKST[key]||""); zeg(key,cb) }
 function knop(cls,html,fn){const b=document.createElement("button"); b.className=cls; b.innerHTML=html; b.addEventListener("click",()=>fn(b)); return b}
 function klaar(tekst,key){ clearTimers(); show("win"); $("winText").textContent=tekst; play("tadaa"); later(()=>zeg(key),900) }
-function scene(aan){ $("scene").toggleAttribute("hidden",!aan); $("vak").hidden=aan; if(!aan) $("vak").innerHTML=""; const s=$("scene"); s.onclick=s.onpointerdown=s.onpointermove=s.onpointerup=s.onpointercancel=null }
+function scene(aan){ $("info").innerHTML=""; $("scene").toggleAttribute("hidden",!aan); $("vak").hidden=aan; if(!aan) $("vak").innerHTML=""; const s=$("scene"); s.onclick=s.onpointerdown=s.onpointermove=s.onpointerup=s.onpointercancel=null }
 function dotjes(n,gedaan){ const d=document.createElement("div"); d.className="dots"; for(let i=0;i<n;i++){const e=document.createElement("i"); if(i<gedaan)e.className="got"; d.appendChild(e)} const o=$("onder"); o.querySelectorAll(".dots").forEach(x=>x.remove()); o.prepend(d) }
 function wijs(el){ if(!el) return; el.classList.remove("wijs"); void el.getBoundingClientRect(); el.classList.add("wijs") }
 // soepel van a naar b in ms milliseconden; zetF(x) wordt elk beeldje aangeroepen (werkt in elke browser, ook Safari)
@@ -628,10 +631,11 @@ function waaromMaan(){
       const los=()=>{ if(!loop) return; cancelAnimationFrame(loop); loop=null; controleer() };
       b.addEventListener("pointerup",los); b.addEventListener("pointercancel",los); b.addEventListener("lostpointercapture",los);
       return b };
-    d.appendChild(houd("↺",-1));
-    const v=document.createElement("div"); v.id="vanaarde"; v.className="vanaarde"; d.appendChild(v);
-    d.appendChild(houd("↻",1));
+    d.appendChild(houd("↺ Draai",-1));
+    d.appendChild(houd("Draai ↻",1));
     o.appendChild(d);
+    // wat je vanaf de aarde ziet: direct onder de vraag
+    $("info").innerHTML=`<div id="vanaarde" class="vanaarde"></div>`;
   }
   function hoekVan(e){ const b=$("scene").getBoundingClientRect(), sx=b.width/400; return Math.atan2(e.clientY-(b.top+E[1]*sx),e.clientX-(b.left+E[0]*sx))*180/Math.PI }
   function koppel(){
@@ -743,7 +747,7 @@ function tijdlijn(){
     praat("tl|mensen",()=>later(()=>klaar(`Wat een lang verhaal! ${wieWeet()} nu hoe oud alles is.`,"tl|klaar"),1200));
   }
   return {
-    start(){ scene(true); $("onder").innerHTML=`<div class="kalkaart" id="tijdkaart"></div>`; r=0; gedaan=0; geplaatst=[]; zoom=false; teken();
+    start(){ scene(true); $("info").innerHTML=`<div class="kalkaart" id="tijdkaart"></div>`; r=0; gedaan=0; geplaatst=[]; zoom=false; teken();
       $("scene").onclick=tik; busy=true; toonBeurt(true); dotjes(TIJD.length+1,0); praat("tl|start",()=>toon()) },
     help(){ if(busy||!ev) return; const l=ev.lint, x=xVan(fracVan(ev,l)), y=l===1?Y1:Y2;
       $("scene").insertAdjacentHTML("beforeend",`<g class="wijs" pointer-events="none"><circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#FFD23F" stroke-width="3" stroke-dasharray="5 4"/></g>`); zeg("a|help") }
