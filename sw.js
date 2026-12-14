@@ -1,9 +1,8 @@
 /* Offline spelen: bewaart alle spellen op het toestel.
-   De eerste keer (met internet) wordt alles opgehaald. Daarna komt alles uit het geheugen,
-   en wordt op de achtergrond gekeken of er een nieuwere versie is (die zie je de volgende keer).
+   De eerste keer (met internet) wordt alles opgehaald. Met internet krijg je altijd de nieuwste pagina's; zonder internet de bewaarde.
    Verhoog VERSIE als er bestanden bijkomen of weggaan.
    Geluid (audio/) staat in een eigen geheugen en wordt per spel opgehaald zodra het spel opent. */
-const VERSIE="spel-v40";
+const VERSIE="spel-v41";
 const BESTANDEN=["./","index.html","kleurplaat.html","klok.html","koken.html","lezen.html","natuur.html","ruimte.html","sommen.html","vogels.html",
   "spelers.js","ouders.js","voortgang.js","clips-nl.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 
@@ -28,10 +27,12 @@ self.addEventListener("fetch",e=>{
     e.respondWith(caches.open("geluid").then(c=>c.match(req).then(r=>r||fetch(req).then(n=>{ if(n&&n.ok) c.put(req,n.clone()); return n }))));
     return;
   }
-  // eerst uit het geheugen (snel en offline), ondertussen de nieuwste versie ophalen voor de volgende keer
-  e.respondWith(caches.open(VERSIE).then(c=>c.match(req,{ignoreSearch:true}).then(oud=>{
-    const nieuw=fetch(req).then(n=>{ if(n&&n.ok) c.put(req,n.clone()); return n }).catch(()=>oud);
-    if(oud){ e.waitUntil(nieuw.catch(()=>{})); return oud }
-    return nieuw.then(n=>n||(req.mode==="navigate"?c.match("index.html"):n));
-  })));
+  // pagina's en scripts: eerst het internet, zodat je altijd de nieuwste versie krijgt (ze zijn klein).
+  // Lukt dat niet binnen 4 seconden, of is er geen internet, dan de bewaarde versie.
+  e.respondWith(caches.open(VERSIE).then(c=>{
+    const net=fetch(req,{cache:"no-cache"}).then(n=>{ if(n&&n.ok) c.put(req,n.clone()); return n });
+    const bewaard=()=>c.match(req,{ignoreSearch:true}).then(r=>r||(req.mode==="navigate"?c.match("index.html"):undefined));
+    const traag=new Promise(r=>setTimeout(r,4000)).then(bewaard);
+    return Promise.race([net.catch(bewaard),traag.then(r=>r||net)]).then(r=>r||net).catch(()=>bewaard());
+  }));
 });
