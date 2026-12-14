@@ -54,7 +54,7 @@ h1 span{display:inline-block;color:var(--tomato);-webkit-text-stroke:3px var(--i
 .mode:nth-child(1){background:#FFB3A1}.mode:nth-child(2){background:#A8E6D6}
 .mode:nth-child(3){background:#B5D2FF}.mode:nth-child(4){background:#F9B8DC}.mode:nth-child(5){background:var(--paper)}
 .mode:active{transform:translateY(5px)}
-.toet{background:var(--tomato);color:#fff;font-family:var(--display);font-weight:800;font-size:24px;padding:12px;flex:none}
+.ei{cursor:pointer;display:inline-block;-webkit-tap-highlight-color:transparent}.ei.wiebel{animation:eiw .5s}@keyframes eiw{25%{transform:rotate(-8deg) scale(1.08)}75%{transform:rotate(6deg)}}
 
 /* ---------- spel ---------- */
 .top{display:flex;align-items:center;gap:10px}
@@ -256,7 +256,7 @@ body[data-world="monster"]{background-color:#FFD79A;background-image:radial-grad
 <!-- MENU -->
 <main class="screen on" id="menu">
   <div><button class="small" id="home">Naar start</button></div>
-  <h1>Gekke <span>Sommen</span></h1>
+  <h1><span id="silly" class="ei">Gekke</span> <span>Sommen</span></h1>
   <p class="sub">Kies een spel. Elk goed antwoord maakt een gek geluid!</p>
   <div class="niv" id="niv"><button data-n="0">🐣 Beginner</button><button data-n="1">🦉 Gevorderd</button></div>
   <div class="modes">
@@ -272,7 +272,6 @@ body[data-world="monster"]{background-color:#FFD79A;background-image:radial-grad
     <button class="mode" data-mode="sprong" data-niv="1" style="background:#FFE08A"><svg aria-hidden="true"><use href="#m-rij"/></svg><span><strong>Grote sprongen</strong><small>met Hup. Sprongen van 2, 5 en 10</small></span></button>
     <button class="mode" data-mode="monster" data-niv="0"><svg aria-hidden="true"><use href="#m-monster"/></svg><span><strong>Bolle heeft honger</strong><small>Hoeveel koekjes moet Bolle nog?</small></span></button>
   </div>
-  <button class="toet" id="silly">Druk hier voor een gek geluid</button>
 </main>
 
 <!-- SPEL -->
@@ -814,7 +813,7 @@ document.querySelectorAll(".mode[data-leer]").forEach(b=>b.addEventListener("cli
 
 /* ================= KNOPPEN ================= */
 document.querySelectorAll(".mode[data-mode]").forEach(b=>b.addEventListener("click",()=>{play("plop"); startGame(b.dataset.mode)}));
-$("silly").addEventListener("click",()=>playFrom(BAD));
+$("silly").addEventListener("click",e=>{playFrom(BAD);const t=e.currentTarget;t.classList.remove("wiebel");void t.offsetWidth;t.classList.add("wiebel")});
 $("back").addEventListener("click",goMenu);
 $("home").addEventListener("click",()=>{location.href="index.html"});
 $("helpBtn").addEventListener("click",showHelp);
