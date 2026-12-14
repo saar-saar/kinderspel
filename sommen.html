@@ -666,8 +666,16 @@ function leerStart(){
   const k=$("tafelKeus"); k.innerHTML="";
   GROEP.flat().sort((a,b)=>a-b).forEach(t=>{ const b=document.createElement("button"); b.textContent=t; b.setAttribute("aria-label","De tafel van "+t);
     b.className=geleerd.includes(t)?"af":isOpen(t)?"":"dicht";
-    b.onclick=()=>{ play("plop"); if(isOpen(t)) leerTafel(t); else zeg(["t|eerst"]) }; k.appendChild(b) });
+    b.onclick=()=>{ play("plop"); if(isOpen(t)) leerTafel(t); else leerToch(t) }; k.appendChild(b) });
   zeg(due.length?["t|kies","t|herhaal"]:["t|kies"]);
+}
+// tafel nog dicht? advies geven, maar het kind mag toch door (kent de makkelijke misschien al)
+function leerToch(t){
+  L.fase="toch"; leerToon([]); $("leerKop").textContent="De tafel van "+t+"?";
+  zeg(["t|eerst"]);
+  $("leerKnoppen").style.flexDirection="column";
+  $("leerKnoppen").append(knop("Toch de tafel van "+t,()=>{ $("leerKnoppen").style.flexDirection=""; leerTafel(t) }),
+                          knop("Eerst een makkelijke",()=>{ $("leerKnoppen").style.flexDirection=""; leerStart() },"alt"));
 }
 // 1. snappen: drie rijtjes van evenveel stipjes
 function leerTafel(t){
