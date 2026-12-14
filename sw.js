@@ -3,7 +3,7 @@
    en wordt op de achtergrond gekeken of er een nieuwere versie is (die zie je de volgende keer).
    Verhoog VERSIE als er bestanden bijkomen of weggaan.
    Geluid (audio/) staat in een eigen geheugen en wordt per spel opgehaald zodra het spel opent. */
-const VERSIE="spel-v39";
+const VERSIE="spel-v40";
 const BESTANDEN=["./","index.html","kleurplaat.html","klok.html","koken.html","lezen.html","natuur.html","ruimte.html","sommen.html","vogels.html",
   "spelers.js","ouders.js","voortgang.js","clips-nl.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 
