@@ -176,7 +176,7 @@ const speler=new Audio(); speler.preload="auto";
 try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
 function zeg(key){
   const d=window.CLIPS_NL&&window.CLIPS_NL[key]; if(!d) return;
-  try{ speler.pause(); speler.src="data:audio/mpeg;base64,"+d; speler.currentTime=0; const q=speler.play(); if(q&&q.catch)q.catch(()=>{}); }catch(e){}
+  try{ speler.pause(); speler.src="audio/"+d+".mp3"; speler.currentTime=0; const q=speler.play(); if(q&&q.catch)q.catch(()=>{}); }catch(e){}
 }
 function toon(f0,f1,dur,at){
   try{

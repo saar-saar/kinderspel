@@ -23,7 +23,8 @@ Gedeeld door alle pagina's:
 
 - `spelers.js`: wie er speelt. Op het startscherm voeg je spelers toe met **＋** (naam en dier), tik je aan wie er meedoet (1 tot 4 tegelijk) en haal je ze weg via **Aanpassen**. De namen staan alleen op het toestel zelf, niet in de code.
 
-- `clips-nl.js`: de ingesproken teksten van het kleurenspel en de kleurplaat (de andere spellen hebben hun geluid in hun eigen bestand)
+- `audio/`: alle ingesproken zinnen als losse mp3, per spel een map. Elk spel heeft bovenin een lijst `CLIPS` die een sleutel (bijvoorbeeld `w|plus`) koppelt aan een bestand.
+- `clips-nl.js`: die lijst voor het startscherm, het kleurenspel en de kleurplaat
 - `ouders.js`: de speeltijd-timer voor ouders (het klokje rechtsboven op het startscherm, code `9999`)
 - `voortgang.js`: onthoudt per kind welke sommen en woorden nog lastig zijn, zodat die af en toe stil terugkomen (geen punten of meldingen)
 - `sw.js`: zorgt dat de spellen ook zonder internet werken, nadat de site één keer online is geopend
@@ -47,10 +48,16 @@ Dubbelklik op `index.html`. Alles werkt dan zonder internet, alleen het letterty
 - Op een gratis GitHub-account moet de repository **openbaar** zijn voor GitHub Pages. Iedereen kan de site en de code dan zien, dus ook de ouderscode. Namen van spelers staan niet in de code: die worden alleen in de browser van het toestel bewaard.
 - De ouderscode is een drempel voor kinderen, geen echte beveiliging.
 - Spelers, speeltijd en kleurplaten worden alleen op het toestel zelf bewaard (in de browser). Op een ander toestel voeg je de spelers opnieuw toe.
-- De stem is een computerstem (Piper, Vlaamse stem). Eigen opnames kunnen later de fragmenten vervangen.
+- De stem is Jan van ElevenLabs (model `eleven_v3`, Nederlands).
 
 ## Bronbestanden
 
-In `bron/` staan de sjablonen en teksten waaruit `natuur.html`, `ruimte.html` en `koken.html` worden gemaakt.
-`python3 bron/maak.py bron/ruimte_template.html bron/ruimte_teksten.json ruimte.html ruimte.html` bouwt het spel opnieuw:
-alleen nieuwe of gewijzigde zinnen worden opnieuw ingesproken (met de Piper-stem `nl-rdh-medium`), de rest wordt hergebruikt.
+In `bron/` staan de teksten van de grotere spellen (`*_teksten.json`) als naslag. De HTML-bestanden zelf zijn de bron; er is geen bouwstap meer.
+
+Een stemfragment vervangen of toevoegen:
+
+```
+python3 bron/zet_clip.py sommen.html "w|plus" nieuw.mp3
+```
+
+Het bestand krijgt een naam die van de inhoud afhangt, dus telefoons met een oude versie halen het nieuwe fragment vanzelf op. `python3 bron/zet_clip.py --opruimen` verwijdert mp3's die nergens meer gebruikt worden.

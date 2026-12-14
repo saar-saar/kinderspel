@@ -404,7 +404,7 @@ function zeg(key,ketting=false){
     return; }
   try{
     speler.pause();
-    speler.src="data:audio/mpeg;base64,"+d;
+    speler.src="audio/"+d+".mp3";
     speler.currentTime=0;
     const p=speler.play(); if(p&&p.catch)p.catch(()=>{});
   }catch(e){}
