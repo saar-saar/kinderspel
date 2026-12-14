@@ -221,58 +221,79 @@ const WIENAAM=window.Spelers?Spelers.namen():"Jij";
 const INK="#2B1B5A", L=`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
 
 /* ================= TEKENINGEN: de dieren (zelf getekend, er zijn geen emoji van een merel of koolmees) ================= */
+// lijntje en oogje in de tekenstijl van de tuin
+const LD=`stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+const OOG=(x,y,r=2.4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${(x+r*.38).toFixed(1)}" cy="${(y-r*.38).toFixed(1)}" r="${(r*.38).toFixed(1)}" fill="#fff"/>`;
+const WANG=(x,y,r=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#F4A3A3" opacity=".75"/>`;
+// stekelrug: een boog met punten
+const stekels=(cx,cy,rx,ry,van,tot,n)=>{ let d=""; for(let i=0;i<=n*2;i++){ const a=van+(tot-van)*i/(n*2), f=i%2?1.18:1; d+=(i?"L":"M")+(cx+Math.cos(a)*rx*f).toFixed(1)+" "+(cy+Math.sin(a)*ry*f).toFixed(1) } return d };
 const D={
-  egel:`<path d="M-24 8 L-26 -1 L-20 -6 L-21 -14 L-13 -14 L-11 -22 L-4 -16 L1 -24 L6 -16 L12 -21 L14 -12 L20 -13 L20 8 Z" fill="#6B4226" ${L}/>
-    <path d="M12 -6 Q26 -6 36 4 Q26 10 12 9 Z" fill="#E9C9A0" ${L}/>
-    <circle cx="22" cy="0" r="2.4" fill="${INK}"/><circle cx="36" cy="4" r="3" fill="${INK}"/>
-    <circle cx="18" cy="4" r="2.5" fill="#F7A1A1" opacity=".8"/>
-    <path d="M-14 9v4M-2 9v4M10 9v4" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`,
-  egelSlaap:(()=>{ let d=""; for(let i=0;i<24;i++){ const a=i/24*Math.PI*2, r=i%2?15:21; d+=(i?"L":"M")+(Math.cos(a)*r).toFixed(1)+" "+(Math.sin(a)*r*.8).toFixed(1) }
-    return `<path d="${d}Z" fill="#6B4226" ${L}/><path d="M-6 6 q6 4 12 0" fill="none" stroke="#E9C9A0" stroke-width="3" stroke-linecap="round"/>
+  egel:`<path d="${stekels(-2,6,24,22,Math.PI,Math.PI*2,9)} L22 10 L-26 10 Z" fill="#6B4A36" ${LD}/>
+    <path d="M-16 -2 l-6 -6 M-8 -10 l-3 -8 M2 -12 l1 -8 M11 -9 l5 -6 M-18 6 l-7 -2 M-6 0 l-4 -6 M6 -2 l3 -6" stroke="#3E2A1E" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M12 -8 C24 -9 32 -2 40 4 C33 10 22 11 12 9 Z" fill="#EED3B0" ${LD}/>
+    <circle cx="40" cy="4" r="3.2" fill="#3A2A2A"/>${OOG(25,-1,2.4)}${WANG(22,6,3)}
+    <ellipse cx="-12" cy="11" rx="4.5" ry="2.6" fill="#4A3226" ${LD} stroke-width="1.4"/><ellipse cx="7" cy="11" rx="4.5" ry="2.6" fill="#4A3226" ${LD} stroke-width="1.4"/>`,
+  egelSlaap:(()=>{ let d=""; for(let i=0;i<28;i++){ const a=i/28*Math.PI*2, r=i%2?16:21; d+=(i?"L":"M")+(Math.cos(a)*r).toFixed(1)+" "+(Math.sin(a)*r*.8).toFixed(1) }
+    return `<path d="${d}Z" fill="#6B4A36" ${LD}/><path d="M-10 -6 l-4 -4 M0 -9 l0 -5 M9 -6 l4 -4 M-12 4 l-5 1 M12 4 l5 1" stroke="#3E2A1E" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-7 5 q7 6 14 0" fill="#EED3B0" ${LD} stroke-width="1.5"/><path d="M-3 6 q1.5 1.5 3 0" fill="none" stroke="${INK}" stroke-width="1.3"/>
     <text x="16" y="-14" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="${INK}">z</text><text x="24" y="-24" font-family="Baloo 2,sans-serif" font-weight="800" font-size="10" fill="${INK}">z</text>` })(),
-  bij:`<ellipse cx="-4" cy="-9" rx="7" ry="5" fill="#fff" stroke="${INK}" stroke-width="1.6" opacity=".95"/><ellipse cx="5" cy="-10" rx="7" ry="5" fill="#fff" stroke="${INK}" stroke-width="1.6" opacity=".95"/>
-    <ellipse cx="0" cy="0" rx="11" ry="8" fill="#FFD23F" ${L}/><path d="M-3 -7.5v15M3.5 -7.5v15" stroke="${INK}" stroke-width="3"/>
-    <circle cx="10" cy="-1" r="5" fill="${INK}"/><circle cx="11.5" cy="-2.5" r="1.4" fill="#fff"/><path d="M-11 1h-5" stroke="${INK}" stroke-width="2"/>`,
-  vlinder:`<g fill="#C0392B" ${L}><path d="M0 0 C-6 -22 -27 -22 -23 -6 C-21 2 -8 2 0 0Z"/><path d="M0 0 C6 -22 27 -22 23 -6 C21 2 8 2 0 0Z"/></g>
-    <g fill="#8E2A1E" ${L}><path d="M0 2 C-4 17 -18 16 -16 6 C-14 2 -6 2 0 2Z"/><path d="M0 2 C4 17 18 16 16 6 C14 2 6 2 0 2Z"/></g>
-    <circle cx="-14" cy="-10" r="4.5" fill="#2F7BEA" stroke="#FFD23F" stroke-width="2"/><circle cx="14" cy="-10" r="4.5" fill="#2F7BEA" stroke="#FFD23F" stroke-width="2"/>
-    <ellipse cx="0" cy="2" rx="2.6" ry="10" fill="${INK}"/><path d="M-1 -8 q-4 -8 -8 -9M1 -8 q4 -8 8 -9" fill="none" stroke="${INK}" stroke-width="1.6"/>`,
-  kikker:`<path d="M-16 8 q-8 4 -4 11 M16 8 q8 4 4 11" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
-    <ellipse cx="0" cy="5" rx="17" ry="11" fill="#5DBB4A" ${L}/>
-    <circle cx="-8" cy="-6" r="7" fill="#5DBB4A" ${L}/><circle cx="8" cy="-6" r="7" fill="#5DBB4A" ${L}/>
-    <circle cx="-8" cy="-7" r="3.6" fill="#fff"/><circle cx="8" cy="-7" r="3.6" fill="#fff"/><circle cx="-7.5" cy="-6.5" r="1.8" fill="${INK}"/><circle cx="8.5" cy="-6.5" r="1.8" fill="${INK}"/>
-    <path d="M-8 6 q8 6 16 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`,
-  libel:`<g fill="#CDEBF7" stroke="${INK}" stroke-width="1.5" opacity=".9"><ellipse cx="-2" cy="-8" rx="4" ry="13" transform="rotate(-35 -2 -8)"/><ellipse cx="4" cy="-8" rx="4" ry="13" transform="rotate(35 4 -8)"/>
-    <ellipse cx="-2" cy="8" rx="3.5" ry="11" transform="rotate(35 -2 8)"/><ellipse cx="4" cy="8" rx="3.5" ry="11" transform="rotate(-35 4 8)"/></g>
-    <path d="M2 0 H34" stroke="#2F7BEA" stroke-width="4.5" stroke-linecap="round"/><path d="M2 0 H34" stroke="${INK}" stroke-width="1" stroke-dasharray="3 4"/>
-    <circle cx="-4" cy="0" r="5.5" fill="#2F7BEA" ${L}/><circle cx="-7" cy="-2" r="1.6" fill="${INK}"/>`,
-  merel:`<path d="M-13 -1 L-27 -8 L-25 4 Z" fill="#1E1E28" ${L}/>
-    <ellipse cx="0" cy="0" rx="15" ry="11" fill="#1E1E28" ${L}/><circle cx="12" cy="-9" r="8" fill="#1E1E28" ${L}/>
-    <path d="M19 -10 L29 -8 L19 -5 Z" fill="#FFA21F" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>
-    <circle cx="14" cy="-11" r="2.6" fill="#FFA21F"/><circle cx="14.4" cy="-11" r="1.2" fill="#000"/>
-    <path d="M-2 10v6M4 10v6" stroke="#FFA21F" stroke-width="2.2" stroke-linecap="round"/>`,
-  koolmees:`<path d="M-11 2 L-22 -1 L-20 8 Z" fill="#5C7A9C" ${L}/>
-    <ellipse cx="0" cy="2" rx="12" ry="10" fill="#FFE066" ${L}/>
-    <path d="M-12 1 Q-2 -10 9 -3 Q0 3 -12 5Z" fill="#7AA65A" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M4 1 Q5 4.5 3.5 8" fill="none" stroke="#1E1E28" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="9" cy="-8" r="7.5" fill="#1E1E28" ${L}/><ellipse cx="10.5" cy="-7" rx="4.2" ry="3" fill="#fff"/>
-    <circle cx="12" cy="-11" r="1.3" fill="#fff"/><path d="M16 -9 l4 1 -4 1.5z" fill="#1E1E28"/>
-    <path d="M-2 11v5M3 11v5" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
-  lieveheersbeestje:`<circle cx="7" cy="0" r="4" fill="#1E1E28"/><circle cx="0" cy="0" r="7.5" fill="#E32322" stroke="${INK}" stroke-width="1.8"/>
-    <path d="M0 -7.5 v15" stroke="#1E1E28" stroke-width="1.4"/><g fill="#1E1E28"><circle cx="-3.5" cy="-3.2" r="1.7"/><circle cx="3.5" cy="-3.2" r="1.7"/><circle cx="-3.5" cy="3.5" r="1.7"/><circle cx="3.5" cy="3.5" r="1.7"/></g>`,
-  eekhoorn:`<path d="M-8 8 C-32 6 -32 -32 -12 -28 C0 -26 -4 -10 -14 -12 C-4 -2 -2 2 -8 8Z" fill="#C45A1C" ${L}/>
-    <ellipse cx="4" cy="4" rx="10" ry="12" fill="#C45A1C" ${L}/><ellipse cx="7" cy="7" rx="4.5" ry="7" fill="#F3D9A4"/>
-    <path d="M3 -16 l2 -9 4 7 M11 -17 l3 -8 2 8" fill="#C45A1C" ${L}/>
-    <circle cx="9" cy="-10" r="8" fill="#C45A1C" ${L}/><circle cx="12" cy="-11" r="2" fill="${INK}"/><circle cx="17" cy="-8" r="1.7" fill="${INK}"/>`,
-  zwaluw:`<path d="M0 0 C-8 -9 -19 -11 -27 -6 C-18 -4 -9 0 0 3 C9 0 18 -4 27 -6 C19 -11 8 -9 0 0Z" fill="#1F305E" ${L}/>
-    <ellipse cx="0" cy="3" rx="5" ry="8" fill="#fff" ${L}/><circle cx="0" cy="-4" r="4.5" fill="#1F305E" ${L}/><circle cx="0" cy="0" r="2.4" fill="#C0392B"/>
-    <path d="M-2 10 L-7 20 M2 10 L7 20" stroke="#1F305E" stroke-width="2.6" stroke-linecap="round"/>`,
-  roodborst:`<path d="M-11 0 L-21 -3 L-19 6 Z" fill="#7A6A4A" ${L}/>
-    <ellipse cx="0" cy="1" rx="12" ry="11" fill="#9C8058" ${L}/>
-    <path d="M10 -14 C18 -8 16 6 6 10 C0 8 -2 -2 2 -8 Z" fill="#F07A2A" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>
-    <circle cx="8" cy="-8" r="7" fill="#9C8058" ${L}/><path d="M6 -12 C12 -10 14 -4 10 -1 C8 -4 6 -8 6 -12Z" fill="#F07A2A"/>
-    <circle cx="9" cy="-10" r="1.6" fill="${INK}"/><path d="M14 -8 l5 1 -5 1.5z" fill="${INK}"/>
-    <path d="M-2 11v5M3 11v5" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`
+  bij:`<g fill="#EAF6FB" ${LD} stroke-width="1.4" opacity=".92"><ellipse cx="-4" cy="-11" rx="6.5" ry="8" transform="rotate(-20 -4 -11)"/><ellipse cx="5" cy="-12" rx="6.5" ry="8" transform="rotate(18 5 -12)"/></g>
+    <ellipse cx="-1" cy="0" rx="12" ry="9" fill="#FFCF3A" ${LD}/>
+    <path d="M-6 -8.4 q-2.4 8.4 0 16.8 M0 -9 q-2.4 9 0 18" fill="none" stroke="#3A2E2A" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M-13 1 l-5 1" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="11" cy="-1" r="6.5" fill="#3A2E2A" ${LD}/>${OOG(13,-2,1.8)}<path d="M11 3 q2 1.5 4 0" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M10 -7 q-1 -5 -4 -7 M13 -7 q2 -5 6 -6" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`,
+  vlinder:(()=>{ const kant=`<path d="M0 -2 C-4 -25 -31 -27 -27 -9 C-25 1 -10 2 0 -2Z" fill="#F2A83A" ${LD}/>
+      <path d="M0 2 C-2 17 -17 21 -19 11 C-19 4 -8 2 0 2Z" fill="#E8643B" ${LD}/>
+      <circle cx="-17" cy="-12" r="4" fill="#fff" ${LD} stroke-width="1.4"/><circle cx="-17" cy="-12" r="1.6" fill="${INK}"/>
+      <circle cx="-23" cy="-17" r="1.6" fill="${INK}"/><circle cx="-11" cy="10" r="2" fill="#FFE7A3"/>`;
+    return `<g class="vleug">${kant}</g><g transform="scale(-1 1)">${kant}</g>
+    <ellipse cx="0" cy="1" rx="2.8" ry="11" fill="${INK}"/><path d="M-1 -9 q-3 -8 -8 -10 M1 -9 q3 -8 8 -10" fill="none" stroke="${INK}" stroke-width="1.5"/>
+    <circle cx="-9" cy="-19" r="1.7" fill="${INK}"/><circle cx="9" cy="-19" r="1.7" fill="${INK}"/>` })(),
+  kikker:`<path d="M-15 9 q-10 0 -9 7 h9 M15 9 q10 0 9 7 h-9" fill="#5FAE45" ${LD}/>
+    <path d="M-19 12 C-22 -3 -12 -8 0 -8 C12 -8 22 -3 19 12 Z" fill="#6DBB4E" ${LD}/>
+    <ellipse cx="0" cy="8" rx="11" ry="5" fill="#CDEB9E"/>
+    <circle cx="-8" cy="-9" r="6.5" fill="#6DBB4E" ${LD}/><circle cx="8" cy="-9" r="6.5" fill="#6DBB4E" ${LD}/>
+    <circle cx="-8" cy="-9.5" r="3.6" fill="#fff"/><circle cx="8" cy="-9.5" r="3.6" fill="#fff"/>${OOG(-7.5,-9,1.9)}${OOG(8.5,-9,1.9)}
+    <path d="M-9 0 q9 6 18 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>${WANG(-12,2,2.6)}${WANG(12,2,2.6)}
+    <path d="M-7 12 v3 M7 12 v3" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+  libel:`<g fill="#E3F4FA" ${LD} stroke-width="1.3" opacity=".9"><ellipse cx="-1" cy="-9" rx="4" ry="13" transform="rotate(-32 -1 -9)"/><ellipse cx="5" cy="-9" rx="4" ry="13" transform="rotate(32 5 -9)"/>
+    <ellipse cx="-1" cy="9" rx="3.5" ry="11" transform="rotate(32 -1 9)"/><ellipse cx="5" cy="9" rx="3.5" ry="11" transform="rotate(-32 5 9)"/></g>
+    <path d="M2 0 H34" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M2 0 H34" stroke="#3D9BC4" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M10 -2 v4 M17 -2 v4 M24 -2 v4" stroke="#1F6E90" stroke-width="1.2"/>
+    <circle cx="-4" cy="0" r="6" fill="#3D9BC4" ${LD}/>${OOG(-6,-2,1.8)}`,
+  merel:`<path d="M-13 1 L-30 -6 L-27 8 Z" fill="#2B2B33" ${LD}/>
+    <path d="M-16 3 C-15 -9 0 -12 9 -8 C15 -14 25 -11 24 -3 C23 5 11 12 -2 11 C-10 10 -16 9 -16 3Z" fill="#2B2B33" ${LD}/>
+    <path d="M-9 -1 C-3 -7 7 -4 5 4 C0 7 -6 5 -9 -1Z" fill="#41414C" ${LD} stroke-width="1.4"/>
+    <path d="M23 -6 L33 -3.5 L23 -1 Z" fill="#FFA21F" ${LD} stroke-width="1.4"/>
+    <circle cx="16" cy="-6" r="3.4" fill="#FFA21F"/>${OOG(16,-6,1.7)}
+    <path d="M-1 11 v6 M5 10 v6" stroke="#FFA21F" stroke-width="2.2" stroke-linecap="round"/>`,
+  koolmees:`<path d="M-11 3 L-23 0 L-21 9 Z" fill="#6E8FB0" ${LD}/>
+    <path d="M-12 4 C-12 -6 -4 -10 4 -8 C12 -6 14 4 10 10 C4 15 -8 14 -12 4Z" fill="#FFE066" ${LD}/>
+    <path d="M-12 3 C-10 -8 2 -10 6 -4 C2 2 -6 6 -12 7Z" fill="#8DB26A" ${LD} stroke-width="1.6"/>
+    <path d="M-9 1 l5 -2 M-8 4 l5 -2" stroke="#6E8F52" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M5 0 Q6 5 4 11" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="8" cy="-8" r="7.5" fill="#222" ${LD}/><ellipse cx="9.5" cy="-6.5" rx="4.4" ry="3.1" fill="#fff"/>${OOG(11.5,-10.5,1.4)}
+    <path d="M15 -9 l4.5 1 -4.5 1.6z" fill="#222"/><path d="M-2 12v5M3 12v5" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+  lieveheersbeestje:`<circle cx="7" cy="0" r="4.2" fill="#222" ${LD} stroke-width="1.3"/><circle cx="8.5" cy="-1.5" r="1" fill="#fff"/><circle cx="8.5" cy="1.5" r="1" fill="#fff"/>
+    <circle cx="0" cy="0" r="7.5" fill="#E8463A" ${LD} stroke-width="1.7"/>
+    <path d="M0 -7.5 v15" stroke="#222" stroke-width="1.3"/><g fill="#222"><circle cx="-3.6" cy="-3.2" r="1.7"/><circle cx="3.6" cy="-3.2" r="1.7"/><circle cx="-3.6" cy="3.5" r="1.7"/><circle cx="3.6" cy="3.5" r="1.7"/></g>
+    <ellipse cx="-3" cy="-5" rx="2" ry="1" fill="#fff" opacity=".6"/>`,
+  eekhoorn:`<path d="M-6 8 C-30 10 -35 -22 -16 -31 C-3 -35 3 -22 -6 -16 C-14 -11 -12 -2 -6 8Z" fill="#D2691E" ${LD}/>
+    <path d="M-10 2 C-24 0 -27 -18 -16 -25" fill="none" stroke="#E8904A" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="4" cy="4" rx="10" ry="12" fill="#D2691E" ${LD}/><ellipse cx="7" cy="7" rx="4.6" ry="7" fill="#F3D9A4"/>
+    <path d="M3 -15 l1 -10 5 7 M11 -16 l3 -9 2 9" fill="#D2691E" ${LD} stroke-width="1.6"/>
+    <circle cx="9" cy="-10" r="8" fill="#D2691E" ${LD}/>${OOG(12,-11,2)}<circle cx="17" cy="-8" r="1.7" fill="${INK}"/>${WANG(13,-6,2.2)}
+    <ellipse cx="11" cy="2" rx="3" ry="2" fill="#B85A18" ${LD} stroke-width="1.2"/>`,
+  zwaluw:`<path d="M0 0 C-8 -10 -20 -12 -28 -6 C-19 -4 -9 0 0 3 C9 0 19 -4 28 -6 C20 -12 8 -10 0 0Z" fill="#26386E" ${LD}/>
+    <ellipse cx="0" cy="3" rx="5" ry="8" fill="#fff" ${LD} stroke-width="1.6"/><circle cx="0" cy="-4" r="4.6" fill="#26386E" ${LD} stroke-width="1.6"/><circle cx="0" cy="-0.5" r="2.3" fill="#C0392B"/>
+    <path d="M-2 10 L-8 21 M2 10 L8 21" stroke="#26386E" stroke-width="2.6" stroke-linecap="round"/>`,
+  roodborst:`<path d="M-11 0 L-22 -3 L-20 7 Z" fill="#8A7652" ${LD}/>
+    <ellipse cx="0" cy="1" rx="12.5" ry="11.5" fill="#A68B64" ${LD}/>
+    <path d="M10 -14 C19 -8 17 7 6 11 C-1 9 -3 -2 2 -8 Z" fill="#F07A2A" ${LD} stroke-width="1.6"/>
+    <circle cx="8" cy="-8" r="7" fill="#A68B64" ${LD}/><path d="M6 -12 C12 -10 14 -4 10 -1 C8 -4 6 -8 6 -12Z" fill="#F07A2A"/>
+    ${OOG(9,-10,1.7)}<path d="M14 -8 l5 1 -5 1.5z" fill="${INK}"/>
+    <path d="M-2 12v5M3 12v5" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`
 };
 // Eef de egel, groot, voor bovenin
 const EEF=`<g transform="scale(1.05)">${D.egel}</g>`;
