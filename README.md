@@ -62,3 +62,5 @@ python3 bron/zet_clip.py sommen.html "w|plus" nieuw.mp3
 ```
 
 Het bestand krijgt een naam die van de inhoud afhangt, dus telefoons met een oude versie halen het nieuwe fragment vanzelf op. `python3 bron/zet_clip.py --opruimen` verwijdert mp3's die nergens meer gebruikt worden.
+
+Neem je meer zinnen in één keer op, knip dan op de stilte in het geluid zelf. De woordtijden die ElevenLabs meelevert beginnen tot een halve seconde te laat; wie daarop knipt, verliest het eerste woord ("Een rups" werd zo "rups").
