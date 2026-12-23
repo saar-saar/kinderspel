@@ -74,7 +74,7 @@ function slot(){
 /* ---------- elke seconde kijken ---------- */
 function werkBij(){
   var r=rest();
-  [].forEach.call(document.querySelectorAll("[data-ouders-rest]"),function(e){ e.textContent=r!==null&&r>0?" \u00B7 nog "+minuten(r)+" min":""; });
+  [].forEach.call(document.querySelectorAll("[data-ouders-rest]"),function(e){ e.textContent=r!==null&&r>0?"nog "+minuten(r)+" min":""; });
   if(r===null) { if(laag&&laag.dataset.slot) sluit(); return; }
   if(r<=0){
     // de spellen zelf stoppen door terug te gaan naar het startscherm; daar staat het slot

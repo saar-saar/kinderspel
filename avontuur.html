@@ -114,7 +114,10 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,14vw,76px);li
 .toneel .top{position:relative;max-width:680px;margin:0 auto;padding:12px 14px 0;pointer-events:none}
 .toneel .top>*{pointer-events:auto}
 #gastheer{position:absolute;left:var(--zij);bottom:6px;width:var(--bew);height:var(--bew);transform-origin:50% 100%;cursor:pointer}
+#gastheer.praat{animation:praat .5s ease-in-out infinite}
 #gastheer.blij{animation:jump .7s}#gastheer.sip{animation:shake .4s}
+#gastheer.praat.blij{animation:jump .7s,praat .5s .7s ease-in-out infinite}#gastheer.praat.sip{animation:shake .4s,praat .5s .4s ease-in-out infinite}
+@keyframes praat{50%{transform:scale(1.05,.94)}}
 .wolk{position:absolute;left:var(--zij);right:var(--zij);bottom:calc(var(--bew) + 20px);background:var(--paper);border:4px solid var(--ink);border-radius:20px;padding:8px 14px;font-size:18px;line-height:1.3;min-height:64px;display:flex;align-items:center}
 .wolk:before,.wolk:after{content:"";position:absolute;left:calc(var(--bew)*.5);top:100%;border:solid transparent;border-width:16px 12px 0;border-top-color:var(--ink)}
 .wolk:after{margin:-6px 0 0 0;border-top-color:var(--paper)}
@@ -235,7 +238,7 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
 <script src="spelers.js"></script>
 
 <main class="screen on" id="menu">
-  <div><button class="small" id="home" style="white-space:nowrap"><svg viewBox="0 0 22 20" aria-hidden="true" style="display:inline-block;width:1.45em;height:1.32em;margin-right:.35em;vertical-align:-.28em"><path d="M5 10v8h12v-8l-6-5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 10.5L11 2.5l9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v-5.5h4V19z" fill="#FFF8E1"/></svg>Naar start</button></div>
+  <div><button class="small" id="home" style="white-space:nowrap"><svg viewBox="0 0 24 22" aria-hidden="true" style="display:inline-block;width:1.75em;height:1.6em;margin:-.2em .3em -.1em -.15em;vertical-align:-.4em"><path d="M4.7 8.2V3h3.2v3" fill="#E98A5B" stroke="#2B1B5A" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.5 10v10.6h15V10" fill="#FFDF9E" stroke="#2B1B5A" stroke-width="1.8" stroke-linejoin="round"/><path d="M1.6 11.6L12 2l10.4 9.6z" fill="#F2542D" stroke="#2B1B5A" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.6 20.6v-4.2a2.4 2.4 0 0 1 4.8 0v4.2z" fill="#12A886" stroke="#2B1B5A" stroke-width="1.5" stroke-linejoin="round"/></svg>Naar start</button></div>
   <h1>Monster&shy;land</h1>
   <p class="sub">Alle lampjes in Monsterland zijn uit. In elk huisje woont iemand met een raadsel. Los je het op, dan gaat het lampje weer aan!</p>
   <div class="niv" id="niv"><button data-n="0">🐣 Beginner</button><button data-n="1">🦉 Gevorderd</button></div>
@@ -309,14 +312,6 @@ const CLIPS = {"intro":"avontuur/b1e10c80d0",
 "p4|open":"avontuur/773dc89934",
 "p5|open":"avontuur/96a3e3a916",
 "p6|open":"avontuur/2d6ce7e1c1",
-"goed1":"avontuur/8f3b56f54f",
-"goed2":"avontuur/ba0cf602b3",
-"goed3":"avontuur/da0d45d3e9",
-"fout1":"avontuur/19572cf4a8",
-"fout2":"avontuur/0c9899b54c",
-"licht":"avontuur/8ab42d6294",
-"al":"avontuur/1d42160770",
-"help":"avontuur/04495d146b",
 "helpkaart":"avontuur/d86bb68b04",
 "alles":"avontuur/86ebc36cdf",
 "einde":"avontuur/f62ac2d477",
@@ -326,7 +321,6 @@ const CLIPS = {"intro":"avontuur/b1e10c80d0",
 "u|schaduw":"avontuur/b9d0a115ca",
 "u|wie":"avontuur/35b2daa9bd",
 "u|zing":"avontuur/5fd0183c40",
-"zing|jij":"avontuur/61c9bb6db3",
 "u|doolhof":"avontuur/ccf5d3c40a",
 "u|doolhof2":"avontuur/955afbbc7b",
 "sleutel":"avontuur/458afb2c57",
@@ -365,34 +359,34 @@ const CLIPS = {"intro":"avontuur/b1e10c80d0",
 "t|geen|ballon":"avontuur/647a931456",
 "t|wel|bloem":"avontuur/3f2cbad66f",
 "t|geen|bloem":"avontuur/31a94e7d44",
-"h|0":"avontuur/e382bcadbd",
-"h|1":"avontuur/fe652bf659",
-"h|2":"avontuur/48e06d6e16",
-"h|3":"avontuur/1037cc6d76",
-"h|4":"avontuur/f89716b899",
-"h|5":"avontuur/411b3590b5",
-"h|6":"avontuur/e8ace2a1b9",
-"h|7":"avontuur/aacab48629",
-"h|8":"avontuur/adc9f46472",
-"h|9":"avontuur/37d37827dc",
-"h|10":"avontuur/07a69d040a",
-"h|11":"avontuur/1e0af49f63",
-"h|12":"avontuur/e8589f5869",
-"h|13":"avontuur/868d4b72f7",
-"h|14":"avontuur/aa4ab93e0b",
-"h|15":"avontuur/3d751fc122",
-"h|16":"avontuur/5e040e2148",
-"h|17":"avontuur/8ebba5b877",
-"h|18":"avontuur/810e0776cc",
-"h|19":"avontuur/34481d9c69",
-"h|20":"avontuur/1e463436dd",
-"h|21":"avontuur/1e6bfa5867",
-"h|22":"avontuur/d0ac75c2da",
-"h|23":"avontuur/8600e3454e",
-"h|24":"avontuur/a731afbf17",
-"h|25":"avontuur/1a65df8b82",
-"h|26":"avontuur/cdf64048ed",
-"h|27":"avontuur/0fc53268b2",
+"h|0":"avontuur/b8cb77494a",
+"h|1":"avontuur/934d4bdc3f",
+"h|2":"avontuur/60fe425245",
+"h|3":"avontuur/7236b451e5",
+"h|4":"avontuur/4b3dbf892f",
+"h|5":"avontuur/67c3cce510",
+"h|6":"avontuur/a21070f253",
+"h|7":"avontuur/3a53fd7619",
+"h|8":"avontuur/2c6e491c34",
+"h|9":"avontuur/7015466521",
+"h|10":"avontuur/2a55ea12e7",
+"h|11":"avontuur/59cbe6f175",
+"h|12":"avontuur/b20f3180dd",
+"h|13":"avontuur/2b51ebc5e1",
+"h|14":"avontuur/039dd26503",
+"h|15":"avontuur/aeb4002e65",
+"h|16":"avontuur/8ca1e4b94e",
+"h|17":"avontuur/526b4446e5",
+"h|18":"avontuur/b1076328a5",
+"h|19":"avontuur/1dc2b09b5b",
+"h|20":"avontuur/0f1bf75b55",
+"h|21":"avontuur/4180420f19",
+"h|22":"avontuur/c4f5762dc8",
+"h|23":"avontuur/ab4243ccf0",
+"h|24":"avontuur/446f367294",
+"h|25":"avontuur/6963b1e6ad",
+"h|26":"avontuur/86908bd764",
+"h|27":"avontuur/da31403e65",
 "v|0":"avontuur/4c69fa7e40",
 "v|1":"avontuur/c61ef3205d",
 "v|2":"avontuur/8449bfce9c",
@@ -495,7 +489,73 @@ const CLIPS = {"intro":"avontuur/b1e10c80d0",
 "n|9":"avontuur/4ecc729680",
 "n|10":"avontuur/77b04944d0",
 "n|11":"avontuur/acf30c427b",
-"n|13":"avontuur/2b5fb93475"};
+"n|13":"avontuur/2b5fb93475",
+"w|monster|goed1":"avontuur/898cfc037b",
+"w|kabouter|goed1":"avontuur/cbf7724ec1",
+"w|eenhoorn|goed1":"avontuur/18c56aa520",
+"w|heks|goed1":"avontuur/7e1de9692b",
+"w|tovenaar|goed1":"avontuur/2d46f8babf",
+"w|draak|goed1":"avontuur/3da09ced89",
+"w|octopus|goed1":"avontuur/9c6707e4ea",
+"w|zeemeermin|goed1":"avontuur/870b0acd88",
+"w|monster|goed2":"avontuur/6d5c537fcf",
+"w|kabouter|goed2":"avontuur/5c6df7b751",
+"w|eenhoorn|goed2":"avontuur/f78a0ccf8b",
+"w|heks|goed2":"avontuur/fd0f2261e9",
+"w|tovenaar|goed2":"avontuur/5439be95e0",
+"w|draak|goed2":"avontuur/de243aa0b7",
+"w|octopus|goed2":"avontuur/30d53d52aa",
+"w|zeemeermin|goed2":"avontuur/c773c2a9f7",
+"w|monster|goed3":"avontuur/61bcd1470b",
+"w|kabouter|goed3":"avontuur/edaaf32675",
+"w|eenhoorn|goed3":"avontuur/91609de461",
+"w|heks|goed3":"avontuur/57d1a8dd59",
+"w|tovenaar|goed3":"avontuur/942c3c3b23",
+"w|draak|goed3":"avontuur/d5954231fa",
+"w|octopus|goed3":"avontuur/12f74dab55",
+"w|zeemeermin|goed3":"avontuur/e7c19c58d6",
+"w|monster|fout1":"avontuur/b3a3b25634",
+"w|kabouter|fout1":"avontuur/5ac4c1df5b",
+"w|eenhoorn|fout1":"avontuur/3ca383a833",
+"w|heks|fout1":"avontuur/88e013e629",
+"w|tovenaar|fout1":"avontuur/317a05f8d6",
+"w|draak|fout1":"avontuur/849f1c5f72",
+"w|octopus|fout1":"avontuur/bf630693eb",
+"w|zeemeermin|fout1":"avontuur/9d6181eb7c",
+"w|monster|fout2":"avontuur/a9687fb570",
+"w|kabouter|fout2":"avontuur/180154f383",
+"w|eenhoorn|fout2":"avontuur/af57703c58",
+"w|heks|fout2":"avontuur/9ad63d18c1",
+"w|tovenaar|fout2":"avontuur/51f4c1af53",
+"w|draak|fout2":"avontuur/700bbc6bb9",
+"w|octopus|fout2":"avontuur/733e047f11",
+"w|zeemeermin|fout2":"avontuur/86c0bc430c",
+"w|monster|licht":"avontuur/a1351627c1",
+"w|kabouter|licht":"avontuur/bcd6a6d25d",
+"w|eenhoorn|licht":"avontuur/32b5131586",
+"w|heks|licht":"avontuur/ecccc3631f",
+"w|tovenaar|licht":"avontuur/74f78d602f",
+"w|draak|licht":"avontuur/cc74098b5e",
+"w|octopus|licht":"avontuur/a8b56b2876",
+"w|zeemeermin|licht":"avontuur/c79c231c12",
+"w|monster|al":"avontuur/aa7a3f6d84",
+"w|kabouter|al":"avontuur/f1162ec660",
+"w|eenhoorn|al":"avontuur/bf776b76cd",
+"w|heks|al":"avontuur/91af46249e",
+"w|tovenaar|al":"avontuur/8397604467",
+"w|draak|al":"avontuur/db77b4decf",
+"w|octopus|al":"avontuur/8efe4a30b3",
+"w|zeemeermin|al":"avontuur/c0adbe37ed",
+"w|monster|help":"avontuur/c015190bba",
+"w|kabouter|help":"avontuur/348218cf81",
+"w|eenhoorn|help":"avontuur/2162af5912",
+"w|heks|help":"avontuur/a275ad35ab",
+"w|tovenaar|help":"avontuur/e266d0d68c",
+"w|draak|help":"avontuur/df3b25ea48",
+"w|octopus|help":"avontuur/011063ae7d",
+"w|zeemeermin|help":"avontuur/61ad876125",
+"w|kabouter|zing|jij":"avontuur/96961aaf1c",
+"w|heks|zing|jij":"avontuur/a83ffe3c24"};
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
@@ -529,7 +589,7 @@ function zeg(keys,cb,bij){ // bij(k) krijgt elke zin op het moment dat die begin
     later(verder,2500+TEKST[k].length*130) };  // sommige toestellen melden het einde niet
   volg();
 }
-function stil(){ zegId++; try{speler.onended=null; speler.pause()}catch(e){} try{ if(speechSynthesis.speaking||speechSynthesis.pending) speechSynthesis.cancel() }catch(e){} }
+function stil(){ zegId++; $("gastheer").classList.remove("praat"); try{speler.onended=null; speler.pause()}catch(e){} try{ if(speechSynthesis.speaking||speechSynthesis.pending) speechSynthesis.cancel() }catch(e){} }
 const praatNu=()=>{ try{ return !speler.paused&&!speler.ended||speechSynthesis.speaking }catch(e){ return false } };
 function audio(){ if(muted) return null; try{ if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==="suspended") ctx.resume(); return ctx }catch(e){return null} }
 function voice(c,{type="sine",f,dur,vol=.3,at=0,lp=0,trem=0,vib=0}){
@@ -1030,6 +1090,10 @@ const GEDAG={
   zeemeermin:["Joehoe! Kom je zwemmen?", "Dag, landmonster!", "Spetter spetter spat!"]
 };
 Object.keys(GEDAG).forEach(s=>GEDAG[s].forEach((t,i)=>TEKST[`g|${s}|${i}`]=t));
+// in het huisje praat de bewoner met dezelfde stem als buiten: de begroeting (h|...) en deze zinnen, die elk soort wezen zelf zegt.
+// Alles wat je nodig hebt om het raadsel op te lossen (opdracht, raadsel, tips, hoger of lager) leest de gewone stem voor: die versta je het best
+const ZELF=["goed1","goed2","goed3","fout1","fout2","licht","al","help","zing|jij"];
+Object.keys(GEDAG).forEach(s=>ZELF.forEach(k=>TEKST[`w|${s}|${k}`]=TEKST[k]));
 
 /* ================= RAADSELS ================= */
 // losse plaatjes voor dingen waar geen goede emoji van is
@@ -1439,7 +1503,9 @@ const el=(tag,cls,html)=>{ const e=document.createElement(tag); if(cls) e.classN
 const knop=(cls,html,fn)=>{ const b=el("button",cls,html); b.type="button"; b.addEventListener("click",()=>fn(b)); return b };
 const herstart=(e,cls)=>{ e.classList.remove(cls); void e.getBoundingClientRect(); e.classList.add(cls) };
 const zegTekst=k=>{ $("tekst").innerHTML="<b>"+TEKST[k]+"</b>" };
-function praat(keys,cb){ zeg(keys,cb,zegTekst) }
+const eigenStem=k=>{ const w=R?`w|${R.h.wie}|${k}`:""; return CLIPS[w]?w:k };
+// de bewoner beweegt mee zolang die zelf praat, zodat je ziet wie er iets zegt
+function praat(keys,cb){ zeg([].concat(keys).map(eigenStem),()=>{ $("gastheer").classList.remove("praat"); if(cb) cb() },k=>{ zegTekst(k); $("gastheer").classList.toggle("praat",/^[hw]\|/.test(k)) }) }
 function gast(hoe){ const g=$("gastheer"); g.classList.remove("blij","sip"); herstart(g,hoe) }
 function juich(){ playFrom(GOOD); gast("blij") }
 function mis(tekst,cb){ playFrom(BAD); gast("sip"); praat(tekst||pick(["fout1","fout2"]),cb) }
@@ -1505,7 +1571,7 @@ const RAADSEL={
     const d=el("div","zang"), b=K.map((k,i)=>{ const x=knop("noot",svg(`<path d="M38 92q-4-20 2-34h20q6 14 2 34z" fill="#FFF1D6" ${L5}/><path d="M8 60Q12 12 50 10q38 2 42 50q-42 12-84 0z" fill="${k}" ${L5}/><g fill="#fff"><circle cx="34" cy="32" r="6"/><circle cx="60" cy="26" r="5"/><circle cx="70" cy="46" r="6"/></g>${stip(44,72)}${stip(56,72)}<path d="M45 80q5 5 10 0" fill="none" ${L3}/>`),()=>druk(i)); x.setAttribute("aria-label",["rood","geel","groen","blauw"][i]+"e paddenstoel"); d.appendChild(x); return x });
     vak.appendChild(d); const st=el("div","inpot"); vak.appendChild(st);
     const licht=(i,ms)=>{ b[i].classList.add("aan"); toon(NOOT[i],ms/1000); later(()=>b[i].classList.remove("aan"),ms) }, dit=R;
-    function voor(){ if(R!==dit||R.klaar) return; open=false; bij=0; st.textContent="Luister"; const t=lv>=3?430:lv===2?520:640; rij.forEach((n,i)=>later(()=>{ if(R===dit) licht(n,t*.7) },500+i*t)); later(()=>{ if(R!==dit) return; open=true; st.textContent="Nu jij!"; if(rij.length===2) zeg("zing|jij") },600+rij.length*t) }
+    function voor(){ if(R!==dit||R.klaar) return; open=false; bij=0; st.textContent="Luister"; const t=lv>=3?430:lv===2?520:640; rij.forEach((n,i)=>later(()=>{ if(R===dit) licht(n,t*.7) },500+i*t)); later(()=>{ if(R!==dit) return; open=true; st.textContent="Nu jij!"; if(rij.length===2) zeg(eigenStem("zing|jij")) },600+rij.length*t) }
     function druk(i){ if(!open||R.klaar) return; licht(i,260);
       if(i!==rij[bij]){ open=false; later(()=>mis("fout2",()=>voor()),350); return }
       if(++bij<rij.length) return; open=false;
