@@ -2,7 +2,7 @@
    De eerste keer (met internet) wordt alles opgehaald. Met internet krijg je altijd de nieuwste pagina's; zonder internet de bewaarde.
    Verhoog VERSIE als er bestanden bijkomen of weggaan.
    Geluid (audio/) staat in een eigen geheugen en wordt per spel opgehaald zodra het spel opent. */
-const VERSIE="spel-v46";
+const VERSIE="spel-v47";
 const BESTANDEN=["./","index.html","kleurplaat.html","klok.html","koken.html","lezen.html","natuur.html","ruimte.html","gevoel.html","sommen.html","vogels.html",
   "spelers.js","ouders.js","voortgang.js","clips-nl.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 
