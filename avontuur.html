@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
 <main class="screen" id="huis">
   <div class="toneel" id="toneel"><svg id="kamer" aria-hidden="true"></svg>
     <div class="top">
-      <button class="small" id="hTerug">Naar buiten</button>
+      <button class="small" id="hTerug">Terug</button>
       <button class="small helpbtn" id="hHelp">Help mij!</button>
       <button class="small mute" aria-pressed="false">Geluid aan</button>
     </div>
@@ -393,7 +393,7 @@ const CLIPS = {"intro":"avontuur/b1e10c80d0",
 "v|3":"avontuur/546f264865",
 "v|4":"avontuur/0424c56119",
 "v|5":"avontuur/13e4252db9",
-"v|6":"avontuur/befa30d5b7",
+"v|6":"avontuur/33f9916799",
 "v|7":"avontuur/f9667b4854",
 "v|8":"avontuur/a6a51dda03",
 "v|9":"avontuur/3d2aad8ea2",
@@ -442,7 +442,54 @@ const CLIPS = {"intro":"avontuur/b1e10c80d0",
 "q|4|8":"avontuur/e07e9ffdef",
 "q|4|9":"avontuur/14c0f53f42",
 "pijltjes":"avontuur/d2f9650c5d",
-"deur":"avontuur/25880372fe"};
+"deur":"avontuur/25880372fe",
+"g|heks|1":"avontuur/4c2c246433",
+"g|kabouter|2":"avontuur/bc905feb2f",
+"g|monster|0":"avontuur/744e5384d2",
+"g|monster|1":"avontuur/f7150182c9",
+"g|monster|2":"avontuur/cc6b7344c0",
+"g|monster|3":"avontuur/e7d7f1920a",
+"g|monster|4":"avontuur/33b0782256",
+"g|monster|5":"avontuur/2adc797ec0",
+"g|monster|6":"avontuur/1563db69ce",
+"g|monster|7":"avontuur/0d085813c4",
+"g|monster|8":"avontuur/c770cc4ac1",
+"g|monster|9":"avontuur/1d2ca96cb7",
+"g|octopus|0":"avontuur/0454c7fef4",
+"g|octopus|1":"avontuur/c893c0effd",
+"g|octopus|2":"avontuur/e7fd59cda8",
+"g|kabouter|0":"avontuur/d98f646d74",
+"g|kabouter|1":"avontuur/9f96026198",
+"g|kabouter|3":"avontuur/5babbb01ea",
+"g|eenhoorn|0":"avontuur/8505e4da87",
+"g|eenhoorn|1":"avontuur/4e14247137",
+"g|eenhoorn|2":"avontuur/3e5f639575",
+"g|eenhoorn|3":"avontuur/2a39aa51cf",
+"g|zeemeermin|0":"avontuur/9a1ca92514",
+"g|zeemeermin|1":"avontuur/374e4aed5e",
+"g|zeemeermin|2":"avontuur/df840ff120",
+"g|heks|0":"avontuur/ed045af9da",
+"g|heks|2":"avontuur/bb86cbb994",
+"g|heks|3":"avontuur/a0098bab3c",
+"g|tovenaar|0":"avontuur/3cb0a9a0e8",
+"g|tovenaar|1":"avontuur/7bb77edeb8",
+"g|tovenaar|2":"avontuur/0f77ec99b9",
+"g|tovenaar|3":"avontuur/093cc7833b",
+"g|draak|0":"avontuur/e736a246ca",
+"g|draak|1":"avontuur/e997dfe956",
+"g|draak|2":"avontuur/269398e013",
+"g|draak|3":"avontuur/e42bccca62",
+"n|1":"avontuur/06569fcdd7",
+"n|2":"avontuur/b85c0be30d",
+"n|3":"avontuur/42ef75d0c8",
+"n|5":"avontuur/3303ddc8dd",
+"n|6":"avontuur/e90cba90ad",
+"n|7":"avontuur/be43f4b6a3",
+"n|8":"avontuur/c11e6c9b44",
+"n|9":"avontuur/4ecc729680",
+"n|10":"avontuur/77b04944d0",
+"n|11":"avontuur/acf30c427b",
+"n|13":"avontuur/2b5fb93475"};
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
@@ -876,20 +923,21 @@ const HALLO=[
   "Zo zo. Jij bent ver gekomen. Ik ben Goudvuur, de grote draak. Drie raadsels nog, dan gaat mijn lampje weer aan."
 ];
 // wat er bijzonder is aan een plek. x,y is de plek zelf, je staat eronder.
+// zelf: de tekst noemt de naam al. Bij de andere zegt de stem eerst de naam
 const VONDSTEN=[
-  {x:15,y:37,svg:"put",   naam:"De wensput",       t:"Een wensput! Doe je ogen dicht en doe een wens. Niet hardop zeggen."},
+  {x:15,y:37,svg:"put",   naam:"De wensput",       zelf:1,t:"Een wensput! Doe je ogen dicht en doe een wens. Niet hardop zeggen."},
   {x:5, y:43,svg:"schrik",naam:"De vogelverschrikker",t:"De vogels zijn helemaal niet bang voor hem. Ze vinden hem juist gezellig."},
   {x:10,y:25,svg:"kring", naam:"De kabouterkring", t:"Een kring van paddenstoelen. Bij volle maan dansen de kabouters hier."},
   {x:21,y:24,svg:"uil",   naam:"De holle boom",    t:"In deze boom woont een uil. Sst, hij slaapt. Uilen zijn 's nachts wakker."},
-  {x:44,y:41,svg:"boog",  naam:"De regenboog",     t:"Hier begint de regenboog! De eenhoorns gebruiken hem als glijbaan."},
+  {x:44,y:41,svg:"boog",  naam:"De regenboog",     zelf:1,t:"Hier begint de regenboog! De eenhoorns gebruiken hem als glijbaan."},
   {x:28,y:42,svg:"kikker",naam:"De kikkerkoning",  t:"Kwak! Deze kikker zegt dat hij een prins is. Niemand gelooft hem."},
-  {x:66,y:44,svg:"schip", naam:"Het oude schip",   t:"Een schip van piraten. De schatkist is leeg. Er ligt alleen nog een oude sok in."},
+  {x:66,y:44,svg:"schip", naam:"Het oude schip",   t:"Hier voeren vroeger piraten mee. De schatkist is leeg. Er ligt alleen nog een oude sok in."},
   {x:60,y:50,svg:"fles",  naam:"De flessenpost",   t:"In de fles zit een briefje. Er staat op: groetjes van de overkant!"},
   {x:37,y:25,svg:"ketel", naam:"De heksenketel",   t:"De soep borrelt en pruttelt. Het ruikt naar stinksokken. Bah!"},
   {x:27,y:24,svg:"praatboom",naam:"De pratende boom",t:"Hallo daar beneden, zegt de boom. Kietel mij niet, want dan vallen mijn blaadjes."},
   {x:60,y:28,svg:"stenen",naam:"De tovercirkel",   t:"Deze stenen zijn heel oud. Als de zon ondergaat, gaat de ster gloeien."},
   {x:66,y:27,svg:"grot",  naam:"De echogrot",      t:"Roep maar eens heel hard hallo. Hoor je wat er terugkomt?"},
-  {x:40,y:8, svg:"ei",    naam:"Het drakenei",     t:"Een drakenei! Het beweegt. Er zit vast een klein draakje in."},
+  {x:40,y:8, svg:"ei",    naam:"Het drakenei",     zelf:1,t:"Een drakenei! Het beweegt. Er zit vast een klein draakje in."},
   {x:63,y:12,svg:"sneeuw",naam:"Het sneeuwmonster",t:"Dit monster is dol op kou. Hij wil je graag een knuffel geven. Brrr!"}
 ];
 VONDSTEN.forEach((v,i)=>v.id=i);
@@ -963,7 +1011,19 @@ const TEKST={
   "t|wel|ballon":"Mijn vriend heeft een ballon.","t|geen|ballon":"Mijn vriend heeft geen ballon.","t|wel|bloem":"Mijn vriend heeft een bloem.","t|geen|bloem":"Mijn vriend heeft geen bloem."
 };
 HALLO.forEach((t,i)=>TEKST["h|"+i]=t);
-VONDSTEN.forEach((v,i)=>TEKST["v|"+i]=v.t);
+VONDSTEN.forEach((v,i)=>{ TEKST["v|"+i]=v.t; if(!v.zelf) TEKST["n|"+i]=v.naam+"!" });
+// wat zeggen de bewoners buiten als je ze tegenkomt? De eerste zin is de eerste begroeting
+const GEDAG={
+  monster:["Hoi!", "Hallo hallo!", "Joehoe! Hier ben ik!", "Kietel kietel!", "Boe! Grapje!", "Blubberdeblubber!", "Ik heb een sok opgegeten.", "Geef me de vijf!", "Ik heb wiebelbillen!", "Oeps, dat was een scheetje."],
+  kabouter:["Hoi, reus!", "Pas op mijn paddenstoel!", "Dag dag, wandelaar!", "Waar is mijn muts? O, op mijn hoofd!"],
+  eenhoorn:["Hihi, hallo!", "Ik poep glitters!", "Wil je een glitterkus?", "Huppel je mee?"],
+  heks:["Hihihi! Dag, schatje!", "Lust jij kikkersoep?", "Hokus pokus, hoi!", "Oeps, dat was mijn bezem."],
+  tovenaar:["Abracadabra, hallo!", "Simsalabim! Huh, er gebeurt niks.", "Dag, kleine vriend!", "Mijn baard kriebelt!"],
+  draak:["Grrr! O, hoi!", "Hatsjoe! Sorry, een beetje vuur.", "Heb jij een pannenkoek voor mij?", "Ik ben heel gevaarlijk. Grapje!"],
+  octopus:["Blub blub, hoi!", "Ik zwaai met acht armen!", "Wil je een natte knuffel?"],
+  zeemeermin:["Joehoe! Kom je zwemmen?", "Dag, landmonster!", "Spetter spetter spat!"]
+};
+Object.keys(GEDAG).forEach(s=>GEDAG[s].forEach((t,i)=>TEKST[`g|${s}|${i}`]=t));
 
 /* ================= RAADSELS ================= */
 // losse plaatjes voor dingen waar geen goede emoji van is
@@ -1129,10 +1189,11 @@ const START=[13,47];
   }
   DINGEN.push({s:"slang",x:49.5,y:50.5,b:2.4,drijft:1},{s:"slang",x:5,y:12.5,b:2.4,drijft:1},{s:"slang",x:70,y:22.5,b:2.2,drijft:1});
   // wie loopt er buiten?
-  const dw=(r,soort,kleur,n,o)=>{ for(let k=0;k<n;k++){ let x,y,t=0; do{ x=rnd(1,W-2); y=rnd(1,H-2) }while(t++<4000&&!(streek[idx(x,y)]===r&&grond[idx(x,y)]===GRAS&&!vast[idx(x,y)]&&!HUISJES.some(h=>h.deur[0]===x&&h.deur[1]===y)&&!DWALERS.some(d=>Math.hypot(d.hx-x,d.hy-y)<6)));
+  const bijPad=(x,y)=>{ for(let a=-2;a<=2;a++) for(let b=-2;b<=2;b++) if(binnen(x+a,y+b)&&pad[idx(x+a,y+b)]) return true; return false };
+  const dw=(r,soort,kleur,n,o)=>{ for(let k=0;k<n;k++){ let x,y,t=0; do{ x=rnd(1,W-2); y=rnd(1,H-2) }while(t++<4000&&!(streek[idx(x,y)]===r&&grond[idx(x,y)]===GRAS&&!vast[idx(x,y)]&&!HUISJES.some(h=>h.deur[0]===x&&h.deur[1]===y)&&!DWALERS.some(d=>Math.hypot(d.hx-x,d.hy-y)<6)&&(k%4===3||bijPad(x,y))));
     DWALERS.push(Object.assign({soort,s:`w_${soort}_${kleur[k%kleur.length]}`,hx:x,hy:y,x:x+.5,y:y+.5,doel:null,wacht:rnd(5,40)/10,kant:1,hup:-1e9},o||{})) } };
-  dw(0,"monster",["roze","groen","blauw"],3); dw(1,"kabouter",["rood","blauw","groen","geel"],4); dw(2,"eenhoorn",["roze","blauw","paars","mint"],4);
-  dw(4,"heks",["paars","groen","rood"],3,{vliegt:1}); dw(5,"tovenaar",["blauw","paars","rood"],3); dw(6,"draak",["groen","blauw","oranje"],3);
+  dw(0,"monster",["roze","groen","blauw","geel"],5); dw(1,"kabouter",["rood","blauw","groen","geel"],5); dw(2,"eenhoorn",["roze","blauw","paars","mint"],4);
+  dw(4,"heks",["paars","groen","rood"],4,{vliegt:1}); dw(5,"tovenaar",["blauw","paars","rood"],4); dw(6,"draak",["groen","blauw","oranje"],4);
   [["zeemeermin","paars",54.2,53.4],["octopus","oranje",70.2,45.6],["zeemeermin","rood",49.4,42.2]].forEach(([soort,k,x,y])=>DWALERS.push({soort,s:`w_${soort}_${k}`,hx:x,hy:y,x,y,zwemt:1,wacht:1e9,kant:1,hup:-1e9}));
 })();
 
@@ -1283,8 +1344,15 @@ function stap(){
   if(!botst){ botst=true; play("plof") } bijPoort(); return false }
 
 /* tikken op de kaart: bewoners reageren; tik je ergens anders, dan wijst het spel naar de pijltjes */
-const GROET={monster:"boing",kabouter:"twinkel",eenhoorn:"tover",heks:"scheet",tovenaar:"tover",draak:"brul",octopus:"plop",zeemeermin:"golf"};
-function groet(d){ d.hup=performance.now(); play(GROET[d.soort]) }
+const GROET={monster:"boing",kabouter:"twinkel",eenhoorn:"tover",heks:"giechel",tovenaar:"tover",draak:"brul",octopus:"plop",zeemeermin:"golf"};
+const SCHEET=/scheetje|bezem/, zakken={}; let praatje=null, groetId=-1;
+// een bewoner zegt gedag. Is de verteller net bezig, dan springt hij alleen even op
+function groet(d){ const nu=performance.now(); d.hup=nu; d.bij=true; if(Math.abs(ik.x-d.x)>.05) d.kant=ik.x>d.x?1:-1; if(!d.zwemt){ d.doel=null; d.wacht=3 }
+  if(praatNu()&&groetId!==zegId){ play(GROET[d.soort]); return }
+  const l=GEDAG[d.soort]; if(!zakken[d.soort]) zakken[d.soort]=[...shuffle(l.map((_,i)=>i).slice(1)),0]; else if(!zakken[d.soort].length){ const z=shuffle(l.map((_,i)=>i)); if(l[z[z.length-1]]===(praatje&&praatje.t)) z.reverse(); zakken[d.soort]=z }
+  const i=zakken[d.soort].pop(), k=`g|${d.soort}|${i}`, sch=SCHEET.test(l[i]), wacht=sch?650:d.soort==="monster"?160:260; praatje={d,t:l[i],van:nu+wacht,tot:nu+wacht+1700+l[i].length*50};
+  stil(); groetId=zegId; play(sch?"scheet":GROET[d.soort]); const id=zegId; later(()=>{ if(id===zegId){ zeg(k); groetId=zegId } },wacht) }
+const nabij=nu=>DWALERS.find(d=>{ const a=Math.hypot(d.x-ik.x,d.y-ik.y); if(d.bij){ if(a>4.5&&nu-d.hup>9000) d.bij=false; return false } return a<(d.zwemt?3.8:1.8) });
 doek.addEventListener("pointerdown",e=>{ if(camDoel) return; audio(); const r=doek.getBoundingClientRect(), wx=(e.clientX-r.left)/T+cam.x, wy=(e.clientY-r.top)/T+cam.y, raakt=(x,y,b,h)=>Math.abs(wx-x)<b/2&&wy<y+.1&&wy>y-h;
   const d=DWALERS.filter(d=>raakt(d.x,d.y+.4,1.1,1.2)).sort((a,b)=>b.y-a.y)[0]; if(d){ groet(d); return }
   const h=!vliegt&&deurVan(...celIk()); if(h&&raakt(h.x+.5,h.y+1,h.b,h.b*1.05)){ losLaten(); naarBinnen(h); return }
@@ -1301,8 +1369,9 @@ function beweeg(dt,nu){
     const w=vliegt?0:Math.floor((ik.stap+=dt*4.8)/.85); if(!vliegt&&w!==ik.pas){ ik.pas=w; play(opWater()?"golf":"stap") }
     if(!sporen.length||Math.hypot(sporen[0][0]-ik.x,sporen[0][1]-ik.y)>.12){ sporen.unshift([ik.x,ik.y]); if(sporen.length>60) sporen.pop() }
     if(hulpspoor){ let n=-1; hulpspoor.forEach(([x,y],i)=>{ if(Math.hypot(x-ik.x,y-ik.y)<.75) n=i }); if(n>=0) hulpspoor=hulpspoor.slice(n+1); if(!hulpspoor.length) hulpspoor=null }
-    if(!vliegt) DWALERS.forEach(d=>{ if(nu-d.hup>4000&&Math.hypot(d.x-ik.x,d.y-ik.y)<.95) groet(d) }); // loop je tegen iemand aan, dan zegt die gedag
   }
+  // kom je iemand tegen, dan zegt die gedag (niet door de verteller heen, en niet door een ander heen)
+  if(!vliegt&&!camDoel&&!praatNu()&&(!praatje||nu>praatje.tot+500)){ const d=nabij(nu); if(d) groet(d) }
   // bewoners slenteren wat rond
   DWALERS.forEach(d=>{ if(d.zwemt||rustig) return; if(d.doel){ const dx=d.doel[0]-d.x,dy=d.doel[1]-d.y,l=Math.hypot(dx,dy),s=(d.vliegt?1.5:.9)*dt; if(Math.abs(dx)>.05) d.kant=dx>0?1:-1; if(l<=s){ d.x=d.doel[0]; d.y=d.doel[1]; d.doel=null; d.wacht=rnd(5,35)/10 } else { d.x+=dx/l*s; d.y+=dy/l*s } }
     else if((d.wacht-=dt)<0){ const x=Math.floor(d.x),y=Math.floor(d.y),[a,b]=pick([[1,0],[-1,0],[0,1],[0,-1]]), ver=d.vliegt?rnd(1,4):1, nx=x+a*ver, ny=y+b*ver; if(binnen(nx,ny)&&Math.hypot(nx-d.hx,ny-d.hy)<4.5&&streek[idx(nx,ny)]===streek[idx(d.hx,d.hy)]&&(d.vliegt||(loopbaar(nx,ny)&&poortOp[idx(nx,ny)]<0))) d.doel=[nx+.5,ny+.5]; else d.wacht=.3 } });
@@ -1340,9 +1409,18 @@ function teken(nu){
   else groep.forEach((m,i)=>{ const q=i?sporen[Math.min(sporen.length-1,i*5)]||[ik.x,ik.y]:[ik.x,ik.y]; if(i&&grond[idx(Math.floor(q[0]),Math.floor(q[1]))]===VAAR) return;
       const st=loopt?Math.abs(Math.sin(nu/110+i*1.2)):0, ad=loopt||rustig?0:.025*Math.sin(nu/380+i); l.push([q[1]+.38-i*.002,()=>{ schaduw(q[0],q[1]+.38,i?.27:.34); plaats("m_"+m,q[0],q[1]+.42-st*.13,i?.86:1.08,{kant:ik.kant,draai:loopt?.07*Math.sin(nu/110+i*1.2):0,sy:1+ad+(loopt?(.5-st)*.06:0)}) }]) });
   l.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());
+  if(praatje&&nu>praatje.van) ballon(nu);
   // glinsteringen als er iets opengaat
   stof=stof.filter(p=>nu-p.t<p.d); stof.forEach(p=>{ const q=(nu-p.t)/p.d; dc.fillStyle=p.k; dc.globalAlpha=1-q; dc.beginPath(); dc.arc((p.x+p.vx*q-cam.x)*s,(p.y+p.vy*q+q*q*1.2-cam.y)*s,.12*s*(1-q*.5),0,7); dc.fill(); dc.globalAlpha=1 });
 }
+// tekstballon boven wie er praat
+function ballon(nu){ const {d,t,van,tot}=praatje; if(nu>tot){ praatje=null; return } const s=T*DPR, m=Math.max(17*DPR,.31*s), zw=d.vliegt&&!rustig?.55+.12*Math.sin(nu/300+d.hx):0;
+  dc.save(); dc.font=`800 ${m}px "Baloo 2","Trebuchet MS",sans-serif`; dc.textAlign="center"; dc.textBaseline="middle";
+  const r=[""]; t.split(" ").forEach(w=>{ const p=r[r.length-1]; if(p&&(p+" "+w).length>17) r.push(w); else r[r.length-1]=p?p+" "+w:w });
+  const b=Math.max(...r.map(x=>dc.measureText(x).width))+m*1.3, h=r.length*m*1.12+m*.7, X=(d.x-cam.x)*s, punt=(d.y+.42-(d.soort==="kabouter"?1.02:1.22)-zw-cam.y)*s, q=rustig?1:Math.min(1,(nu-van)/140), uit=rustig?1:Math.min(1,(tot-nu)/160);
+  const mx=Math.max(b/2+6*DPR,Math.min(doek.width-b/2-6*DPR,X)), px=Math.max(-b/2+m*.9,Math.min(b/2-m*.9,X-mx)), k=Math.min(q,uit)*(q<1?1.06:1); dc.translate(X,punt); dc.scale(k,k); dc.translate(mx-X,-m*.62);
+  const w=m*.34, R_=m*.62; dc.beginPath(); dc.moveTo(-b/2+R_,-h); dc.arcTo(b/2,-h,b/2,0,R_); dc.arcTo(b/2,0,-b/2,0,R_); dc.lineTo(px+w,0); dc.lineTo(px,m*.5); dc.lineTo(px-w,0); dc.arcTo(-b/2,0,-b/2,-h,R_); dc.arcTo(-b/2,-h,b/2,-h,R_); dc.closePath();
+  dc.fillStyle="#FFF8E1"; dc.fill(); dc.lineWidth=.055*s; dc.lineJoin="round"; dc.strokeStyle=INK; dc.stroke(); dc.fillStyle=INK; r.forEach((x,i)=>dc.fillText(x,0,-h+m*.42+m*1.12*(i+.5))); dc.restore() }
 function vonken(x,y,n){ if(rustig) return; const nu=performance.now(); for(let i=0;i<(n||30);i++){ const a=Math.random()*7,v=.6+Math.random()*2.4; stof.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,t:nu,d:700+Math.random()*700,k:pick(["#FFD23F","#FF8FC7","#2ED3A8","#fff","#F2542D"])}) } }
 function lus(nu){ if(!bezig) return; const dt=Math.min(.05,(nu-vorigeT)/1000||0); vorigeT=nu; meet(); if(BW){ if(!laagOpen()) beweeg(dt,nu); teken(nu) } requestAnimationFrame(lus) }
 function startLus(){ if(bezig) return; bezig=true; vorigeT=performance.now(); requestAnimationFrame(lus) }
@@ -1640,7 +1718,7 @@ function nieuwVak(){ const [x,y]=celIk(), i=idx(x,y); if(!vliegt){ B.x=x; B.y=y;
   if(r>=0&&r!==hier&&grond[i]!==VAAR){ hier=r; toonStreek(r); if(!vliegt) bewaar(); if(!gezegd.has(r)){ gezegd.add(r); if(!nieuw) zeg("r|"+r) } }
   if(nieuw){ route=[]; toonVondst(v) } }
 function aangekomen(){ if(!vliegt) bewaar(); kijkRond() }
-function toonVondst(v){ losLaten(); const nieuw=!B.v[v.id]; B.v[v.id]=1; bewaar(); $("ontTitel").textContent=v.naam; $("ontSvg").innerHTML=VONDST_SVG[v.svg]; $("ontTekst").textContent=v.t; $("ontdek").hidden=false; $("ontDicht").focus(); if(nieuw) vonken(v.x+.5,v.y,40); play(nieuw?"tover":"plop"); later(()=>zeg("v|"+v.id),500) }
+function toonVondst(v){ losLaten(); const nieuw=!B.v[v.id]; B.v[v.id]=1; bewaar(); $("ontTitel").textContent=v.naam; $("ontSvg").innerHTML=VONDST_SVG[v.svg]; $("ontTekst").textContent=v.t; $("ontdek").hidden=false; $("ontDicht").focus(); if(nieuw) vonken(v.x+.5,v.y,40); play(nieuw?"tover":"plop"); const vertel=()=>{ if(!$("ontdek").hidden) zeg("v|"+v.id) }; later(()=>{ if(!$("ontdek").hidden){ if(v.zelf) vertel(); else zeg("n|"+v.id,()=>later(vertel,220)) } },500) }
 $("ontDicht").addEventListener("click",()=>{ $("ontdek").hidden=true; stil(); play("plop") });
 function land(){ const [x,y]=celIk(); if(!loopbaar(x,y)||grond[idx(x,y)]===VAAR) return false; vliegt=false; route=[]; ik.x=x+.5; ik.y=y+.5; B.x=x; B.y=y; if(streek[idx(x,y)]===3) B.boot=1; else B.boot=0; sporen=[]; bewaar(); herbereken(); hud(); play("boing"); return true }
 $("wVlieg").addEventListener("click",()=>{ sluitBord(); if(vliegt){ if(!land()){ bord(svg(DRAAKVLIEGT,"0 0 190 116"),TEKST.landniet); zeg("landniet"); play("uhoh") } else kijkRond(); return } vliegt=true; route=[]; hulpspoor=null; herbereken(); hud(); play("zoef") });
