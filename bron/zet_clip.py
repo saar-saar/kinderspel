@@ -6,7 +6,7 @@
 # Ongebruikte mp3's ruim je op met: python3 bron/zet_clip.py --opruimen
 import sys, re, json, hashlib, os, shutil, glob
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SPELLEN = ["index.html","gevoel.html","klok.html","koken.html","lezen.html","natuur.html","ruimte.html","sommen.html","vogels.html","clips-nl.js"]
+SPELLEN = ["index.html","avontuur.html","gevoel.html","klok.html","koken.html","lezen.html","natuur.html","ruimte.html","sommen.html","vogels.html","clips-nl.js"]
 PATROON = r'(const CLIPS\s*=\s*|window\.CLIPS_NL\s*=\s*)\{'
 
 def lees(f):
