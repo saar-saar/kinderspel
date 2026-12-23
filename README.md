@@ -15,7 +15,7 @@ Het is een gewone website zonder server of database: alleen HTML, JavaScript en 
 | Koken | `koken.html` | wat koken we vandaag? (een gast bestelt, boodschappen pakken, stappen op volgorde, roeren en snijden; tien gerechten), warm of koud, let op de pan, afwassen, lekkers versieren |
 | Vreemde Vogels | `vogels.html` | memory, rijtjes, wat is er weg, wie hoort er niet bij, zeg mij na. Gevorderd: vogel-sudoku en zwaardere versies van elk spel |
 | Natuur | `natuur.html` | de tuin van Egel Eef: maak een tuin voor dieren, wie woont waar, het jaar rond, groeien, buiten speuren (speurkaart per maand), zoek het! Gevorderd: wie eet wie, wie is het |
-| Gevoel | `gevoel.html` | doe-alsof-kaarten met gevoelens (Jan zegt het, of speel een geheime kaart en laat de anderen raden) en Doe mee: zes willekeurige beweeg- en kinderyoga-oefeningen met de vriendjes, altijd afgesloten met ademen bij de wolk |
+| Gevoel | `gevoel.html` | doe-alsof-kaarten met gevoelens (Jan zegt het, of speel een geheime kaart en laat de anderen raden) Stopdans (muziek aan: gek dansen, muziek uit: bevriezen) en Doe mee: zes willekeurige beweeg- en kinderyoga-oefeningen met de vriendjes, altijd afgesloten met ademen bij de wolk |
 | Ruimte | `ruimte.html` | het ruimteschip van robot Bliep: raket-race, dag of nacht, maan op volgorde, waarom verandert de maan, planeten-puzzel. Gevorderd: de tijdlijn van alles, springen op planeten, hoe ver is het |
 
 In Sommen, Lezen, Klok kijken, Vreemde Vogels, Koken, Natuur en Ruimte kies je in het menu **🐣 Beginner** of **🦉 Gevorderd** (ongeveer groep 5). Die keuze wordt per spel onthouden.
