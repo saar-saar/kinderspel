@@ -105,7 +105,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,14vw,76px);li
 .vel p{font-size:18px;line-height:1.35;max-width:34ch}
 #menukaart{width:100%;flex:none;border:4px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);display:block;cursor:pointer;margin-bottom:4px}
 #overzicht{width:100%;border:3px solid var(--ink);border-radius:16px;display:block}
-.vondsten{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%}
+.vondsten{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%}
 .vondsten svg{width:100%;height:auto;aspect-ratio:1}
 .vondsten .weg{opacity:.18;filter:grayscale(1)}
 #ontdek svg.groot{width:180px;height:180px}
@@ -188,6 +188,15 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,14vw,76px);li
 .noot.aan svg{transform:scale(1.18) rotate(-4deg)}
 /* doolhof, torens, oversteek */
 .tekenvel{width:100%;flex:0 1 auto;min-height:0;max-height:min(62vh,560px);background:var(--paper);border:4px solid var(--ink);border-radius:22px;display:block;touch-action:none}
+.velvak{display:flex;justify-content:center;min-height:0;flex:0 1 auto}
+.velvak .tekenvel{--mh:min(62vh,560px);width:min(100%,calc(var(--mh)*var(--v)))}
+@media (orientation:landscape) and (max-height:560px){ .velvak .tekenvel{--mh:72vh;max-height:72vh} }
+.tekenvel .wijs,.tekenvel .mis,.hupje,.stk_{transform-box:fill-box;transform-origin:center}
+.hupje{animation:hupje .45s;transform-box:fill-box}
+@keyframes hupje{40%{transform:scale(1.28)}}
+.stk.goed .rd{stroke:none}.stk.hand .rd{stroke:#F2542D;stroke-width:7}
+.weg_{transform:translateX(120px);transition:transform .7s ease-in}
+.verfrij .gekozen{outline:5px solid var(--paper);box-shadow:0 0 0 9px var(--ink)}
 /* toverwoord */
 .vakjes{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
 .vakjes i{font-style:normal;width:clamp(30px,9vw,46px);height:clamp(40px,12vw,56px);border:3px dashed var(--ink);border-radius:12px;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-family:var(--lees);font-weight:700;font-size:clamp(24px,7vw,34px)}
@@ -323,14 +332,14 @@ const CLIPS = {"intro":"avontuur/b1e10c80d0",
 "p2|dicht":"avontuur/1ab7cb55d3",
 "p3|dicht":"avontuur/dfc65a3316",
 "p4|dicht":"avontuur/e07aa26c25",
-"p5|dicht":"avontuur/4325360310",
+"p5|dicht":"avontuur/a82e65fabd",
 "p6|dicht":"avontuur/9542c5cfdf",
 "p0|open":"avontuur/429015d785",
 "p1|open":"avontuur/5e50587818",
 "p2|open":"avontuur/fca19bf26a",
 "p3|open":"avontuur/3804d4e55c",
 "p4|open":"avontuur/773dc89934",
-"p5|open":"avontuur/96a3e3a916",
+"p5|open":"avontuur/0bdf33afa1",
 "p6|open":"avontuur/2d6ce7e1c1",
 "helpkaart":"avontuur/d86bb68b04",
 "alles":"avontuur/86ebc36cdf",
@@ -578,7 +587,133 @@ const CLIPS = {"intro":"avontuur/b1e10c80d0",
 "w|heks|zing|jij":"avontuur/a83ffe3c24",
 "wissel1":"avontuur/a1867fccc0",
 "wissel2":"avontuur/3441b8d0d4",
-"beurten":"avontuur/b26544831d"};
+"beurten":"avontuur/b26544831d",
+"r|7":"avontuur/ec9962bb4c",
+"r|8":"avontuur/86be88fb8f",
+"r|9":"avontuur/5f749b3fcd",
+"p7|dicht":"avontuur/668f2959ed",
+"p8|dicht":"avontuur/bcc7b7be3a",
+"p9|dicht":"avontuur/7c89db6841",
+"p7|open":"avontuur/00786f1c1e",
+"p8|open":"avontuur/0af15eb7fb",
+"p9|open":"avontuur/e4e10e6e48",
+"n|14":"avontuur/cc41bac856",
+"v|14":"avontuur/a302b43be0",
+"n|15":"avontuur/b74a2877e9",
+"v|15":"avontuur/cfe4d6a848",
+"n|16":"avontuur/3e30c0d15b",
+"v|16":"avontuur/d9c385c89e",
+"n|17":"avontuur/37b7594dfd",
+"v|17":"avontuur/81e345411c",
+"n|18":"avontuur/b8c885435f",
+"v|18":"avontuur/3928c49903",
+"n|19":"avontuur/7403f2b549",
+"v|19":"avontuur/5404b2ea2f",
+"n|20":"avontuur/b816d80aec",
+"v|20":"avontuur/2ccb1bc0a7",
+"n|21":"avontuur/935d24fa7e",
+"v|21":"avontuur/06dae91e4b",
+"n|22":"avontuur/4907194cef",
+"v|22":"avontuur/09921a3fa4",
+"u|sterren":"avontuur/619e5f8356",
+"u|sterren2":"avontuur/7e66d3df6d",
+"u|draden":"avontuur/d4842f54e7",
+"u|draden2":"avontuur/2599db8635",
+"u|spiegel":"avontuur/a6c2494a2c",
+"u|streep":"avontuur/e02c234150",
+"u|zaklamp":"avontuur/7687b61f0c",
+"u|knoop":"avontuur/44ad295f37",
+"u|donker":"avontuur/50eb2ce08a",
+"u|pad":"avontuur/bbc5e51b4c",
+"pad|oeps":"avontuur/0255c96316",
+"u|schuif":"avontuur/46ff3ff532",
+"u|puzzel":"avontuur/ddf6985059",
+"h|28":"avontuur/98aab8c97a",
+"h|29":"avontuur/22676717d8",
+"h|30":"avontuur/c07a155034",
+"h|31":"avontuur/06902baf30",
+"h|32":"avontuur/3bc5f2001d",
+"h|33":"avontuur/35fe9cc6bd",
+"h|34":"avontuur/1a1150b370",
+"h|35":"avontuur/2db9996db9",
+"h|36":"avontuur/188d2ec8ec",
+"h|37":"avontuur/bf55c0e296",
+"h|38":"avontuur/ad65dd894b",
+"h|39":"avontuur/56954c5c22",
+"h|40":"avontuur/e57dab023b",
+"h|41":"avontuur/8f2cd72239",
+"h|42":"avontuur/669f45fbf7",
+"g|elf|0":"avontuur/8303ee6682",
+"g|elf|1":"avontuur/568218c07b",
+"g|elf|2":"avontuur/932276e436",
+"g|elf|3":"avontuur/ccadb0e1c6",
+"g|elf|4":"avontuur/9cba038cd9",
+"g|elf|5":"avontuur/2612cb2619",
+"g|elf|6":"avontuur/d4dc94ca2c",
+"g|elf|7":"avontuur/64fb901d60",
+"g|spook|0":"avontuur/2dfff70e31",
+"g|spook|1":"avontuur/fe18252a45",
+"g|spook|2":"avontuur/1c968a5559",
+"g|spook|3":"avontuur/3b562a20e7",
+"g|spook|4":"avontuur/3a3456ef25",
+"g|spook|5":"avontuur/b6a67df888",
+"g|spook|6":"avontuur/a79661fba6",
+"g|spook|7":"avontuur/40ad0dfe78",
+"g|dino|0":"avontuur/b18500a681",
+"g|dino|1":"avontuur/9984c3033c",
+"g|dino|2":"avontuur/5937027d6c",
+"g|dino|3":"avontuur/8840025f7f",
+"g|dino|4":"avontuur/0344466a90",
+"g|dino|5":"avontuur/95bd8063bc",
+"g|dino|6":"avontuur/a14fb41af7",
+"g|dino|7":"avontuur/a893887563",
+"g|monster|10":"avontuur/41ef0328e1",
+"g|monster|11":"avontuur/8a32a1cf21",
+"g|monster|12":"avontuur/342096d5ff",
+"g|kabouter|4":"avontuur/f752533542",
+"g|kabouter|5":"avontuur/f66aaf2e7c",
+"g|kabouter|6":"avontuur/14272d8d6d",
+"g|kabouter|7":"avontuur/d424ed2c2f",
+"g|eenhoorn|4":"avontuur/3df4bf43c7",
+"g|eenhoorn|5":"avontuur/2051b8d94d",
+"g|eenhoorn|6":"avontuur/28a06d8de4",
+"g|heks|4":"avontuur/0edd63154f",
+"g|heks|5":"avontuur/0c0896e076",
+"g|heks|6":"avontuur/c496d5c5b5",
+"g|tovenaar|4":"avontuur/5a93319149",
+"g|tovenaar|5":"avontuur/c652133713",
+"g|tovenaar|6":"avontuur/10e8b642b3",
+"g|draak|4":"avontuur/3f7144072f",
+"g|draak|5":"avontuur/adc50d981d",
+"g|draak|6":"avontuur/cdd0c5c08b",
+"g|octopus|3":"avontuur/77aa7fb7fe",
+"g|octopus|4":"avontuur/c1a8a2a489",
+"g|zeemeermin|3":"avontuur/14ae9b40cf",
+"g|zeemeermin|4":"avontuur/72e529934c",
+"w|elf|goed1":"avontuur/8ad6bfbf96",
+"w|spook|goed1":"avontuur/23b29c4bd0",
+"w|dino|goed1":"avontuur/ab1ed18776",
+"w|elf|goed2":"avontuur/dcb4c29117",
+"w|spook|goed2":"avontuur/49737de125",
+"w|dino|goed2":"avontuur/e48a581cd2",
+"w|elf|goed3":"avontuur/bc9dad99be",
+"w|spook|goed3":"avontuur/a438e59391",
+"w|dino|goed3":"avontuur/0b90b99cc7",
+"w|elf|fout1":"avontuur/c31860b5e0",
+"w|spook|fout1":"avontuur/df321d8135",
+"w|dino|fout1":"avontuur/bd84952975",
+"w|elf|fout2":"avontuur/63705ae6e5",
+"w|spook|fout2":"avontuur/62a060300c",
+"w|dino|fout2":"avontuur/47fdb46a10",
+"w|elf|licht":"avontuur/d98f167ed0",
+"w|spook|licht":"avontuur/74e43dd9c7",
+"w|dino|licht":"avontuur/87bdc01e6a",
+"w|elf|al":"avontuur/023c415eb4",
+"w|spook|al":"avontuur/7383e7aeef",
+"w|dino|al":"avontuur/69a4963d20",
+"w|elf|help":"avontuur/57415e2fb5",
+"w|spook|help":"avontuur/e94346f1d5",
+"w|dino|help":"avontuur/fa821f4b8b"};
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
@@ -640,6 +775,7 @@ const S={
   deur:c=>{voice(c,{type:"sawtooth",f:[140,230,180],dur:.4,vol:.18,lp:900,trem:[26,40]});voice(c,{type:"sine",f:[120,70],dur:.16,vol:.4,at:.42})},
   tover:c=>{[523,659,784,988,1175,1568].forEach((n,i)=>voice(c,{type:"sine",f:[n,n*1.02],dur:.3,vol:.18,at:i*.07}))},
   zoef:c=>voice(c,{type:"sine",f:[260,900,400],dur:.6,vol:.25}),
+  spook:c=>voice(c,{type:"sine",f:[330,620,300],dur:.9,vol:.26,vib:7}),
   brul:c=>voice(c,{type:"sawtooth",f:[110,170,90,60],dur:.9,vol:.4,lp:600,trem:[22,34]}),
   klop:c=>{voice(c,{type:"triangle",f:[240,110],dur:.09,vol:.4});voice(c,{type:"triangle",f:[240,110],dur:.09,vol:.35,at:.15})},
   boem:c=>{voice(c,{type:"sine",f:[150,55],dur:.22,vol:.6});voice(c,{type:"sine",f:[170,60],dur:.22,vol:.5,at:.2})},
@@ -931,11 +1067,97 @@ const TAFEL={ monster:["#EFC187","hout"], paddenstoel:["#D9AE78","hout"], kastee
 
 /* ---------- het raam: je ziet de streek buiten ---------- */
 function raamBinnen(soort,r){
-  const s=STREEK[r], zee=r===3, lucht=["#BDE7FB","#A9DDEB","#CDEBFB","#8CCBF5","#CDBBE3","#BFD6F5","#D9E6F7"][r], boompje=(n,x,y,g)=>`<g transform="translate(${x} ${y}) scale(${g})">${NATUUR[n]||BERG[n]}</g>`;
-  const buiten=vlak(0,0,90,90,lucht)+(r===4||r===6?tC(66,24,9,"#FFF8E1",L3):tC(68,22,10,"#FFD23F",L3))+(zee?tP("M-5 46q12-7 24 0t24 0t24 0t28 0V95H-5z","#3E8EDE",L3)+boompje("palm",10,26,.42):tP("M-5 62q26-18 52-6t50-4V95H-5z",s.gras,L3)+boompje(s.bomen[0],10,20,.42)+boompje(s.bomen[1]==="riet"?"kaal":s.bomen[1],52,36,.32));
-  const rond=/paddenstoel|schelp|vuurtoren|grot/.test(soort), boog=/kasteel|toren|burcht/.test(soort), vorm=rond?`<circle cx="45" cy="45" r="36"/>`:boog?`<path d="M12 82V42q0-34 33-34t33 34v40z"/>`:soort==="heksenhut"?`<path d="M14 14l58-6 6 66-62 8z"/>`:`<rect x="12" y="12" width="66" height="66" rx="6"/>`;
-  const rand=(b,k)=>`<g fill="none" stroke="${k}" stroke-width="${b}" stroke-linejoin="round">${vorm}</g>`, kr=soort==="grot"?"":flauw(rond?"M45 9v72M9 45h72":soort==="heksenhut"?"M43 11l4 67M15 47l60-6":"M45 9v72M12 46h66",9,INK)+flauw(rond?"M45 9v72M9 45h72":soort==="heksenhut"?"M43 11l4 67M15 47l60-6":"M45 9v72M12 46h66",3,LH);
+  const s=STREEK[r], zee=r===3, lucht=["#BDE7FB","#A9DDEB","#CDEBFB","#8CCBF5","#CDBBE3","#BFD6F5","#D9E6F7","#D3F3F7","#7F6CB4","#FCE6B4"][r], boompje=(n,x,y,g)=>`<g transform="translate(${x} ${y}) scale(${g})">${NATUUR[n]||BERG[n]}</g>`;
+  const buiten=vlak(0,0,90,90,lucht)+(r===4||r===6||r===8?tC(66,24,9,"#FFF8E1",L3):tC(68,22,10,"#FFD23F",L3))+(zee?tP("M-5 46q12-7 24 0t24 0t24 0t28 0V95H-5z","#3E8EDE",L3)+boompje("palm",10,26,.42):tP("M-5 62q26-18 52-6t50-4V95H-5z",s.gras,L3)+boompje(s.bomen[0],10,20,.42)+boompje(s.bomen[1]==="riet"?"kaal":s.bomen[1],52,36,.32));
+  const scheef=/heksenhut|spookhuis/.test(soort), rond=/paddenstoel|schelp|vuurtoren|grot|bloem|ei$/.test(soort), boog=/kasteel|toren|burcht/.test(soort), vorm=rond?`<circle cx="45" cy="45" r="36"/>`:boog?`<path d="M12 82V42q0-34 33-34t33 34v40z"/>`:scheef?`<path d="M14 14l58-6 6 66-62 8z"/>`:`<rect x="12" y="12" width="66" height="66" rx="6"/>`;
+  const rand=(b,k)=>`<g fill="none" stroke="${k}" stroke-width="${b}" stroke-linejoin="round">${vorm}</g>`, kr=soort==="grot"?"":flauw(rond?"M45 9v72M9 45h72":scheef?"M43 11l4 67M15 47l60-6":"M45 9v72M12 46h66",9,INK)+flauw(rond?"M45 9v72M9 45h72":scheef?"M43 11l4 67M15 47l60-6":"M45 9v72M12 46h66",3,LH);
   return [90,92,"plop",`<clipPath id="ruit">${vorm}</clipPath><g clip-path="url(#ruit)">${buiten}</g>${kr}${rand(15,INK)}${rand(7,soort==="kasteel"||soort==="toren"?"#FFF8E1":LH)}`+(soort==="monster"?tP("M4 8h82",0,L5)+tP("M6 10q22 4 18 30q-6 22-18 26zM84 10q-22 4-18 30q6 22 18 26z","#FF8FC7")+tV(6,80,78,9,3,"#FFF8E1"):"")] }
+/* ================= ELFENTUIN, SPOKENHEUVEL EN DINODAL: tekeningen ================= */
+const krul=(d,b,k)=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round"/>`;
+Object.assign(WEZEN,{
+  elf:(k,o)=>`<path d="M46 56Q22 8 7 26Q-4 50 38 62zM54 56Q78 8 93 26Q104 50 62 62z" fill="#DDF6FF" ${L}/><path d="M42 62Q12 60 16 77q10 14 30-6zM58 62Q88 60 84 77q-10 14-30-6z" fill="#BFEAFB" ${L}/><path d="M43 84v11M57 84v11" ${L5}/><path d="M36 64l-10 12M64 64l10 12" ${L5}/><path d="M50 54q-15 5-21 34l8-5 6 8 7-7 7 7 6-8 8 5q-6-29-21-34z" fill="${k}" ${L}/><path d="M35 38l-14-8 11 17zM65 38l14-8-11 17z" fill="${HUID}" ${L}/><circle cx="50" cy="40" r="17" fill="${HUID}" ${L}/><path d="M32 41q-2-22 18-22t18 22q-9-3-13-11q-9 10-23 11z" fill="#FFC93C" ${L}/>${stip(43,42)}${stip(57,42)}<circle cx="37" cy="48" r="3.4" fill="#FF8FC7" opacity=".75"/><circle cx="63" cy="48" r="3.4" fill="#FF8FC7" opacity=".75"/><path d="M44 48q6 6 12 0" fill="none" ${L3}/><path d="M50 22q-13 0-16-11q8 2 10 1q1-7 6-10q5 3 6 10q2 1 10-1q-3 11-16 11z" fill="${k}" ${L}/>${draagt(o,{bril:[50,42,8.5],sjaal:[50,58,17],bloem:[33,26],ballon:[88,86]})}`,
+  spook:(k,o)=>`<path d="M20 60Q4 56 4 40q8 8 20 6zM80 60q16-4 16-20q-8 8-20 6z" fill="${meng(k,"#FFFFFF",.7)}" ${L}/><path d="M17 88Q8 14 50 11Q92 14 83 88q-6 9-11 0q-6 9-11 0q-5 9-11 0q-6 9-11 0q-5 9-11 0q-6 9-11 0z" fill="${meng(k,"#FFFFFF",.7)}" ${L5}/><path d="M28 78Q20 34 38 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><ellipse cx="38" cy="41" rx="6.5" ry="9" fill="${INK}"/><ellipse cx="62" cy="41" rx="6.5" ry="9" fill="${INK}"/><circle cx="40" cy="38" r="2.4" fill="#fff"/><circle cx="64" cy="38" r="2.4" fill="#fff"/><circle cx="28" cy="53" r="4.5" fill="#FF8FC7" opacity=".7"/><circle cx="72" cy="53" r="4.5" fill="#FF8FC7" opacity=".7"/><ellipse cx="50" cy="57" rx="6" ry="7" fill="${INK}"/><path d="M50 74l-13-7v14zM50 74l13-7v14z" fill="${k}" ${L3}/><circle cx="50" cy="74" r="4" fill="${k}" ${L3}/>${draagt(o,{bril:[50,41,12.5],sjaal:[50,70,31],bloem:[31,22],ballon:[93,64]})}`,
+  dino:(k,o)=>`<path d="M36 66Q12 92 3 60q-1-8 4-10q2 14 12 13q8-1 14-14z" fill="${k}" ${L5}/><path d="M26 48l-9-3 6 9-8 3 9 6M31 30l-10 0 7 8-7 5 9 5M38 14l-9-6 1 11-9 1 8 8" fill="#FFC93C" ${L3}/><path d="M28 90q-6-26 4-44h30q14 14 11 44z" fill="${k}" ${L5}/><path d="M43 90q-2-26 12-32q12 6 11 32z" fill="#FFF1C2" ${L3}/><path d="M46 72h16M45 81h20" ${L3}/><path d="M28 95q-1-9 9-9h10v9zM56 95v-9h10q10 0 10 9z" fill="${k}" ${L}/><path d="M70 60q9-1 10 6M71 68q7 0 8 6" ${L5}/><path d="M31 32Q29 5 56 5q14-1 20 7q20 1 20 16q0 17-24 18H50q-18 0-19-14z" fill="${k}" ${L5}/><path d="M54 35q20 4 41-6" fill="none" ${L}/><path d="M62 37l3 6 4-6M74 36l3 6 4-7" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${oog(57,21,8,2,1)}<circle cx="88" cy="18" r="2" fill="${INK}"/><circle cx="41" cy="58" r="3" fill="${INK}" opacity=".25"/><circle cx="36" cy="70" r="4" fill="${INK}" opacity=".25"/>${o.bril?`<g fill="rgba(255,255,255,.35)" ${L}><circle cx="58" cy="21" r="11"/><path d="M47 19l-14-3M69 21l8-2"/></g>`:""}${o.sjaal?DRAAG.sjaal(47,51,20):""}${o.bloem?DRAAG.bloem(41,12):""}${o.ballon?DRAAG.ballon(88,72):""}`
+});
+Object.assign(HUIS,{
+  bloem:(k,a)=>`<path d="M24 124q-5-30 4-52h64q9 22 4 52z" fill="#FFF8E1" ${L5}/><path d="M61 24q-6-14 8-22" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M61 24q-6-14 8-22" fill="none" stroke="#3DB85A" stroke-width="6" stroke-linecap="round"/><path d="M64 12q18-10 26 4q-14 8-26-4z" fill="#3DB85A" ${L3}/><path d="M6 86Q2 26 60 20q58 6 54 66q-12-6-18-20q-8 18-18 22q-10-6-18-22q-8 16-18 22q-10-4-18-22q-6 14-18 20z" fill="${k}" ${L5}/><path d="M42 74Q36 44 52 27M78 74q6-30-10-47" fill="none" ${L3}/>${rondraam(37,104,8,a)}${rondraam(84,104,8,a)}${deur(60,124,24,32,"#3DB85A")}<g fill="#FF8FC7" ${L3}><circle cx="15" cy="118" r="6"/><circle cx="106" cy="119" r="5"/></g>`,
+  spookhuis:(k,a)=>`<path d="M84 44L88 12h13l-3 38z" fill="#6E6296" ${L}/><path d="M24 124L16 62L60 40L104 58L98 124z" fill="${k}" ${L5}/><path d="M4 68Q34 42 46 6q8 8 18 6q14 34 52 50Q58 42 4 68z" fill="#3C2A6E" ${L5}/><path d="M34 46l10-4M54 26l8-1M78 44l10 5" stroke="#6E6296" stroke-width="4" stroke-linecap="round"/><path d="M28 72l17-4 2 20-17 3zM76 68l17 3-2 20-17-3z" fill="${a?"#FFE14D":"#2B1B5A"}" ${L}/><path d="M37 70l2 19M29 82l17-3M84 70l-1 19M75 79l17 3" ${L3}/><path d="M53 46q8-8 14 0v14H53z" fill="${a?"#FFE14D":"#2B1B5A"}" ${L}/>${a?"":`<circle cx="57" cy="53" r="2" fill="#fff"/><circle cx="63" cy="53" r="2" fill="#fff"/>`}<path d="M48 124l-1-24q12-18 26 0l1 24z" fill="#9A5B2A" ${L}/><path d="M55 95v29M65 94v30" ${L3}/><circle cx="68" cy="110" r="2.6" fill="#FFD23F"/><path d="M26 108l8-2M88 104l8 2" ${L3}/>`,
+  ei:(k,a)=>`<path d="M12 88Q14 14 60 10q46 4 48 78q0 36-48 36T12 88z" fill="#FFF3D9" ${L5}/><path d="M15 64Q22 13 60 10q38 3 45 54l-13-10-10 14-12-13-10 14-12-14-11 13-10-14z" fill="${k}" ${L5}/><g fill="#fff" opacity=".6"><ellipse cx="44" cy="32" rx="7" ry="5"/><ellipse cx="70" cy="26" rx="6" ry="4"/><ellipse cx="84" cy="44" rx="6" ry="5"/><ellipse cx="32" cy="50" rx="5" ry="4"/></g><g fill="${k}" opacity=".55"><circle cx="24" cy="92" r="5"/><circle cx="96" cy="100" r="5"/><circle cx="92" cy="78" r="4"/></g>${rondraam(35,86,8,a)}${rondraam(85,88,8,a)}${deur(60,124,26,34,"#C4803E")}<path d="M4 124q0-18 14-22q-2 14 4 22zM116 124q0-18-14-22q2 14-4 22z" fill="#5DBB4A" ${L}/>`
+});
+const madelief=(x,y,r)=>`${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="${x}" cy="${y-r}" rx="${r*.46}" ry="${r*.72}" fill="#fff" ${L} transform="rotate(${a} ${x} ${y})"/>`).join("")}<circle cx="${x}" cy="${y}" r="${r*.68}" fill="#FFC93C" ${L}/>`;
+Object.assign(NATUUR,{
+  tulp:`${krul("M50 116Q46 84 52 56",13,INK)}${krul("M50 116Q46 84 52 56",6,"#3DB85A")}<path d="M50 112Q22 108 18 74q24 6 32 38zM52 104q24-6 30-34q-24 4-30 34z" fill="#3DB85A" ${L5}/><path d="M22 52Q12 18 24 6q12 6 16 16Q44 6 52 2q8 6 11 20q6-10 16-16q12 14 2 46q-10 16-29 16T22 52z" fill="#FF6FA5" ${L5}/><path d="M40 22q-4 22 4 40M63 22q4 22-4 40" fill="none" ${L3}/>`,
+  tulp2:`${krul("M50 116Q54 84 48 56",13,INK)}${krul("M50 116Q54 84 48 56",6,"#3DB85A")}<path d="M50 112Q22 108 18 78q24 6 32 34zM52 104q24-6 30-30q-24 4-30 30z" fill="#3DB85A" ${L5}/><path d="M22 52Q12 18 24 6q12 6 16 16Q44 6 52 2q8 6 11 20q6-10 16-16q12 14 2 46q-10 16-29 16T22 52z" fill="#FFB020" ${L5}/><path d="M40 22q-4 22 4 40M63 22q4 22-4 40" fill="none" ${L3}/>`,
+  madelief:`${krul("M50 116V52",13,INK)}${krul("M50 116V52",6,"#3DB85A")}<path d="M50 110Q24 108 20 84q22 2 30 26z" fill="#3DB85A" ${L5}/>${madelief(50,38,24)}${stip(43,36)}${stip(57,36)}<path d="M43 43q7 6 14 0" fill="none" ${L3}/>`,
+  klokjes:`${krul("M40 116Q34 50 52 22q14-16 30 0M39 80q-14-20-22-6",12,INK)}${krul("M40 116Q34 50 52 22q14-16 30 0M39 80q-14-20-22-6",5,"#3DB85A")}<path d="M70 52q0-26 12-28q12 2 12 28l-6-4-6 6-6-6zM6 100q0-24 11-26q11 2 11 26l-6-4-5 5-5-5zM42 56q0-24 11-26q11 2 11 26l-6-4-5 5-5-5z" fill="#7FA8FF" ${L}/>`,
+  spookboom:`<path d="M34 116q8-26 2-44Q14 62 8 34q16 16 28 16Q28 24 42 4q4 20 10 34q14-8 18-28q10 24-6 42q14 0 28-14q-4 24-26 34q0 20 8 44z" fill="#4E4070" ${L5}/><path d="M40 66l10 4-9 6zM64 66l-10 4 9 6z" fill="#FFD23F"/><path d="M40 86l5-4 5 5 5-5 5 4q-4 10-10 10t-10-10z" fill="${INK}"/>`,
+  pompoen:`<path d="M52 66q-2-14 12-18" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M52 66q-2-14 12-18" fill="none" stroke="#3DB85A" stroke-width="6" stroke-linecap="round"/><ellipse cx="24" cy="90" rx="19" ry="25" fill="#FF8A1C" ${L5}/><ellipse cx="78" cy="90" rx="19" ry="25" fill="#FF8A1C" ${L5}/><ellipse cx="51" cy="90" rx="25" ry="28" fill="#FF9F1C" ${L5}/><path d="M30 82l9-10 6 12zM72 82l-9-10-6 12zM28 94q23 18 46 0q-4 16-23 16T28 94z" fill="#FFE14D" ${L3}/>`,
+  hek:`<path d="M4 88l92-8M4 106l92-6" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M4 88l92-8M4 106l92-6" stroke="#8E86AD" stroke-width="4" stroke-linecap="round"/><path d="M14 116L10 70l8-10 8 9 3 47zM44 116l1-50 8-9 8 10-2 49zM76 116l2-44 9-10 7 10 1 44z" fill="#8E86AD" ${L}/>`,
+  varen:`<path d="M50 116Q42 70 8 62q12 12 18 24q-10-2-18 2q26 4 42 28zM50 116Q58 70 92 62q-12 12-18 24q10-2 18 2q-26 4-42 28z" fill="#3DA04A" ${L5}/><path d="M50 116Q30 70 42 36q4-6 8-14q4 8 8 14q12 34-8 80z" fill="#5DBB4A" ${L5}/><path d="M50 108V44" ${L3}/>`,
+  boomvaren:`<path d="M42 116q4-36 2-64h13q-2 30 3 64z" fill="#8A5A34" ${L5}/><path d="M44 104h14M44 90h13M45 76h12" ${L3}/><g fill="#4FAF4A" ${L}><path d="M50 54Q20 34 2 60q26-6 48-6zM50 54Q80 34 98 60q-26-6-48-6zM50 54Q26 14 6 26q24 8 44 28zM50 54Q74 14 94 26q-24 8-44 28zM50 54Q36 20 50 2q14 18 0 52z"/></g>`
+});
+Object.assign(POORT_SVG,{
+  haag:`<path d="M2 96Q-4 40 22 24q10-20 28-14q20-8 30 14q24 14 18 72z" fill="#2F8F4E" ${L5}/>${krul("M8 88Q30 60 14 34M30 94q-6-40 26-72M92 86Q66 66 84 34M66 94q12-34-14-60",5,"#1F6F52")}<path d="M20 60l-8-4 8-4zM40 48l8-5v9zM80 62l9-4-8-4zM62 66l-9-3 8-5zM30 78l-8 3 3-8z" fill="#FFF8E1" ${L3}/>${[[26,44,10],[70,40,11],[48,66,12],[22,80,9],[80,80,10],[50,24,8]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#F2542D" ${L}/><path d="M${x-r*.5} ${y}q${r*.5} ${-r*.8} ${r} 0q${-r*.4} ${r*.7} ${-r} 0" fill="none" ${L3}/>`).join("")}`,
+  web:`<path d="M8 98Q14 50 4 8M92 98Q86 50 96 8" stroke="${INK}" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M8 98Q14 50 4 8M92 98Q86 50 96 8" stroke="#7B6A8E" stroke-width="7" stroke-linecap="round" fill="none"/><g fill="none" stroke="${INK}" stroke-width="7"><path d="M8 14L92 92M92 14L8 92M50 6v92M8 52h84"/><path d="M50 32l14 7 6 13-6 14-14 7-14-7-6-14 6-13zM50 14l28 12 10 26-10 28-28 12-28-12-10-28 10-26z"/></g><g fill="none" stroke="#fff" stroke-width="3"><path d="M8 14L92 92M92 14L8 92M50 6v92M8 52h84"/><path d="M50 32l14 7 6 13-6 14-14 7-14-7-6-14 6-13zM50 14l28 12 10 26-10 28-28 12-28-12-10-28 10-26z"/></g><path d="M54 50l-16-10M54 56l-18 2M56 62l-14 12M80 50l16-10M80 56l18 2M78 62l14 12" ${L}/><circle cx="67" cy="55" r="16" fill="#8A5CF6" ${L}/>${oog(61,51,6,1,1)}${oog(74,51,6,-1,1)}<path d="M61 62q6 5 12 0" fill="none" ${L3}/>`,
+  slaper:`<path d="M2 88Q-4 62 14 58q4 14 16 12z" fill="#3DB85A" ${L5}/><path d="M12 92Q8 44 48 42q30 2 34 50z" fill="#3DB85A" ${L5}/><path d="M22 52l-5-11 12 5 2-12 9 9 7-11 5 12 11-6-1 12" fill="#FFC93C" ${L}/><path d="M50 92q-6-34 22-36q26 2 26 20q0 16-20 16z" fill="#3DB85A" ${L5}/><path d="M64 72q6 5 11 0" fill="none" ${L}/><path d="M66 86q16 4 30-6" fill="none" ${L}/><circle cx="90" cy="70" r="2.4" fill="${INK}"/><path d="M20 92q2-10 14-8q6 2 5 8z" fill="#3DB85A" ${L}/><circle cx="34" cy="66" r="5" fill="${INK}" opacity=".22"/><circle cx="26" cy="78" r="4" fill="${INK}" opacity=".22"/><g fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M74 42h12L74 54h12M84 16h15L84 31h15"/></g><g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M74 42h12L74 54h12M84 16h15L84 31h15"/></g>`
+});
+Object.assign(VONDST_SVG,{
+  hommel:`<path d="M4 94Q8 60 34 54q8-16 24-8q30-4 38 48z" fill="#FF8FC7" ${L5}/><path d="M34 54q-2 22 8 40M58 46q8 24 4 48" fill="none" ${L3}/><path d="M36 34q-18-26 2-30q20 2 16 28zM54 32q4-28 24-22q14 12-12 28z" fill="#DDF6FF" ${L}/><ellipse cx="50" cy="50" rx="30" ry="21" fill="#FFC93C" ${L5}/><path d="M42 30q-8 20 0 40M58 30q-6 20 0 41" fill="none" stroke="${INK}" stroke-width="8"/><path d="M24 46q4 4 9 0" fill="none" ${L3}/><path d="M24 56q5 4 9 1" fill="none" ${L3}/><path d="M80 50l10 2-9 5z" fill="${INK}"/><path d="M8 34h8l-8 9h8M14 14h10L14 25h10" fill="none" ${L3}/>`,
+  tand:`<path d="M10 94V52h80v42z" fill="#FFF8E1" ${L5}/><path d="M4 54Q8 18 50 10q42 8 46 44z" fill="#BDE0FF" ${L5}/><path d="M34 34q8-8 16-3q8-5 16 3q4 8-2 18q-2 10-6 10q-4 0-5-9q-1-4-3-4t-3 4q-1 9-5 9q-4 0-6-10q-6-10-2-18z" fill="#fff" ${L}/><path d="M40 94V78q10-12 20 0v16z" fill="#8A5CF6" ${L}/><path d="M16 66h14v12H16zM70 66h14v12H70z" fill="#FFE14D" ${L}/><path d="M50 10V2l12 4-12 4" fill="#F2542D" ${L3}/><g fill="#fff" ${L3}><path d="M10 96q-6-10 2-12q8 2 3 12zM88 96q-5-10 3-12q8 2 2 12z"/></g>`,
+  bad:`<path d="M50 92V74" stroke="${INK}" stroke-width="16"/><path d="M50 92V74" stroke="#3DB85A" stroke-width="8"/><path d="M6 46q-6 34 44 34t44-34q-10-10-22 2q-10-12-22 0q-12-12-22 0q-12-12-22-2z" fill="#FF8FC7" ${L5}/><ellipse cx="50" cy="48" rx="38" ry="10" fill="#7CC8F7" ${L}/><g fill="#fff" ${L3}><circle cx="24" cy="44" r="8"/><circle cx="36" cy="40" r="7"/><circle cx="78" cy="44" r="7"/></g><path d="M48 46q-4-12 6-12q2-10 12-9q9 2 8 10l6 3-6 4q-2 8-12 8H54z" fill="#FFD23F" ${L}/>${stip(67,32,2.4)}<path d="M20 92q30 8 60 0" fill="none" stroke="#3DB85A" stroke-width="7" stroke-linecap="round"/>`,
+  waslijn:`<path d="M8 96V18M92 96V18" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M8 96V18M92 96V18" stroke="#9A5B2A" stroke-width="5" stroke-linecap="round"/><path d="M8 24q42 14 84 0" fill="none" ${L}/><path d="M16 28q16 5 30 4l2 42q-5 7-9 0q-5 7-9 0q-5 6-9 0q-4 5-7-1z" fill="#fff" ${L}/><ellipse cx="27" cy="46" rx="3" ry="5" fill="${INK}"/><ellipse cx="38" cy="47" rx="3" ry="5" fill="${INK}"/><path d="M28 60q5-5 10 0" fill="none" ${L3}/><path d="M56 32l14-1 1 17q-3 4-5 0q-3 4-5 0q-3 4-5 0z" fill="#fff" ${L3}/>${stip(61,38,1.8)}${stip(67,38,1.8)}<path d="M76 30l10-3v16l8 6-4 6-15-7z" fill="#F2542D" ${L3}/><path d="M20 24v9M42 28v9M58 28v7M68 28v7M80 26v7" stroke="#FFC93C" stroke-width="4" stroke-linecap="round"/>`,
+  lach:`<path d="M52 24Q50 8 66 4" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M52 24Q50 8 66 4" fill="none" stroke="#3DB85A" stroke-width="7" stroke-linecap="round"/><ellipse cx="22" cy="58" rx="20" ry="33" fill="#FF8A1C" ${L5}/><ellipse cx="78" cy="58" rx="20" ry="33" fill="#FF8A1C" ${L5}/><ellipse cx="50" cy="58" rx="28" ry="37" fill="#FF9F1C" ${L5}/><path d="M24 44q9-14 18 0zM58 44q9-14 18 0z" fill="#FFE14D" ${L}/><path d="M16 58q34 12 68 0q-4 30-34 30T16 58z" fill="#FFE14D" ${L}/><path d="M30 62v8h9v-7M58 63v8h10v-10M46 87v-8h9v8" fill="#FF9F1C" ${L3}/>`,
+  bed:`<path d="M6 94V22M94 94V44" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M6 94V22M94 94V44" stroke="#9A5B2A" stroke-width="6" stroke-linecap="round"/><path d="M6 62h88v16H6z" fill="#9A5B2A" ${L}/><path d="M12 50q0-10 12-10h12q8 0 8 10v12H12z" fill="#fff" ${L}/><path d="M34 62q2-20 20-20h28q12 0 12 20z" fill="#8A5CF6" ${L}/><path d="M56 43l-4 18M74 43l2 18" ${L3}/><path d="M14 78h72v16H14z" fill="${INK}"/><circle cx="34" cy="87" r="5" fill="#FFE14D"/><circle cx="50" cy="87" r="5" fill="#FFE14D"/><circle cx="35" cy="88" r="2" fill="${INK}"/><circle cx="49" cy="88" r="2" fill="${INK}"/><path d="M62 96q0-10 8-10q9 0 8 10" fill="#2ED3A8" ${L3}/>`,
+  drol:`<path d="M10 92q-8-18 12-22q-8-16 12-20q-4-14 14-18q2-12 12-20q0 12 6 18q14 4 8 20q18 4 10 20q20 4 10 22z" fill="#8A5A34" ${L5}/><path d="M24 71q26 9 50 0M36 51q16 6 30 0" fill="none" ${L3}/><circle cx="40" cy="62" r="6" fill="#fff" ${L3}/><circle cx="60" cy="62" r="6" fill="#fff" ${L3}/>${stip(41,63,2.6)}${stip(59,63,2.6)}<path d="M38 78q12 10 24 0z" fill="${INK}"/><path d="M12 40q-6-8 0-14t0-14M88 40q6-8 0-14t0-14" fill="none" stroke="#7FA650" stroke-width="5" stroke-linecap="round"/><g ${L3}><ellipse cx="26" cy="22" rx="5" ry="3.6" fill="${INK}"/><path d="M24 18l-5-6M28 18l4-6"/><ellipse cx="78" cy="48" rx="5" ry="3.6" fill="${INK}"/><path d="M76 44l-4-6M80 44l5-5"/></g>`,
+  voetstap:`<ellipse cx="50" cy="62" rx="48" ry="32" fill="#C79B5E" ${L5}/><path d="M50 90Q22 88 24 66q0-10 8-14L22 34q2-6 8-3l12 15l2-26q6-8 12 0l2 26l12-15q6-3 8 3L68 52q8 4 8 14q2 22-26 24z" fill="#5FB3F3" ${L}/><path d="M36 72q7-5 14 0t14 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M56 60q6-8 13-4q4 5 0 8h-12q-3-2-1-4zM68 58l5 1-4 3" fill="#FFD23F" ${L3}/>`,
+  skelet:`<path d="M2 92q48-12 96 0" fill="none" stroke="#C79B5E" stroke-width="8" stroke-linecap="round"/><g fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"><path d="M6 60Q20 30 46 34Q64 36 68 22M34 34v26M46 34v28M57 34v24M26 62v26M60 58v30"/></g><g fill="none" stroke="#FFF8E1" stroke-width="6" stroke-linecap="round"><path d="M6 60Q20 30 46 34Q64 36 68 22M34 34v26M46 34v28M57 34v24M26 62v26M60 58v30"/></g><path d="M60 20Q60 4 76 4q20 2 20 15q0 9-10 9l-1 8H72l-1-7q-11-1-11-9z" fill="#FFF8E1" ${L}/><circle cx="74" cy="15" r="5" fill="${INK}"/><path d="M76 30v6M81 30v6" ${L3}/><path d="M22 90h12M56 90h12" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M22 90h12M56 90h12" stroke="#FFF8E1" stroke-width="5" stroke-linecap="round"/>`
+});
+/* --- spullen in de nieuwe huisjes --- */
+const EITJE=(x,y,s,k)=>`<g transform="translate(${x} ${y}) scale(${s})">${tP("M0 0q-14-1-14-17q1-18 14-23q13 5 14 23q0 16-14 17z",k,L)}<circle cx="-5" cy="-24" r="3" fill="${INK}" opacity=".25"/><circle cx="5" cy="-14" r="3.6" fill="${INK}" opacity=".25"/></g>`;
+const BOTJE=(x,y,b,d)=>`<g transform="translate(${x} ${y}) rotate(${d||0})">${[[INK,3.5],["#FFF8E1",0]].map(([k,m])=>`<path d="M0 0h${b}" stroke="${k}" stroke-width="${9+m*2}" stroke-linecap="round"/>`+[[-2,-6],[-2,6],[b+2,-6],[b+2,6]].map(([a,c])=>`<circle cx="${a}" cy="${c}" r="${7+m}" fill="${k}"/>`).join("")).join("")}</g>`;
+Object.assign(OPDEGROND,{
+  bloempot:[62,118,"twinkel",krul("M31 86V44",11,INK)+krul("M31 86V44",4,"#3DB85A")+madelief(31,28,17)+stip(27,27,2.2)+stip(35,27,2.2)+tP("M27 32q4 4 8 0",0,L3)+tP("M10 84h42l-6 30H16z","#FF8FC7")+tV(6,78,50,12,3,"#FFC93C")],
+  eikelwieg:[104,72,"boing",tP("M12 66q40 10 80 0",0,L5)+tP("M10 32q2 34 42 34t42-34z","#C98A4B")+tP("M6 34Q8 6 40 8l4 26z","#9A5B2A")+tP("M44 34q4-12 22-12t26 12z","#FFF8E1")+tC(56,28,9,HUID)+tP("M52 28q2 2 4 0M58 28q2 2 4 0",0,L3)+tP("M14 26l24-4M18 16l22 4",0,L3)],
+  tandenpot:[64,84,"munten",tP("M10 24h44v48q-22 12-44 0z","#DDF6FF")+[[18,64],[31,68],[44,64],[24,54],[38,55],[31,44]].map(([x,y])=>tP(`M${x-6} ${y-5}q3-4 6-1q3-3 6 1q1 5-2 10q-3 1-4-4q-1 5-4 4q-3-5-2-10z`,"#fff",L3)).join("")+tV(6,12,52,14,4,"#8A5CF6")+tC(32,8,6,"#FFC93C")],
+  libelle:[72,110,"zoef",tP("M36 104V46",0,L5)+tV(16,98,40,8,4,HT)+tP("M34 38Q6 12 4 30t30 14zM38 38Q66 12 68 30t-30 14z","#BFEAFB")+tP("M36 30v28",0,`stroke="${INK}" stroke-width="13" stroke-linecap="round"`)+krul("M36 30v28",6,"#2ED3A8")+tC(36,24,8,"#2ED3A8")+stip(33,23,2)+stip(39,23,2)],
+  piano:[116,104,"harp",tP("M10 98V60M106 98V60",0,L5)+tV(6,6,104,52,5,"#4A3F75")+tV(2,54,112,16,3,"#fff")+tP("M14 54v16M26 54v16M38 54v16M50 54v16M62 54v16M74 54v16M86 54v16M98 54v16",0,L3)+tP("M20 54v9M32 54v9M56 54v9M68 54v9M80 54v9",0,`stroke="${INK}" stroke-width="6"`)+tV(38,14,40,28,2,"#FFF8E1",L3)+tT(58,36,"♪ ♫",20)],
+  wasmand:[86,84,"giechel",tP("M20 44Q14 6 42 6t30 38z","#fff")+tE(36,26,4,6,INK,"")+tE(50,26,4,6,INK,"")+tP("M39 38q4-4 8 0",0,L3)+tP("M8 42h70l-8 38H16z","#E8B77A")+tP("M12 54h62M14 66h58M30 42l3 38M43 42v38M56 42l-3 38",0,L3)],
+  doodskop:[74,66,"klop",tP("M8 30Q8 4 37 4t29 26q0 14-10 18v12H18V48Q8 44 8 30z","#FFF8E1")+tE(26,30,8,9,INK,"")+tE(48,30,8,9,INK,"")+tP("M34 44l3-6 3 6z",INK,L3)+tP("M29 52v8M37 52v8M45 52v8",0,L3)],
+  zaklamp:[78,52,"ding",tP("M52 8l22-6v46l-22-6z","#FFE14D")+tV(6,14,48,22,5,"#F2542D")+tV(22,8,12,8,2,"#FFF8E1",L3)+tP("M12 20v10M18 20v10",0,L3)],
+  nest:[112,70,"kwak",EITJE(36,52,1,"#A8E6D6")+EITJE(76,52,1,"#FFB3D9")+EITJE(56,54,1.12,"#FFE08A")+tP("M6 42q50 16 100 0q-4 24-20 24H26Q10 66 6 42z","#C98A4B")+tP("M14 52l20 6M40 56l22 4M70 58l26-8M24 62l-10-2M88 62l10-4",0,L3)],
+  bot:[104,48,"klop",BOTJE(16,24,72,0)],
+  schedel:[116,84,"brul",tP("M6 76Q0 20 50 10q40-4 60 26q4 14-8 18l-40 4 2 12-10 8z","#FFF8E1")+tC(46,34,10,INK,"")+tC(98,34,3.5,INK,"")+tP("M62 58l4 9 5-10M78 56l4 9 5-10M93 54l3 8 5-11",0,L3)+tP("M22 78q24-4 34 0",0,L)],
+  potje:[70,62,"scheet",tP("M10 18h50l-6 34H16z","#5FB3F3")+tE(35,18,28,9,"#fff")+tE(35,18,16,5,"#8EC5E8",L3)+tP("M60 24q12 0 8 12q-4 8-12 6",0,L)+tP("M14 52h42v6H14z","#5FB3F3")],
+  varenpot:[78,110,"plop",tP("M39 74Q30 42 6 40q12 8 16 20q-8-2-14 2q20 0 31 12zM39 74Q48 42 72 40q-12 8-16 20q8-2 14 2q-20 0-31 12z","#3DA04A")+tP("M39 76Q26 40 39 6q13 34 0 70z","#5DBB4A")+tP("M18 74h42l-6 32H24z","#E8891C")+tP("M18 86h42",0,L3)]
+});
+Object.assign(AANDEMUUR,{
+  vlinders:[88,62,"tover",tV(3,3,82,54,4,"#FFF8E1")+[[24,30,"#FF8FC7"],[62,30,"#5FB3F3"]].map(([x,y,k])=>tP(`M${x} ${y}q-16-18-16-4t16 8M${x} ${y}q16-18 16-4t-16 8M${x} ${y+4}q-12 14-10 2M${x} ${y+4}q12 14 10 2`,k,L3)+tP(`M${x} ${y-8}v20`,0,L)).join("")],
+  bloemslinger:[118,50,"twinkel",krul("M4 8q54 46 110 0",7,INK)+krul("M4 8q54 46 110 0",3,"#3DB85A")+[[18,18],[40,28],[62,31],[84,26],[104,15]].map(([x,y],i)=>DRAAG.bloem(x,y)+tC(x,y,4,["#FF8FC7","#FFC93C","#8A5CF6","#5FB3F3","#F2542D"][i],L3)).join("")],
+  spookportret:[66,82,"giechel",tV(3,3,58,74,4,"#FFC93C")+tV(11,11,42,58,2,"#4A3F75",L3)+tP("M17 66Q16 24 32 22t15 44q-4 5-7 0q-4 5-8 0q-4 5-8 0q-4 5-7 0z","#fff",L3)+tC(27,38,3,INK,"")+tC(37,38,3,INK,"")+tE(32,48,3,4,INK,"")],
+  vleermuizen:[104,56,"zoef",[[26,20,1],[74,34,.8]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${tP("M0-2q-8-12-24-10q4 6 2 14q8-4 12 4q4-4 10 4q6-8 10-4q4-8 12-4q-2-8 2-14Q8-14 0-2z","#6E6296",L3)}<circle cx="-3" cy="0" r="1.8" fill="#FFE14D"/><circle cx="3" cy="0" r="1.8" fill="#FFE14D"/></g>`).join("")],
+  bottenlijst:[92,60,"klop",tV(3,3,86,52,4,HT)+tV(11,11,70,36,2,"#FFF1D6",L3)+BOTJE(30,24,30,18)],
+  pootje:[64,74,"boem",tV(3,3,58,66,4,"#FFF8E1")+tP("M32 60q-16-2-14-16q1-6 5-7l-6-12q2-6 6-1l6 9 1-15q3-6 6 0l1 15 6-9q5-5 6 1l-6 12q5 2 5 8q1 13-16 15z","#8ED35E",L3)]
+});
+Object.assign(SOORT,{
+  bloem:{g:["bloempot","eikelwieg","libelle","gieter","poef","harp","plant","zonnebloem"],m:["bloemslinger","vlinders","hangplant"]},
+  spookhuis:{g:["wasmand","kaarsen","pompoen","staandeklok","doodskop","kat","kapstok","bezem"].filter(n=>OPDEGROND[n]),m:["spookportret","web","vleermuizen"]},
+  ei:{g:["nest","varenpot","bot","stenen","kampvuur","houtstapel","schedel"],m:["pootje","rotstekening","bottenlijst"]}
+});
+EIGEN.push(
+  {g:["kijker","tandenpot"],m:["sterrenkaart"]}, {g:["bloempot","gieter"],m:["bloemslinger"]}, {g:["spiegel","libelle"],m:["vlinders"]}, {g:["libelle","harp"],m:["vlieger"]}, {g:["eikelwieg","kruiwagen"],m:["vogelkooi"]},
+  {g:["zaklamp","wasmand"],m:["spookportret"]}, {g:["wasmand","spinnewiel"],m:["web"]}, {g:["kaarsen","staandeklok"],m:["vleermuizen"]}, {g:["piano","pompoen"],m:["noten"]}, {g:["spiegel","kaptafel"],m:["spookportret"]},
+  {g:["nest","potje"],m:["pootje"]}, {g:["stenen","kruiwagen"],m:["rotstekening"]}, {g:["schedel","bot"],m:["foto"]}, {g:["taart","nest"],m:["bottenlijst"]}, {g:["kijker","varenpot"],m:["sterrenkaart"]}
+);
+Object.assign(MUUR,{
+  bloem:(b,h,y,k,u)=>{ const a=meng(k,"#FFF8E1",.6), l=meng(k,"#FFF8E1",.78), n=Math.max(4,Math.round(b/(86*u))), w=b/n; let s="", g=""; for(let i=0;i<n;i++) s+=`<path d="M${i*w} ${y}Q${i*w-w*.1} ${y*.3} ${(i+.5)*w} -9Q${(i+1)*w+w*.1} ${y*.3} ${(i+1)*w} ${y}z" fill="${i%2?a:l}"/>`; for(let i=0;i<b/(26*u);i++){ const x=(i+.5)*26*u, z=(7+8*ruis(i,1,97))*u; g+=`M${x-5*u} ${y-z}L${x} ${y+3}L${x+6*u} ${y-z*.8}` }
+    return vlak(0,0,b,y,meng(k,"#FFF8E1",.5))+s+vlak(0,y,b,h-y,"#8FD98A")+flauw(g,4*u,"#5DBB6A")+Array.from({length:Math.ceil(b/(74*u))},(_,i)=>`<circle cx="${(i+.3+.5*ruis(i,3,97))*74*u}" cy="${y+(h-y)*(.25+.5*ruis(i,4,97))}" r="${4*u}" fill="${["#fff","#FFD23F","#FF8FC7"][i%3]}"/>`).join("") },
+  spookhuis:(b,h,y,k,u)=>{ const a=meng(k,"#6E6296",.45), l=meng(a,"#FFFFFF",.14); let s=vlak(0,0,b,y,a), d=""; const st=46*u; for(let x=0,i=0;x<b;x+=st,i++) if(i%2) s+=vlak(x,0,st,y,l); for(let i=0;i<b/(150*u);i++){ const x=(i+.2+.6*ruis(i,1,98))*150*u, q=y*(.2+.5*ruis(i,2,98)); d+=`M${x} ${q}l${10*u} ${14*u}l${-6*u} ${10*u}l${12*u} ${18*u}` } const p=y-34*u;
+    return s+flauw(d,3)+vlak(0,p,b,34*u,meng(a,"#2B1B5A",.35))+tP(`M-5 ${p}H${b+5}`,0,L)+plankvloer(b,h,y,"#8C7FAB",u) },
+  ei:(b,h,y,k,u)=>{ let s="", d=""; for(let i=0;i<b*y/(9000*u*u);i++) s+=`<ellipse cx="${ruis(i,1,99)*b}" cy="${ruis(i,2,99)*y}" rx="${(9+12*ruis(i,3,99))*u}" ry="${(7+9*ruis(i,4,99))*u}" fill="${meng(k,"#FFF3D9",.62)}"/>`; let z=`M-9-9V${16*u}`; for(let x=0,i=0;x<b+30*u;x+=26*u,i++) z+=`L${x} ${(i%2?14:36)*u}`; for(let i=0;i<3;i++){ const x=(i+.3+.4*ruis(i,5,99))*b/3; d+=`M${x} ${y}l${8*u}-${20*u}l-${8*u}-${14*u}l${10*u}-${16*u}` }
+    return vlak(0,0,b,y,"#FFF3D9")+s+flauw(d,3)+tP(z+`V-9z`,meng(k,"#FFF3D9",.2),L)+vlak(0,y,b,h-y,"#DDBB7C")+flauw(Array.from({length:Math.ceil(b/(60*u))},(_,i)=>`M${i*60*u+20*ruis(i,6,99)} ${y+(h-y)*(.3+.5*ruis(i,7,99))}q${12*u}-${6*u} ${24*u} 0`).join(""),3) }
+});
+Object.assign(TAFEL,{ bloem:["#CDEFB5","bobbel"], spookhuis:["#BBAAD8","hout"], ei:["#EAD7A4","bobbel"] });
+
 
 /* ================= STREKEN, HUISJES EN PLEKKEN ================= */
 const STREEK=[
@@ -945,9 +1167,14 @@ const STREEK=[
   {naam:"Lichteiland",  gras:"#9ADB6B", spikkel:"#7DC44F", weg:"#F6DFA0", bomen:["palm","palm","struik","steen"], dicht:.2},
   {naam:"Heksenmoeras", gras:"#8C9E5A", spikkel:"#748748", weg:"#B79B6C", bomen:["kaal","riet","kaal","padstoel","riet"], dicht:.24},
   {naam:"Toverbergen",  gras:"#A9C39A", spikkel:"#8EAC80", weg:"#D8C9A6", bomen:["berg2","den2","steen","den1","kristal"], dicht:.22},
-  {naam:"Drakenland",   gras:"#EEF6FC", spikkel:"#CFE2F0", weg:"#D3CBE0", bomen:["sneeuwden","sneeuwden","kristal","berg3"], dicht:.17}
+  {naam:"Drakenland",   gras:"#EEF6FC", spikkel:"#CFE2F0", weg:"#D3CBE0", bomen:["sneeuwden","sneeuwden","kristal","berg3"], dicht:.17},
+  {naam:"Elfentuin",    gras:"#A5E5B4", spikkel:"#83CE98", weg:"#F6DFA0", bomen:["tulp","madelief","klokjes","tulp2","madelief","roze"], dicht:.25},
+  {naam:"Spokenheuvel", gras:"#9A8CC4", spikkel:"#8072AC", weg:"#CFC3E0", bomen:["spookboom","kaal","pompoen","hek","spookboom","padstoel"], dicht:.22},
+  {naam:"Dinodal",      gras:"#CFD96A", spikkel:"#B2BE4C", weg:"#EBCB8B", bomen:["boomvaren","palm","varen","steen","varen","boomvaren"], dicht:.24}
 ];
-// de 28 huisjes, in de volgorde van de reis. x,y is het huisje; de deur is het vakje eronder.
+// de reis gaat van 0 tot en met 5, dan 7, 8 en 9, en pas daarna naar Drakenland (6). Nieuwe streken, huisjes, plekken en poorten komen
+// altijd achteraan in de lijst: de nummers staan in de bewaarde reizen
+// de huisjes. Nummer 27 is het kasteel van de grote draak, daar eindigt de reis. x,y is het huisje; de deur is het vakje eronder.
 // spel: welk raadsel, l: hoe moeilijk (1 tot 4), n: hoeveel achter elkaar
 const HUISJES=[
   {x:9, y:46,r:0,huis:"monster",k:"#FFB020",wie:"monster",wk:"roze",  naam:"Oma Bol",   draag:{bril:1},          spel:"rijtje",  l:1,n:3},
@@ -977,7 +1204,22 @@ const HUISJES=[
   {x:59,y:8, r:6,huis:"grot",k:"#8893B5",wie:"draak",wk:"groen",       naam:"Rookje",   draag:{sjaal:1},         spel:"raadsel", l:4,n:3},
   {x:46,y:6, r:6,huis:"grot",k:"#9FB4CF",wie:"draak",wk:"blauw",       naam:"IJstand",  draag:{},                spel:"lichten", l:1,n:1},
   {x:35,y:10,r:6,huis:"grot",k:"#A08BB8",wie:"draak",wk:"paars",       naam:"Knetter",  draag:{bril:1},          spel:"doolhof", l:3,n:1},
-  {x:16,y:7, r:6,huis:"burcht",k:"#F2542D",wie:"draak",wk:"rood",      naam:"Goudvuur", draag:{},                spel:"slot",    l:4,n:3}
+  {x:16,y:7, r:6,huis:"burcht",k:"#F2542D",wie:"draak",wk:"rood",      naam:"Goudvuur", draag:{},                spel:"slot",    l:4,n:3},
+  {x:77,y:39,r:7,huis:"bloem",k:"#FF8FC7",wie:"elf",wk:"roze",  naam:"Lila",      draag:{},        spel:"sterren", l:1,n:2},
+  {x:90,y:38,r:7,huis:"bloem",k:"#FFB020",wie:"elf",wk:"oranje",naam:"Dauwtje",   draag:{bloem:1}, spel:"draden",  l:1,n:2},
+  {x:84,y:43,r:7,huis:"bloem",k:"#A78BFA",wie:"elf",wk:"paars", naam:"Flap",      draag:{bril:1},  spel:"spiegel", l:1,n:2},
+  {x:76,y:47,r:7,huis:"bloem",k:"#F2766B",wie:"elf",wk:"rood",  naam:"Zoef",      draag:{sjaal:1}, spel:"streep",  l:1,n:3},
+  {x:92,y:47,r:7,huis:"bloem",k:"#6FB8FF",wie:"elf",wk:"blauw", naam:"Madelief",  draag:{},        spel:"doolhof", l:2,n:1},
+  {x:79,y:29,r:8,huis:"spookhuis",k:"#8A7BC0",wie:"spook",wk:"rood",  naam:"Boe",     draag:{},        spel:"zaklamp", l:1,n:2},
+  {x:91,y:29,r:8,huis:"spookhuis",k:"#6FA39B",wie:"spook",wk:"groen", naam:"Laken",   draag:{sjaal:1}, spel:"knoop",   l:1,n:3},
+  {x:78,y:21,r:8,huis:"spookhuis",k:"#B07FA8",wie:"spook",wk:"roze",  naam:"Sliert",  draag:{bloem:1}, spel:"donker",  l:2,n:1},
+  {x:86,y:25,r:8,huis:"spookhuis",k:"#7F93CF",wie:"spook",wk:"blauw", naam:"Griebel", draag:{},        spel:"streep",  l:2,n:3},
+  {x:93,y:21,r:8,huis:"spookhuis",k:"#C08A6A",wie:"spook",wk:"oranje",naam:"Bibber",  draag:{bril:1},  spel:"spiegel", l:2,n:2},
+  {x:90,y:13,r:9,huis:"ei",k:"#3DB85A",wie:"dino",wk:"groen", naam:"Stamper", draag:{},        spel:"pad",     l:1,n:2},
+  {x:93,y:7, r:9,huis:"ei",k:"#2F7BEA",wie:"dino",wk:"blauw", naam:"Kiezel",  draag:{bril:1},  spel:"schuif",  l:1,n:2},
+  {x:83,y:8, r:9,huis:"ei",k:"#F2542D",wie:"dino",wk:"rood",  naam:"Botje",   draag:{sjaal:1}, spel:"puzzel",  l:1,n:2},
+  {x:78,y:13,r:9,huis:"ei",k:"#FFB020",wie:"dino",wk:"oranje",naam:"Hapje",   draag:{bloem:1}, spel:"draden",  l:2,n:2},
+  {x:76,y:6, r:9,huis:"ei",k:"#8A5CF6",wie:"dino",wk:"paars", naam:"Nekkie",  draag:{},        spel:"sterren", l:2,n:2}
 ];
 HUISJES.forEach((h,i)=>h.id=i);
 // begroeting per bewoner; op het eind, als het lampje al brandt, zegt iedereen hetzelfde
@@ -1009,7 +1251,22 @@ const HALLO=[
   "Grrr, hallo! Ik ben Rookje. Alleen slimme koppen raden dit.",
   "Brrr, ik ben IJstand. Krijg jij alle lampen tegelijk aan?",
   "Hallo, ik ben Knetter. Zoek eerst de sleutel, en dan het lampje.",
-  "Zo zo. Jij bent ver gekomen. Ik ben Goudvuur, de grote draak. Drie raadsels nog, dan gaat mijn lampje weer aan."
+  "Zo zo. Jij bent ver gekomen. Ik ben Goudvuur, de grote draak. Drie raadsels nog, dan gaat mijn lampje weer aan.",
+  "Hihi, ik ben Lila! De sterren zijn uit de lucht gevallen. Maak jij het plaatje weer heel?",
+  "Hoi, ik ben Dauwtje. Elke bloem wil naar zijn vriendje toe. Help je mee?",
+  "Dag, ik ben Flap. Mijn vlinder is maar half af. Maak jij de andere vleugel?",
+  "Pas op, ik ben Zoef! Ik vlieg alles in één keer. Kun jij dat ook?",
+  "Hallo, ik ben Madelief. Mijn tuin is een doolhof geworden. Vind jij het lampje?",
+  "Boe! O, ik ben zelf Boe. Het licht is kapot, en mijn broertjes hebben zich verstopt. Zoek jij ze?",
+  "Oei oei, ik ben Laken. Al mijn touwen zitten in de knoop!",
+  "Hallo, ik ben Sliert. In mijn gang is het pikdonker. Durf jij?",
+  "Hoi, ik ben Griebel. Ik mag door elke gang maar één keer spoken. Lukt jou dat?",
+  "Brr, ik ben Bibber. Ik kijk in de spiegel, maar ik zie mezelf niet! Maak jij mijn spiegelbeeld?",
+  "Rawr, ik ben Stamper! Breng jij mijn ei naar het nest? Niet laten vallen, hoor!",
+  "Oef, ik ben Kiezel. Er liggen stenen voor de deur. Mijn kindje kan er niet uit!",
+  "Hallo, ik ben Botje. Iemand is op mijn foto gaan staan. O ja, dat was ik zelf.",
+  "Mjam, ik ben Hapje. Elke dino wil naar zijn eigen ei. Wijs jij de weg?",
+  "Hallo daar beneden, ik ben Nekkie. Ik kan bijna bij de sterren. Maak jij het plaatje af?"
 ];
 // wat er bijzonder is aan een plek. x,y is de plek zelf, je staat eronder.
 // zelf: de tekst noemt de naam al. Bij de andere zegt de stem eerst de naam
@@ -1027,38 +1284,57 @@ const VONDSTEN=[
   {x:60,y:28,svg:"stenen",naam:"De tovercirkel",   t:"Deze stenen zijn heel oud. Als de zon ondergaat, gaat de ster gloeien."},
   {x:66,y:27,svg:"grot",  naam:"De echogrot",      t:"Roep maar eens heel hard hallo. Hoor je wat er terugkomt?"},
   {x:40,y:8, svg:"ei",    naam:"Het drakenei",     zelf:1,t:"Een drakenei! Het beweegt. Er zit vast een klein draakje in."},
-  {x:63,y:12,svg:"sneeuw",naam:"Het sneeuwmonster",t:"Dit monster is dol op kou. Hij wil je graag een knuffel geven. Brrr!"}
+  {x:63,y:12,svg:"sneeuw",naam:"Het sneeuwmonster",t:"Dit monster is dol op kou. Hij wil je graag een knuffel geven. Brrr!"},
+  {x:81,y:36,r:7,svg:"hommel",naam:"De slapende hommel",t:"Deze hommel snurkt. Hij heeft veel te veel honing gesnoept."},
+  {x:85,y:49,r:7,svg:"tand",  naam:"Het tandenpaleis",  t:"Hier bewaart de tandenfee alle melktanden. Ze poetst ze elke avond. Allemaal!"},
+  {x:73,y:42,r:7,svg:"bad",   naam:"Het bloemenbad",    t:"In deze bloem gaan de elfjes in bad. Het eendje is net zo groot als zijzelf."},
+  {x:85,y:20,r:8,svg:"waslijn",naam:"De waslijn",       t:"Hier hangen de spoken te drogen. Eentje is gekrompen in de was."},
+  {x:82,y:23,r:8,svg:"lach",  naam:"De lachende pompoen",t:"Deze pompoen lacht al honderd jaar. Niemand weet nog waarom."},
+  {x:85,y:30,r:8,svg:"bed",   naam:"Het enge bed",      t:"Onder dit bed woont een monster. Hij is bang voor het kind dat erin slaapt."},
+  {x:87,y:6, r:9,svg:"drol",  naam:"De reuzendrol",     t:"Bah, een dinodrol! Hij is groter dan jij. En hij is nog warm ook."},
+  {x:81,y:4, r:9,svg:"voetstap",naam:"De reuzenvoetstap",t:"Een dino heeft hier in de modder gestapt. Nu is het een zwembad voor eendjes."},
+  {x:85,y:13,r:9,svg:"skelet",naam:"De oude botten",    t:"Dit was een heel grote dino. Alleen zijn teennagel is al groter dan jouw hoofd."}
 ];
 VONDSTEN.forEach((v,i)=>v.id=i);
 // afsluitingen: ze gaan open als er in streek r genoeg lampjes branden
-const NODIG=3;
+const NODIG=3, nodig=n=>POORTEN[n].nodig||NODIG;
 const POORTEN=[
   {r:0,soort:"boom",  vakken:[[13,34],[13,35]], kijk:[13,34.5]},
   {r:1,soort:"brug",  vakken:null,              kijk:[24,33]},     // de vakken van de rivier, zie maakWereld
   {r:2,soort:"boot",  vakken:null,              kijk:[46.6,45]},
   {r:3,soort:"mist",  vakken:[[35,30],[35,31]], kijk:[35,30.6]},
   {r:4,soort:"poort", vakken:[[46,24],[47,24]], kijk:[46.5,24]},
-  {r:5,soort:"ijs",   vakken:[[57,16],[57,17]], kijk:[57,16.6]},
-  {r:6,soort:"ketting",vakken:[[16,8]],         kijk:[16,8]}
+  {r:9,soort:"ijs",   vakken:[[69,9],[70,9],[57,16],[57,17]], kijk:[69.5,9], ook:[57,16.6], nodig:4},  // twee ijsmuren: vanuit het Dinodal en vanuit de Toverbergen
+  {r:6,soort:"ketting",vakken:[[16,8]],         kijk:[16,8]},
+  {r:5,soort:"haag",  vakken:[[70,35],[71,35]], kijk:[70.5,35]},
+  {r:7,soort:"web",   vakken:[[84,32],[84,33]], kijk:[84,32.6], nodig:4},
+  {r:8,soort:"slaper",vakken:[[84,16],[84,17]], kijk:[84,16.6], nodig:4}
 ];
 const TEKST={
   "intro":"Alle lampjes in Monsterland zijn uit. Loop met de pijltjes naar een huisje. Ga naar binnen en los het raadsel op!",
   "pijltjes":"Gebruik de pijltjes maar!","deur":"Druk op het pijltje omhoog, dan ga je naar binnen.",
   "verder":"Fijn dat je er weer bent. We gaan verder met de reis!",
   "r|0":"Dit is Monsterdorp.","r|1":"Het Kabouterbos. Hier is het donker tussen de bomen.","r|2":"De Eenhoornwei. Wat ruikt het hier lekker!","r|3":"Het Lichteiland, midden in de zee.","r|4":"Het Heksenmoeras. Pas op je voeten!","r|5":"De Toverbergen. Wat is het hier hoog!","r|6":"Drakenland. Hier ligt altijd sneeuw.",
+  "r|7":"De Elfentuin. De bloemen zijn hier groter dan jij!","r|8":"De Spokenheuvel. Hier is het nooit helemaal licht.","r|9":"Het Dinodal. Voel jij de grond ook trillen?",
   "p0|dicht":"Er ligt een boom over het pad. Als er in Monsterdorp drie lampjes branden, tillen we hem samen weg.",
   "p1|dicht":"De brug is kapot. Als er in het Kabouterbos drie lampjes branden, maken de kabouters hem weer heel.",
   "p2|dicht":"De boot vaart nog niet uit. Eerst moeten er in de Eenhoornwei drie lampjes branden.",
   "p3|dicht":"Wat een dikke mist! Als er op het eiland drie lampjes branden, schijnt de vuurtoren hem weg.",
   "p4|dicht":"De poort zit op slot. De heksen hebben de sleutel. Laat eerst drie lampjes branden in het moeras.",
-  "p5|dicht":"Een muur van ijs! De tovenaars kunnen hem smelten als er in de bergen drie lampjes branden.",
+  "p5|dicht":"Een muur van ijs! Hierachter wonen de draken. Als er in het Dinodal vier lampjes branden, duwen de dino's hem om.",
   "p6|dicht":"Het kasteel van Goudvuur zit nog dicht. Laat eerst de andere drie lampjes in Drakenland branden.",
   "p0|open":"Hoera, de boom is weg! Je kunt nu naar het Kabouterbos.",
   "p1|open":"De kabouters hebben de brug gemaakt! Je kunt nu naar de Eenhoornwei.",
   "p2|open":"De boot ligt klaar! Vaar maar naar het eiland.",
   "p3|open":"De vuurtoren schijnt de mist weg! Ga terug met de boot. Dan kun je naar het Heksenmoeras.",
   "p4|open":"De heksen hebben de poort opengemaakt! Je kunt nu naar de Toverbergen.",
-  "p5|open":"Het ijs is gesmolten! Je kunt nu naar Drakenland.",
+  "p5|open":"Krak, boem! De dino's hebben het ijs omgeduwd. Je kunt nu naar Drakenland.",
+  "p7|dicht":"Een haag vol doorns. Au! Als er in de Toverbergen drie lampjes branden, maken de elfjes hem open.",
+  "p8|dicht":"Een reuzenweb! Als er in de Elfentuin vier lampjes branden, verhuist de spin.",
+  "p9|dicht":"Er slaapt een dino op het pad. Hij snurkt! Als er op de Spokenheuvel vier lampjes branden, maken de spoken hem wakker.",
+  "p7|open":"De haag gaat open! Je kunt nu naar de Elfentuin.",
+  "p8|open":"De spin is verhuisd. Je kunt nu naar de Spokenheuvel. Durf je?",
+  "p9|open":"Boe! De dino is wakker geschrokken en weggerend. Je kunt nu naar het Dinodal.",
   "p6|open":"Het kasteel van de grote draak is open. Durf jij naar binnen?",
   "beurten":"Jullie lopen om de beurt. Na elk huisje mag de volgende.",
   "wissel1":"Wissel! Nu mag de volgende lopen.","wissel2":"En nu mag de volgende! Pak de pijltjes maar.",
@@ -1096,6 +1372,19 @@ const TEKST={
   "hoger":"Het geheime getal is hoger.","lager":"Het geheime getal is lager.",
   "u|kluis2":"Raad de drie kleuren van de code. Een vol rondje betekent: goede kleur, goede plek. Een half rondje betekent: goede kleur, verkeerde plek.",
   "u|lichten":"Tik op een lamp. Die lamp en de lampen ernaast gaan dan aan of uit. Laat ze allemaal branden!",
+  "u|sterren":"Ga met je vinger van ster naar ster. Begin bij één en volg de getallen.",
+  "u|sterren2":"Ga met je vinger van ster naar ster. De getallen maken steeds dezelfde sprong.",
+  "u|draden":"Teken met je vinger een lijn tussen twee bloemen van dezelfde kleur. De lijnen mogen niet door elkaar.",
+  "u|draden2":"Teken met je vinger een lijn van elke dino naar het ei met dezelfde kleur. De lijnen mogen niet door elkaar.",
+  "u|spiegel":"Kleur de vakjes. De ene kant moet precies het spiegelbeeld worden van de andere kant.",
+  "u|streep":"Ga met je vinger over alle lijnen. Elke lijn mag maar één keer.",
+  "u|zaklamp":"Schuif met je vinger, dan schijnt de zaklamp. Zoek alle spookjes!",
+  "u|knoop":"Volg het touw van de lamp met je vinger. Welk spook houdt het vast?",
+  "u|donker":"Schuif met je vinger door de donkere gangen. Zoek het lampje!",
+  "u|pad":"Schuif het ei met je vinger over het pad. Blijf van de randen af!",
+  "pad|oeps":"Oeps! Het ei rolt een stukje terug.",
+  "u|schuif":"Schuif de stenen opzij. Dan kan de kleine dino naar buiten.",
+  "u|puzzel":"Alles ligt door elkaar! Sleep de stukjes naar de goede plek.",
   "t|kleur|rood":"Mijn vriend is rood.","t|kleur|blauw":"Mijn vriend is blauw.","t|kleur|groen":"Mijn vriend is groen.","t|kleur|geel":"Mijn vriend is geel.","t|kleur|paars":"Mijn vriend is paars.",
   "t|niet|rood":"Mijn vriend is niet rood.","t|niet|blauw":"Mijn vriend is niet blauw.","t|niet|groen":"Mijn vriend is niet groen.","t|niet|geel":"Mijn vriend is niet geel.","t|niet|paars":"Mijn vriend is niet paars.",
   "t|wel|bril":"Mijn vriend draagt een bril.","t|geen|bril":"Mijn vriend draagt geen bril.","t|wel|sjaal":"Mijn vriend draagt een sjaal.","t|geen|sjaal":"Mijn vriend draagt geen sjaal.",
@@ -1105,14 +1394,23 @@ HALLO.forEach((t,i)=>TEKST["h|"+i]=t);
 VONDSTEN.forEach((v,i)=>{ TEKST["v|"+i]=v.t; if(!v.zelf) TEKST["n|"+i]=v.naam+"!" });
 // wat zeggen de bewoners buiten als je ze tegenkomt? De eerste zin is de eerste begroeting
 const GEDAG={
-  monster:["Hoi!", "Hallo hallo!", "Joehoe! Hier ben ik!", "Kietel kietel!", "Boe! Grapje!", "Blubberdeblubber!", "Ik heb een sok opgegeten.", "Geef me de vijf!", "Ik heb wiebelbillen!", "Oeps, dat was een scheetje."],
-  kabouter:["Hoi, reus!", "Pas op mijn paddenstoel!", "Dag dag, wandelaar!", "Waar is mijn muts? O, op mijn hoofd!"],
-  eenhoorn:["Hihi, hallo!", "Ik poep glitters!", "Wil je een glitterkus?", "Huppel je mee?"],
-  heks:["Hihihi! Dag, schatje!", "Lust jij kikkersoep?", "Hokus pokus, hoi!", "Oeps, dat was mijn bezem."],
-  tovenaar:["Abracadabra, hallo!", "Simsalabim! Huh, er gebeurt niks.", "Dag, kleine vriend!", "Mijn baard kriebelt!"],
-  draak:["Grrr! O, hoi!", "Hatsjoe! Sorry, een beetje vuur.", "Heb jij een pannenkoek voor mij?", "Ik ben heel gevaarlijk. Grapje!"],
-  octopus:["Blub blub, hoi!", "Ik zwaai met acht armen!", "Wil je een natte knuffel?"],
-  zeemeermin:["Joehoe! Kom je zwemmen?", "Dag, landmonster!", "Spetter spetter spat!"]
+  monster:["Hoi!", "Hallo hallo!", "Joehoe! Hier ben ik!", "Kietel kietel!", "Boe! Grapje!", "Blubberdeblubber!", "Ik heb een sok opgegeten.", "Geef me de vijf!", "Ik heb wiebelbillen!", "Oeps, dat was een scheetje.",
+    "Er zit een erwt in mijn neus.", "Ik ruik naar oude kaas. Lekker, hè?", "Wie staat er op mijn teen? O, ikzelf."],
+  kabouter:["Hoi, reus!", "Pas op mijn paddenstoel!", "Dag dag, wandelaar!", "Waar is mijn muts? O, op mijn hoofd!",
+    "Er woont een slak in mijn laars.", "Ik ben niet klein. Jij bent gewoon te groot!", "Ik ben kampioen neuspeuteren.", "Mijn baard zit vast in mijn broek!"],
+  eenhoorn:["Hihi, hallo!", "Ik poep glitters!", "Wil je een glitterkus?", "Huppel je mee?",
+    "Mijn scheetjes ruiken naar aardbeien.", "Er zit een donut op mijn hoorn.", "Ik heb vier voeten en maar drie sokken."],
+  heks:["Hihihi! Dag, schatje!", "Lust jij kikkersoep?", "Hokus pokus, hoi!", "Oeps, dat was mijn bezem.",
+    "Mijn wrat heet Bob. Zeg maar dag tegen Bob.", "Wil jij een kikker worden? Nee? Jammer.", "Ik heb per ongeluk mijn kat groen getoverd."],
+  tovenaar:["Abracadabra, hallo!", "Simsalabim! Huh, er gebeurt niks.", "Dag, kleine vriend!", "Mijn baard kriebelt!",
+    "Ik toverde een konijn. Het werd een boterham.", "Waar is mijn bril? O, op mijn neus.", "Er zit een onderbroek op mijn hoofd. O nee, dat is mijn hoed."],
+  draak:["Grrr! O, hoi!", "Hatsjoe! Sorry, een beetje vuur.", "Heb jij een pannenkoek voor mij?", "Ik ben heel gevaarlijk. Grapje!",
+    "Mijn boterham is alweer verbrand.", "Kun jij even op mijn rug krabben?", "Ik ben bang voor muizen. Niet verder vertellen!"],
+  octopus:["Blub blub, hoi!", "Ik zwaai met acht armen!", "Wil je een natte knuffel?", "Ik heb acht handschoenen nodig. Acht!", "Ik zit in de knoop. Alweer."],
+  zeemeermin:["Joehoe! Kom je zwemmen?", "Dag, landmonster!", "Spetter spetter spat!", "Er zwemt een visje in mijn haar.", "Voetballen kan ik niet. Raad eens waarom?"],
+  elf:["Hihi, hoi!", "Ik slaap in een schoen. Hij stinkt een beetje.", "Pas op, natte vleugels!", "Ik tover jou om in een aardbei. Poef! O, mislukt.", "Heb jij nog een losse tand voor mij?", "Ik vloog net tegen een bloem. Boem!", "Een bij heeft mijn jurk geleend.", "Kun jij even aan mijn vleugel krabben?"],
+  spook:["Boe! Ben je geschrokken?", "Ik ben geen spook, ik ben een laken.", "Waar zijn mijn sokken? O ja, ik heb geen voeten.", "Ik ben bang in het donker.", "Ik vloog dwars door een muur. Au!", "Wie heeft mij in de wasmachine gestopt?", "Ik liet een windje, en toen vloog ik weg.", "Boe! Boe! Boe! Nu ben ik moe."],
+  dino:["Rawr! Dat betekent hallo.", "Mijn armpjes zijn te kort om te klappen.", "Stamp, stamp, stamp! Oeps, dat was een bloempje.", "Ik kan niet bij mijn eigen neus.", "Ik ben al miljoenen jaren oud, en ik moet nog steeds naar bed.", "Ruik jij ook iets? Dat was ik.", "Ik eet alleen blaadjes. En taart. En sokken.", "Heb jij ook zulke dikke billen?"]
 };
 Object.keys(GEDAG).forEach(s=>GEDAG[s].forEach((t,i)=>TEKST[`g|${s}|${i}`]=t));
 // in het huisje praat de bewoner met dezelfde stem als buiten: de begroeting (h|...) en deze zinnen, die elk soort wezen zelf zegt.
@@ -1189,7 +1487,7 @@ RAADSELS.forEach((l,i)=>l&&l.forEach((x,j)=>TEKST[`q|${i}|${j}`]=x[0]));
 const plaat=e=>!e?"":T_SVG[e]?svg(T_SVG[e]):`<span class="e">${e}</span>`;
 
 /* ================= DE WERELD: een raster van vakjes, steeds hetzelfde land ================= */
-const W=72, H=56;
+const W=100, H=56;
 const ZEE=0,GRAS=1,WATER=2,BLOK=3,VAAR=4,STEIGER=5;
 const idx=(x,y)=>y*W+x, binnen=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
 const ruis=(x,y,s)=>{ let n=Math.imul(x+101,374761393)+Math.imul(y+57,668265263)+Math.imul((s||0)+1,1274126177); n=Math.imul(n^(n>>>13),1274126177); return ((n^(n>>>16))>>>0)/4294967296 };
@@ -1200,9 +1498,10 @@ const DWALERS=[];                           // bewoners die buiten rondlopen
 const WATERLOPEN=[
   {p:[],soort:"rivier",b:1.05},
   {p:[],soort:"beek",b:.62},{p:[],soort:"beek",b:.62},{p:[],soort:"beek",b:.62},
-  {p:[],soort:"lava",b:.62}
+  {p:[],soort:"lava",b:.62},
+  {p:[],soort:"beek",b:.62},{p:[],soort:"slijm",b:.62},{p:[],soort:"beek",b:.62}
 ];
-const PLASSEN=[[13.5,42.6,1.9,1.15,"water"],[5.6,31.2,1.5,1,"water"],[36.5,38.6,2,1.2,"water"],[56.5,27.4,2.1,1.3,"water"],[34.6,21.4,2,1.1,"moeras"],[43.6,28.4,1.4,.9,"moeras"],[32,24.6,1.1,.7,"moeras"],[52.4,11,2.7,1.4,"ijs"]];
+const PLASSEN=[[13.5,42.6,1.9,1.15,"water"],[5.6,31.2,1.5,1,"water"],[36.5,38.6,2,1.2,"water"],[56.5,27.4,2.1,1.3,"water"],[34.6,21.4,2,1.1,"moeras"],[43.6,28.4,1.4,.9,"moeras"],[32,24.6,1.1,.7,"moeras"],[52.4,11,2.7,1.4,"ijs"],[80.6,40.6,1.9,1.1,"water"],[89.4,42.6,1.5,.9,"water"],[81.6,20.2,1.7,1,"slijm"],[88.6,22.6,1.3,.8,"slijm"],[80,10.6,1.9,1,"water"],[88.4,9.4,1.5,.9,"lava"]];
 const START=[13,47];
 
 (function maakWereld(){
@@ -1217,10 +1516,13 @@ const START=[13,47];
     if(r<0&&y>=16&&x<=46&&vak(x,y,3,14,45.4,50.4,9)&&(y<44||hoek(x,y,2,10,46.4,51.4))) r=x<=24?(y<=34?1:0):(y<=30?4:2);
     if(r<0&&y>=16&&x>=45&&y<=36&&vak(x,y,40,14,67.4,35.4,17)&&(y<30||hoek(x,y,30,10,68.4,36.4))) r=x>45?5:y<=30?4:2;
     if(r<0&&y>=38){ const a=(x-60)/9.6,b=(y-46)/6.7; const h=Math.atan2(b,a)*2.2+7; if(a*a+b*b<1+(zacht(h,30)-.5)*.5) r=3 }
+    if(r<0&&x>=62&&x<=73&&y>=30&&y<=36&&(x<70||y>=34)) r=x<=69?5:7;                                     // de landtong van de Toverbergen naar de Elfentuin
+    if(r<0&&x>=64&&x<=73&&y>=7&&y<=11) r=x<=69?6:9;                                                       // en van het Dinodal naar Drakenland
+    if(r<0&&x>=70){ if(y<=17){ if(vak(x,y,72,3,95,20,60)&&hoek(x,y,71,2.4,97,40)) r=9 } else if(y<=33){ if(vak(x,y,75,10,94.5,40,64)&&x>72) r=8 } else if(vak(x,y,72.5,30,95.5,51.6,68)&&hoek(x,y,69,20,97.4,53)) r=7 }
     if(r>=0){ grond[idx(x,y)]=GRAS; streek[idx(x,y)]=r }
   }
   // rond huisjes en plekken is altijd land; losse snippers land verdwijnen
-  const streekVan=q=>HUISJES.map(h=>[Math.hypot(h.x-q.x,h.y-q.y),h.r]).sort((a,b)=>a[0]-b[0])[0][1]; [...HUISJES,...VONDSTEN].forEach(q=>{ const rr=q.r===undefined?streekVan(q):q.r; for(let dx=-2;dx<=2;dx++) for(let dy=q.huis==="burcht"?-5:-3;dy<=2;dy++){ const i=idx(q.x+dx,q.y+dy); if(streek[i]<0){ streek[i]=rr; grond[i]=GRAS } } });
+  const streekVan=q=>HUISJES.map(h=>[Math.hypot(h.x-q.x,h.y-q.y),h.r]).sort((a,b)=>a[0]-b[0])[0][1]; [...HUISJES,...VONDSTEN].forEach(q=>{ const rr=q.r===undefined?q.r=streekVan(q):q.r; for(let dx=-2;dx<=2;dx++) for(let dy=q.huis==="burcht"?-5:-3;dy<=2;dy++){ const i=idx(q.x+dx,q.y+dy); if(streek[i]<0){ streek[i]=rr; grond[i]=GRAS } } });
   const over=new Set(), rij0=[idx(13,42),idx(60,46)]; while(rij0.length){ const i=rij0.pop(); if(over.has(i)||streek[i]<0) continue; over.add(i); [1,-1,W,-W].forEach(d=>rij0.push(i+d)) } for(let i=0;i<W*H;i++) if(streek[i]>=0&&!over.has(i)){ streek[i]=-1; grond[i]=ZEE }
   // water
   const natCel=(x,y)=>{ if(binnen(x,y)&&grond[idx(x,y)]===GRAS) grond[idx(x,y)]=WATER };
@@ -1229,6 +1531,9 @@ const START=[13,47];
   loop(1,6,24.4,t=>[t,31.5+.2*Math.sin(t*1.5)],t=>[t,31]);
   loop(2,39,55,t=>[36.5+.24*Math.sin(t*1.2),t],t=>[36,t]);
   loop(3,28,40,t=>[56.5+.24*Math.sin(t*1.3),t],t=>[56,t]);
+  loop(5,40,53,t=>[80.5+.24*Math.sin(t*1.2),t],t=>[80,t]);
+  loop(6,81.5,97,t=>[t,20.5+.2*Math.sin(t*1.4)],t=>[t,20]);
+  loop(7,2,10.5,t=>[79.5+.24*Math.sin(t*1.3),t],t=>[79,t]);
   loop(4,10,15.6,t=>[24.5+.22*Math.sin(t*1.6),t],t=>[24,t]);
   PLASSEN.forEach(([cx,cy,rx,ry])=>{ for(let y=Math.floor(cy-ry);y<=cy+ry;y++) for(let x=Math.floor(cx-rx);x<=cx+rx;x++){ const a=(x+.5-cx)/rx,b=(y+.5-cy)/ry; if(a*a+b*b<1.05) natCel(x,y) } });
   // grenzen tussen de streken: bergen en dicht bos
@@ -1237,7 +1542,11 @@ const START=[13,47];
   const open=new Set(); POORTEN.forEach(p=>p.vakken&&p.vakken.forEach(v=>open.add(v.join())));
   for(let x=1;x<W;x++) for(let y=1;y<H;y++){
     if(open.has(x+","+y)) continue;
-    if((y===16||y===17)) grens(x,y,["berg1","berg3","berg1"],1.75);
+    if((x===70||x===71)&&(y<16||y>30&&y<38)){ grens(x,y,y<17?["berg3","kristal","berg1"]:["tulp","roze","tulp2"],y<17?1.5:1.3) }
+    else if(x===69&&y<16) grens(x,y,["berg1","berg3"],1.6);
+    else if((y===32||y===33)&&x>=72) grens(x,y,["spookboom","kaal","spookboom"],1.45);
+    else if((y===16||y===17)&&x>=71) grens(x,y,["berg2","boomvaren","berg1"],1.6);
+    else if((y===16||y===17)) grens(x,y,["berg1","berg3","berg1"],1.75);
     else if((x===46||x===47)&&y>17&&y<=37) grens(x,y,["berg2","berg1","berg2"],1.75);
     else if((y===30||y===31)&&x>=25&&x<=45) grens(x,y,["berg2","kaal","berg2","den2"],1.5);
     else if((y===34||y===35)&&x<=23) grens(x,y,["den1","boom3","den2"],1.35);
@@ -1252,9 +1561,9 @@ const START=[13,47];
   zet("vulkaan",24.9,10.1,6);
   // paden: van de ingang van elke streek naar elke deur, elke plek en de uitgang. Wat het pad kruist, krijgt een bruggetje
   const doelen=STREEK.map(()=>[]);
-  HUISJES.forEach(h=>doelen[h.r].push(h.deur)); VONDSTEN.forEach(v=>doelen[streek[idx(v.x,v.y)]].push(v.voor));
-  const IN=[[13,47],[13,33],[25,33],[53,45],[35,29],[48,24],[57,15]], UIT=[[13,36],[23,33],[45,45],null,[45,24],[57,18],[16,9]];
-  UIT.forEach((u,r)=>u&&doelen[r].push(u)); doelen[2].push([35,32]);
+  HUISJES.forEach(h=>doelen[h.r].push(h.deur)); VONDSTEN.forEach(v=>doelen[v.r].push(v.voor));
+  const IN=[[13,47],[13,33],[25,33],[53,45],[35,29],[48,24],[57,15],[72,35],[84,31],[84,15]], UIT=[[13,36],[23,33],[45,45],null,[45,24],[57,18],[16,9],[84,34],[84,18],[71,9]];
+  UIT.forEach((u,r)=>u&&doelen[r].push(u)); doelen[2].push([35,32]); doelen[5].push([69,35]); doelen[6].push([68,9]);
   const mag=(x,y,r)=>binnen(x,y)&&streek[idx(x,y)]===r&&!vast[idx(x,y)];
   doelen.forEach((l,r)=>{
     const net=new Set([idx(...IN[r])]);
@@ -1279,16 +1588,17 @@ const START=[13,47];
     const i=idx(x,y), r=streek[i]; if(grond[i]!==GRAS||vast[i]||pad[i]||bijDeur(x,y)) continue;
     const bos=.45+1.25*ruis(x>>2,y>>2,20+r), buur=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>binnen(x+a,y+b)&&pad[idx(x+a,y+b)]&&b<0);
     if(ruis(x,y,21)>STREEK[r].dicht*bos*(buur?.35:1)) continue;
-    const l=STREEK[r].bomen, s=l[Math.floor(ruis(x,y,22)*l.length)], klein=/struik|padstoel|steen|riet/.test(s);
+    const l=STREEK[r].bomen, s=l[Math.floor(ruis(x,y,22)*l.length)], klein=/struik|padstoel|steen|riet|pompoen|hek|varen$/.test(s)&&s!=="boomvaren";
     vast[i]=1; zet(s,x+.5+(ruis(x,y,23)-.5)*.35,y+.95+(ruis(x,y,24)-.5)*.2,s.startsWith("berg")?1.8:klein?.95:1.3+ruis(x,y,25)*.3);
   }
   DINGEN.push({s:"slang",x:49.5,y:50.5,b:2.4,drijft:1},{s:"slang",x:5,y:12.5,b:2.4,drijft:1},{s:"slang",x:70,y:22.5,b:2.2,drijft:1});
   // wie loopt er buiten?
   const bijPad=(x,y)=>{ for(let a=-2;a<=2;a++) for(let b=-2;b<=2;b++) if(binnen(x+a,y+b)&&pad[idx(x+a,y+b)]) return true; return false };
-  const dw=(r,soort,kleur,n,o)=>{ for(let k=0;k<n;k++){ let x,y,t=0; do{ x=rnd(1,W-2); y=rnd(1,H-2) }while(t++<4000&&!(streek[idx(x,y)]===r&&grond[idx(x,y)]===GRAS&&!vast[idx(x,y)]&&!HUISJES.some(h=>h.deur[0]===x&&h.deur[1]===y)&&!DWALERS.some(d=>Math.hypot(d.hx-x,d.hy-y)<6)&&(k%4===3||bijPad(x,y))));
+  const dw=(r,soort,kleur,n,o)=>{ for(let k=0;k<n;k++){ let x,y,t=0; do{ x=rnd(1,W-2); y=rnd(1,H-2) }while(t++<9000&&!(streek[idx(x,y)]===r&&grond[idx(x,y)]===GRAS&&!vast[idx(x,y)]&&!HUISJES.some(h=>h.deur[0]===x&&h.deur[1]===y)&&!DWALERS.some(d=>Math.hypot(d.hx-x,d.hy-y)<6)&&(k%4===3||bijPad(x,y))));
     DWALERS.push(Object.assign({soort,s:`w_${soort}_${kleur[k%kleur.length]}`,hx:x,hy:y,x:x+.5,y:y+.5,doel:null,wacht:rnd(5,40)/10,kant:1,hup:-1e9},o||{})) } };
   dw(0,"monster",["roze","groen","blauw","geel"],5); dw(1,"kabouter",["rood","blauw","groen","geel"],5); dw(2,"eenhoorn",["roze","blauw","paars","mint"],4);
   dw(4,"heks",["paars","groen","rood"],4,{vliegt:1}); dw(5,"tovenaar",["blauw","paars","rood"],4); dw(6,"draak",["groen","blauw","oranje"],4);
+  dw(7,"elf",["roze","blauw","paars","oranje"],6,{vliegt:1}); dw(8,"spook",["blauw","roze","groen","geel"],6,{vliegt:1}); dw(9,"dino",["groen","oranje","blauw","paars"],6);
   [["zeemeermin","paars",54.2,53.4],["octopus","oranje",70.2,45.6],["zeemeermin","rood",49.4,42.2]].forEach(([soort,k,x,y])=>DWALERS.push({soort,s:`w_${soort}_${k}`,hx:x,hy:y,x,y,zwemt:1,wacht:1e9,kant:1,hup:-1e9}));
 })();
 
@@ -1346,10 +1656,10 @@ function tekenGrond(c,a,b,k,l,klein){ // klein: het overzichtskaartje, zonder de
     for(let y=Math.max(0,Math.floor(b)-1);y<Math.min(H,l+1);y++) for(let x=Math.max(0,Math.floor(a)-1);x<Math.min(W,k+1);x++){ const i=idx(x,y), r=streek[i]; if(r<0) continue;
       const n=ruis(x,y,63), px=x+.2+ruis(x,y,64)*.6, py=y+.2+ruis(x,y,65)*.6;
       if(n<.5){ c.strokeStyle=STREEK[r].spikkel; c.lineWidth=.07; c.beginPath(); if(r===6){ c.moveTo(px-.16,py); c.quadraticCurveTo(px,py-.1,px+.16,py) } else { c.moveTo(px-.13,py-.15); c.lineTo(px-.05,py); c.moveTo(px+.02,py-.2); c.lineTo(px+.02,py); c.moveTo(px+.17,py-.14); c.lineTo(px+.09,py) } c.stroke() }
-      else if(n<.62&&r!==6&&!pad[i]&&grond[i]===GRAS){ const kl=r===2?["#FF8FC7","#fff","#FFD23F","#8A5CF6"]:r===4?["#D9A5E8","#F6DFA0"]:["#fff","#FFD23F","#FF8FC7"]; c.fillStyle=kl[Math.floor(ruis(x,y,66)*kl.length)]; c.beginPath(); for(let q=0;q<5;q++){ const h=q*1.2566; c.moveTo(px+Math.cos(h)*.08+.07,py+Math.sin(h)*.08); c.arc(px+Math.cos(h)*.08,py+Math.sin(h)*.08,.07,0,7) } c.fill(); c.fillStyle="#E8891C"; c.beginPath(); c.arc(px,py,.05,0,7); c.fill() } } }
+      else if(n<(r===7?.86:.62)&&r!==6&&!pad[i]&&grond[i]===GRAS){ const kl=r===2||r===7?["#FF8FC7","#fff","#FFD23F","#8A5CF6"]:r===4?["#D9A5E8","#F6DFA0"]:r===8?["#CFC3EC","#7E6BB0"]:r===9?["#F6EBAE","#F2934D"]:["#fff","#FFD23F","#FF8FC7"]; c.fillStyle=kl[Math.floor(ruis(x,y,66)*kl.length)]; c.beginPath(); for(let q=0;q<5;q++){ const h=q*1.2566; c.moveTo(px+Math.cos(h)*.08+.07,py+Math.sin(h)*.08); c.arc(px+Math.cos(h)*.08,py+Math.sin(h)*.08,.07,0,7) } c.fill(); c.fillStyle="#E8891C"; c.beginPath(); c.arc(px,py,.05,0,7); c.fill() } } }
   c.restore();
   // beken en rivier, met een inkt-rand
-  const kl={rivier:["#4FA3EE","#A9DBFA"],beek:["#5FB3F3","#B8E4FB"],lava:["#FF7A1C","#FFD23F"],water:["#5FB3F3","#B8E4FB"],moeras:["#6E9A4A","#A5C76A"],ijs:["#C9F1FC","#fff"]};
+  const kl={rivier:["#4FA3EE","#A9DBFA"],beek:["#5FB3F3","#B8E4FB"],lava:["#FF7A1C","#FFD23F"],water:["#5FB3F3","#B8E4FB"],moeras:["#6E9A4A","#A5C76A"],ijs:["#C9F1FC","#fff"],slijm:["#8FD14F","#D3F29A"]};
   c.lineCap="butt"; WATERLOPEN.forEach(w=>{ c.strokeStyle=INK; c.lineWidth=w.b+(klein?.4:.16); c.stroke(w.inkt) });
   plasVorm.forEach(p=>{ c.strokeStyle=INK; c.lineWidth=klein?.4:.18; c.stroke(p) });
   c.lineCap="round"; WATERLOPEN.forEach(w=>{ c.strokeStyle=kl[w.soort][0]; c.lineWidth=w.b; c.stroke(w.vorm) });
@@ -1395,8 +1705,8 @@ function plaats(naam,x,y,b,o){ const s=SPR[naam]; if(!s||!s.klaar) return; const
   if(!o){ dc.drawImage(p,Math.round(X-pw/2),Math.round(Y-ph)); return }
   dc.save(); dc.translate(X,Y); if(o.draai) dc.rotate(o.draai); dc.scale((o.kant||1)*(o.sx||1),o.sy||1); if(o.alfa!==undefined) dc.globalAlpha=o.alfa; dc.drawImage(p,-pw/2,-ph); dc.restore() }
 function schaduw(x,y,r,a){ dc.fillStyle=`rgba(43,27,90,${a||.22})`; dc.beginPath(); dc.ellipse((x-cam.x)*T*DPR,(y-cam.y)*T*DPR,r*T*DPR,r*.36*T*DPR,0,0,7); dc.fill() }
-const poortOpen=n=>n===6?HUISJES.filter(h=>h.r===6&&h.id!==27&&B.l[h.id]).length>=3:HUISJES.filter(h=>h.r===POORTEN[n].r&&B.l[h.id]).length>=NODIG;
-const zichtOpen=n=>poortOpen(n)&&B.p.includes(n);   // de afsluiting verdwijnt pas als het filmpje geweest is
+const poortOpen=n=>HUISJES.filter(h=>h.r===POORTEN[n].r&&h.id!==27&&B.l[h.id]).length>=nodig(n);
+const zichtOpen=n=>B.p.includes(n);   // de afsluiting verdwijnt pas als het filmpje geweest is, en komt nooit meer terug
 function loopbaar(x,y){ if(!binnen(x,y)) return false; const i=idx(x,y), g=grond[i]; if(vast[i]) return false; if(poortOp[i]>=0&&!zichtOpen(poortOp[i])) return false; return g===GRAS||g===STEIGER||g===VAAR||(g===WATER&&!!brug[i]) }
 // kortste weg vanaf hier naar alle vakjes; paden lopen prettiger dan gras
 function stroom(sx,sy){ const af=new Float64Array(W*H).fill(1e9), uit=new Int32Array(W*H).fill(-1), hp=[];
@@ -1440,8 +1750,8 @@ function stap(){
   if(!botst){ botst=true; play("plof") } bijPoort(); return false }
 
 /* tikken op de kaart: bewoners reageren; tik je ergens anders, dan wijst het spel naar de pijltjes */
-const GROET={monster:"boing",kabouter:"twinkel",eenhoorn:"tover",heks:"giechel",tovenaar:"tover",draak:"brul",octopus:"plop",zeemeermin:"golf"};
-const SCHEET=/scheetje|bezem/, zakken={}; let praatje=null, groetId=-1;
+const GROET={monster:"boing",kabouter:"twinkel",eenhoorn:"tover",heks:"giechel",tovenaar:"tover",draak:"brul",octopus:"plop",zeemeermin:"golf",elf:"twinkel",spook:"spook",dino:"brul"};
+const SCHEET=/een scheetje|mijn bezem|windje|Dat was ik/, zakken={}; let praatje=null, groetId=-1;
 // een bewoner zegt gedag. Is de verteller net bezig, dan springt hij alleen even op
 function groet(d){ const nu=performance.now(); d.hup=nu; d.bij=true; if(Math.abs(ik.x-d.x)>.05) d.kant=ik.x>d.x?1:-1; if(!d.zwemt){ d.doel=null; d.wacht=3 }
   if(praatNu()&&groetId!==zegId){ play(GROET[d.soort]); return }
@@ -1494,7 +1804,7 @@ function teken(nu){
     if(d.drijft){ plaats(d.s,d.x,d.y+(rustig?0:.09*Math.sin(nu/700+d.x)),d.b); return }
     if(d.vondst) schaduw(d.x,d.y-.03,d.b*.42);
     plaats(d.s,d.x,d.y+.04,d.b) }]) });
-  POORTEN.forEach((p,n)=>{ if(n===1||n===2||zichtOpen(n)) return; const [x,y]=p.kijk; if(!zicht(x,y,3)) return; const b={boom:2.3,mist:3,poort:2.7,ijs:2.3,ketting:1.25}[p.soort]; l.push([y+1.02,()=>plaats("p_"+p.soort,x+.5,y+(n===6?.9:n===3?1.7:1.35),b,p.soort==="mist"&&!rustig?{sx:1+.03*golf}:null)]) });
+  POORTEN.forEach((p,n)=>{ if(n===1||n===2||zichtOpen(n)) return; [p.kijk,p.ook].forEach(k=>{ if(!k) return; const [x,y]=k; if(!zicht(x,y,3)) return; const b={boom:2.3,mist:3,poort:2.7,ijs:2.3,ketting:1.25,haag:2.5,web:2.4,slaper:2.7}[p.soort]; l.push([y+1.02,()=>plaats("p_"+p.soort,x+.5,y+(n===6?.9:n===3?1.7:1.35),b,rustig?null:p.soort==="mist"?{sx:1+.03*golf}:p.soort==="slaper"?{sy:1+.03*golf}:null)]) }) });
   const vaar=opWater()&&!vliegt;
   if(!vaar&&B&&zicht(48,45,3)||(!vaar&&zicht(51,45,3))) { const bx=B.boot?50.5:48.5; l.push([45.9,()=>plaats("boot",bx,45.95+(rustig?0:.05*golf),1.5)]) }
   DWALERS.forEach(d=>{ if(!zicht(d.x,d.y,1.5)) return; l.push([d.y+(d.vliegt?1.5:.4),()=>{ const q=(nu-d.hup)/600, spr=q<1?Math.abs(Math.sin(q*Math.PI*2))*.5:0, loopt=d.doel&&!d.vliegt?Math.abs(Math.sin(nu/130))*.07:0, zw=d.vliegt&&!rustig?.55+.12*Math.sin(nu/300+d.hx):0;
@@ -1505,11 +1815,15 @@ function teken(nu){
   else rij.forEach((m,i)=>{ const q=i?sporen[Math.min(sporen.length-1,i*5)]||[ik.x,ik.y]:[ik.x,ik.y]; if(i&&grond[idx(Math.floor(q[0]),Math.floor(q[1]))]===VAAR) return;
       const st=loopt?Math.abs(Math.sin(nu/110+i*1.2)):0, ad=loopt||rustig?0:.025*Math.sin(nu/380+i); l.push([q[1]+.38-i*.002,()=>{ schaduw(q[0],q[1]+.38,i?.27:.34); plaats("m_"+m,q[0],q[1]+.42-st*.13-(i?0:hup),i?.86:1.08,{kant:ik.kant,draai:loopt?.07*Math.sin(nu/110+i*1.2):0,sy:1+ad+(loopt?(.5-st)*.06:0)}) }]) });
   l.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());
+  schemer(s);
   if(KIDS.length>1) naambord(ik.x+ik.kant*(vliegt?.1:vaar?.42:0),ik.y-(vliegt?1.78:vaar?.64:.72)-hup-(rustig?0:.04*Math.sin(nu/260)));
   if(praatje&&nu>praatje.van) ballon(nu);
   // glinsteringen als er iets opengaat
   stof=stof.filter(p=>nu-p.t<p.d); stof.forEach(p=>{ const q=(nu-p.t)/p.d; dc.fillStyle=p.k; dc.globalAlpha=1-q; dc.beginPath(); dc.arc((p.x+p.vx*q-cam.x)*s,(p.y+p.vy*q+q*q*1.2-cam.y)*s,.12*s*(1-q*.5),0,7); dc.fill(); dc.globalAlpha=1 });
 }
+// op de Spokenheuvel wordt het schemerig; rond je monster en rond de lampjes blijft het licht
+let donker=0;
+function schemer(s){ const doel=!camDoel&&!vliegt&&hier===8?1:0; donker+=(doel-donker)*(rustig?1:.04); if(donker<.02) return; const X=(ik.x-cam.x)*s, Y=(ik.y-cam.y)*s, g=dc.createRadialGradient(X,Y,1.6*s,X,Y,6.5*s); g.addColorStop(0,"rgba(30,16,84,0)"); g.addColorStop(1,`rgba(30,16,84,${(.5*donker).toFixed(3)})`); dc.fillStyle=g; dc.fillRect(0,0,doek.width,doek.height) }
 // naambordje met een punt boven het monster dat voorop loopt
 function naambord(x,y){ const s=T*DPR, m=Math.max(17*DPR,.31*s), t=KIDS[B.w]; dc.save(); dc.font=`800 ${m}px "Baloo 2","Trebuchet MS",sans-serif`; dc.textAlign="center"; dc.textBaseline="middle"; const b=dc.measureText(t).width+m*1.1, h=m*1.35, r=h/2, w=m*.36;
   dc.translate((x-cam.x)*s,(y-cam.y)*s-m*.42); dc.beginPath(); dc.moveTo(-b/2+r,-h); dc.arcTo(b/2,-h,b/2,0,r); dc.arcTo(b/2,0,-b/2,0,r); dc.lineTo(w,0); dc.lineTo(0,m*.42); dc.lineTo(-w,0); dc.arcTo(-b/2,0,-b/2,-h,r); dc.arcTo(-b/2,-h,b/2,-h,r); dc.closePath();
@@ -1611,8 +1925,8 @@ const RAADSEL={
     R.hulp=()=>{ if(!open) return; herstart(b[rij[bij]],"wijs") }; R.start=voor; R.eigenDots=tot-1; return "u|zing" },
 
   /* --- doolhof --- */
-  doolhof(lv){
-    const [bw,bh]=[[6,6],[6,6],[8,8],[10,11],[12,13]][Math.min(4,lv)], C=40, sleutel=lv>=3, w=[], gez=new Set(["0,0"]), st=[[0,0]], RI=[[0,-1],[1,0],[0,1],[-1,0]];
+  doolhof(lv,nacht){ // nacht: je ziet alleen het stukje rond je monster
+    const [bw,bh]=nacht?(lv>2?[9,10]:[7,7]):[[6,6],[6,6],[8,8],[10,11],[12,13]][Math.min(4,lv)], C=40, sleutel=lv>=3&&!nacht, w=[], gez=new Set(["0,0"]), st=[[0,0]], RI=[[0,-1],[1,0],[0,1],[-1,0]];
     for(let y=0;y<bh;y++) for(let x=0;x<bw;x++) w.push([1,1,1,1]); const c=(x,y)=>w[y*bw+x], in_=(x,y)=>x>=0&&y>=0&&x<bw&&y<bh;
     while(st.length){ const [x,y]=st[st.length-1], v=[0,1,2,3].filter(r=>in_(x+RI[r][0],y+RI[r][1])&&!gez.has((x+RI[r][0])+","+(y+RI[r][1]))); if(!v.length){ st.pop(); continue } const r=pick(v), nx=x+RI[r][0], ny=y+RI[r][1]; c(x,y)[r]=0; c(nx,ny)[(r+2)%4]=0; gez.add(nx+","+ny); st.push([nx,ny]) }
     const weg=(a,b)=>{ const uit={[a.join()]:null}, q=[a]; while(q.length){ const p=q.shift(); if(p[0]===b[0]&&p[1]===b[1]) break; RI.forEach(([dx,dy],r)=>{ const n=[p[0]+dx,p[1]+dy]; if(!c(...p)[r]&&!(n.join() in uit)){ uit[n.join()]=p; q.push(n) } }) } const l=[]; for(let p=b;p;p=uit[p.join()]) l.unshift(p); return l };
@@ -1620,20 +1934,20 @@ const RAADSEL={
     let p=[0,0], heeft=!sleutel; const mon=groep[wieNu%groep.length]||0, m=6;
     let lijn=""; for(let y=0;y<bh;y++) for(let x=0;x<bw;x++){ const q=c(x,y); if(q[0]) lijn+=`M${x*C} ${y*C}h${C}`; if(q[3]) lijn+=`M${x*C} ${y*C}v${C}`; if(x===bw-1&&q[1]) lijn+=`M${x*C+C} ${y*C}v${C}`; if(y===bh-1&&q[2]) lijn+=`M${x*C} ${y*C+C}h${C}` }
     const s=el("div"); s.style.cssText="display:flex;justify-content:center;min-height:0;flex:0 1 auto";
-    s.innerHTML=`<svg class="tekenvel" viewBox="${-m} ${-m} ${bw*C+2*m} ${bh*C+2*m}" role="img" aria-label="Doolhof"><polyline class="spoor" fill="none" stroke="#FFD23F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" points=""/><polyline class="wijzer" fill="none" stroke="#2ED3A8" stroke-width="9" stroke-dasharray="1 16" stroke-linecap="round" points=""/><path d="${lijn}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>${sl?`<g class="sl" transform="translate(${sl[0]*C+5} ${sl[1]*C+5}) scale(.3)"><circle cx="34" cy="50" r="22" fill="none" stroke="${INK}" stroke-width="22"/><path d="M56 50h38v18M78 50v14" fill="none" stroke="${INK}" stroke-width="20"/><circle cx="34" cy="50" r="22" fill="none" stroke="#FFC93C" stroke-width="11"/><path d="M56 50h38v16M78 50v12" fill="none" stroke="#FFC93C" stroke-width="10"/></g>`:""}<svg class="lamp" x="${eind[0]*C+5}" y="${eind[1]*C+4}" width="${C-10}" height="${C-8}" viewBox="0 0 100 100">${LAMP(0)}</svg>${sleutel?`<path class="hek" d="M${eind[0]*C+6} ${eind[1]*C+4}v${C-8}m9.5 0v${8-C}m9.5 0v${C-8}m9 0v${8-C}" stroke="#F2542D" stroke-width="4" stroke-linecap="round"/>`:""}<svg class="ik" width="${C-8}" height="${C-8}" viewBox="0 0 100 100">${MON[mon][1]}</svg></svg>`;
+    s.innerHTML=`<svg class="tekenvel" viewBox="${-m} ${-m} ${bw*C+2*m} ${bh*C+2*m}" role="img" aria-label="Doolhof"><polyline class="spoor" fill="none" stroke="#FFD23F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" points=""/><polyline class="wijzer" fill="none" stroke="#2ED3A8" stroke-width="9" stroke-dasharray="1 16" stroke-linecap="round" points=""/><path d="${lijn}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>${sl?`<g class="sl" transform="translate(${sl[0]*C+5} ${sl[1]*C+5}) scale(.3)"><circle cx="34" cy="50" r="22" fill="none" stroke="${INK}" stroke-width="22"/><path d="M56 50h38v18M78 50v14" fill="none" stroke="${INK}" stroke-width="20"/><circle cx="34" cy="50" r="22" fill="none" stroke="#FFC93C" stroke-width="11"/><path d="M56 50h38v16M78 50v12" fill="none" stroke="#FFC93C" stroke-width="10"/></g>`:""}<svg class="lamp" x="${eind[0]*C+5}" y="${eind[1]*C+4}" width="${C-10}" height="${C-8}" viewBox="0 0 100 100">${LAMP(0)}</svg>${sleutel?`<path class="hek" d="M${eind[0]*C+6} ${eind[1]*C+4}v${C-8}m9.5 0v${8-C}m9.5 0v${C-8}m9 0v${8-C}" stroke="#F2542D" stroke-width="4" stroke-linecap="round"/>`:""}${nacht?`<radialGradient id="straal"><stop offset="0" stop-color="#160C36" stop-opacity="0"/><stop offset=".12" stop-color="#160C36" stop-opacity="0"/><stop offset=".17" stop-color="#160C36" stop-opacity=".97"/><stop offset="1" stop-color="#160C36"/></radialGradient><circle class="nacht" r="620" fill="url(#straal)"/><circle class="nacht_" cx="${eind[0]*C+C/2}" cy="${eind[1]*C+C/2}" r="7" fill="#FFE14D" opacity=".8"/>`:""}<svg class="ik" width="${C-8}" height="${C-8}" viewBox="0 0 100 100">${MON[mon][1]}</svg></svg>`;
     vak.appendChild(s); const v=s.firstChild, ikk=v.querySelector(".ik"), pad_=[[0,0]], mid=([x,y])=>`${x*C+C/2},${y*C+C/2}`;
-    const zet=()=>{ ikk.setAttribute("x",p[0]*C+4); ikk.setAttribute("y",p[1]*C+4); v.querySelector(".spoor").setAttribute("points",pad_.map(mid).join(" ")) }; zet();
+    const zw=v.querySelector(".nacht"), zet=()=>{ ikk.setAttribute("x",p[0]*C+4); ikk.setAttribute("y",p[1]*C+4); if(zw){ zw.setAttribute("cx",p[0]*C+C/2); zw.setAttribute("cy",p[1]*C+C/2) } v.querySelector(".spoor").setAttribute("points",pad_.map(mid).join(" ")) }; zet();
     const stap=n=>{ p=n; const k=pad_.findIndex(q=>q[0]===n[0]&&q[1]===n[1]); if(k>=0) pad_.length=k+1; else pad_.push(n); play("stap"); v.querySelector(".wijzer").setAttribute("points",""); zet();
       if(!heeft&&sl[0]===p[0]&&sl[1]===p[1]){ heeft=true; pad_.length=0; pad_.push(p); zet(); v.querySelector(".sl").remove(); v.querySelector(".hek").remove(); play("ding"); praat("sleutel") }
-      if(p[0]===eind[0]&&p[1]===eind[1]&&heeft){ v.querySelector(".lamp").innerHTML=LAMP(1); opgelost(); return true } };
+      if(p[0]===eind[0]&&p[1]===eind[1]&&heeft){ v.querySelector(".lamp").innerHTML=LAMP(1); if(zw) zw.remove(); opgelost(); return true } };
     const kan=(a,r)=>{ const n=[a[0]+RI[r][0],a[1]+RI[r][1]]; return !c(...a)[r]&&in_(...n)&&(heeft||n[0]!==eind[0]||n[1]!==eind[1])?n:null };
     let vast_=false; const volg=e=>{ if(R.klaar) return; const mt=v.getScreenCTM(); if(!mt) return; const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(mt.inverse()), d=[Math.max(0,Math.min(bw-1,Math.floor(q.x/C))),Math.max(0,Math.min(bh-1,Math.floor(q.y/C)))];
       const l=weg(p,d); if(l.length>1&&l.length<=5){ for(let i=1;i<l.length;i++){ if(!heeft&&l[i][0]===eind[0]&&l[i][1]===eind[1]) return; if(stap(l[i])) return } return }
       for(let i=0;i<14;i++){ const dx=d[0]-p[0],dy=d[1]-p[1]; if(!dx&&!dy) return; const n=(Math.abs(dx)>=Math.abs(dy)?dx&&kan(p,dx>0?1:3):dy&&kan(p,dy>0?2:0)); if(!n) return; if(stap(n)) return } };
     v.addEventListener("pointerdown",e=>{ vast_=true; try{ v.setPointerCapture(e.pointerId) }catch(x){} volg(e) }); v.addEventListener("pointermove",e=>{ if(vast_) volg(e) }); ["pointerup","pointercancel"].forEach(n=>v.addEventListener(n,()=>vast_=false));
     R.toets=k=>{ const r={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[k]; if(r===undefined||R.klaar) return; const n=kan(p,r); if(n) stap(n) };
-    R.hulp=()=>{ const l=weg(p,heeft?eind:sl); v.querySelector(".wijzer").setAttribute("points",l.slice(0,Math.max(6,Math.ceil(l.length/2))).map(mid).join(" ")); praat("help") };
-    R.test={stap:()=>{ const l=weg(p,heeft?eind:sl); return stap(l[1]) }}; return sleutel?"u|doolhof2":"u|doolhof" },
+    R.hulp=()=>{ const l=weg(p,heeft?eind:sl); v.querySelector(".wijzer").setAttribute("points",l.slice(0,Math.max(6,Math.ceil(l.length/2))).map(mid).join(" ")); praat("help"); if(zw){ zw.style.opacity=.25; const dit=R; later(()=>{ if(R===dit) zw.style.opacity=1 },3500) } };
+    R.test={stap:()=>{ const l=weg(p,heeft?eind:sl); return stap(l[1]) }}; return nacht?"u|donker":sleutel?"u|doolhof2":"u|doolhof" },
 
   /* --- wie is het zwaarst? --- */
   weeg(lv){
@@ -1733,6 +2047,198 @@ const WOORDEN=[null,
   [["kat","🐱"],["vis","🐟"],["zon","☀️"],["bus","🚌"],["bal","⚽"],["kip","🐔"],["sok","🧦"],["koe","🐮"],["uil","🦉"],["pet","🧢"]],
   [["boom","🌳"],["maan","🌙"],["slak","🐌"],["appel","🍎"],["beer","🐻"],["boek","📖"],["kaas","🧀"],["vuur","🔥"],["ster","⭐"],["brood","🍞"],["fiets","🚲"],["trein","🚂"],["draak","🐉"],["peer","🍐"]],
   [["kasteel","🏰"],["vlinder","🦋"],["banaan","🍌"],["olifant","🐘"],["kikker","🐸"],["sleutel","🔑"],["wortel","🥕"],["raket","🚀"],["konijn","🐰"],["eenhoorn","🦄"],["paraplu","☂️"]]];
+/* ================= SPELLETJES MET JE VINGER ================= */
+// een vel om op te tekenen of te schuiven; vinger_ geeft de plek van de vinger door in de maten van het vel
+const vel=(b,h,inner,naam,m)=>{ const d=el("div","velvak",`<svg class="tekenvel" style="--v:${((b+2*(m||0))/(h+2*(m||0))).toFixed(3)}" viewBox="${-(m||0)} ${-(m||0)} ${b+2*(m||0)} ${h+2*(m||0)}" role="img" aria-label="${naam}">${inner}</svg>`); vak.appendChild(d); return d.firstChild };
+function vinger_(v,f){ let id=null; const dit=R, plek=e=>{ const m=v.getScreenCTM(); if(!m) return null; const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()); return [q.x,q.y] }, doe=(n,e)=>{ const q=R===dit&&!R.klaar&&f[n]&&plek(e); if(q) f[n](q[0],q[1]) };
+  v.addEventListener("pointerdown",e=>{ if(id!==null) return; id=e.pointerId; audio(); try{ v.setPointerCapture(id) }catch(x){} doe("neer",e) });
+  v.addEventListener("pointermove",e=>{ if(e.pointerId!==id) return; const l=e.getCoalescedEvents?e.getCoalescedEvents():[]; (l.length?l:[e]).forEach(q=>doe("beweeg",q)) });
+  ["pointerup","pointercancel"].forEach(n=>v.addEventListener(n,e=>{ if(e.pointerId===id){ id=null; doe("op",e) } })) }
+// een snelle veeg slaat stukken over: loop die in kleine stapjes na
+const tussen=(a,b,stap,fn)=>{ const n=a?Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/stap)):1; for(let i=1;i<=n;i++) if(fn(a?a[0]+(b[0]-a[0])*i/n:b[0],a?a[1]+(b[1]-a[1])*i/n:b[1])) return };
+const ver=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const ladder=k=>toon([392,440,523,587,659,784,880,1047,1175,1319][k%10],.22);
+
+// de sterrenbeelden: de punten op volgorde, de kleur, en wat erbij komt als het af is
+const BEELDEN=[
+  ["#F2542D",[[60,98],[34,76],[14,50],[18,26],[38,14],[60,30],[82,14],[102,26],[106,50],[86,76]],`${stip(46,48,4)}${stip(74,48,4)}<path d="M48 62q12 11 24 0" fill="none" ${L}/>`],
+  ["#FFD23F",Array.from({length:10},(_,i)=>{ const r=i%2?22:50, a=i*Math.PI/5-Math.PI/2; return [Math.round(60+r*Math.cos(a)),Math.round(60+r*Math.sin(a))] }),`${stip(52,56,3.4)}${stip(68,56,3.4)}<path d="M53 67q7 6 14 0" fill="none" ${L}/>`],
+  ["#FFB020",[[18,96],[10,30],[36,58],[60,14],[84,58],[110,30],[102,96]],`<circle cx="60" cy="78" r="7" fill="#F2542D" ${L}/><circle cx="36" cy="80" r="5" fill="#2F7BEA" ${L3}/><circle cx="84" cy="80" r="5" fill="#2F7BEA" ${L3}/>`],
+  ["#5FB3F3",[[10,56],[32,32],[60,26],[84,46],[108,26],[106,86],[84,66],[60,86],[32,80]],`${oog(32,52,7,-1,1)}<path d="M52 46q10 10 0 20M66 48q8 8 0 16" fill="none" ${L}/>`],
+  ["#FF9F1C",[[22,92],[14,56],[18,12],[44,32],[76,32],[102,12],[106,56],[98,92],[60,104]],`${oog(42,58,8,1,1)}${oog(78,58,8,-1,1)}<path d="M54 74h12l-6 7zM60 81v5M30 76L10 72M30 82l-20 3M90 76l20-4M90 82l20 3" fill="#FF8FC7" ${L3}/>`],
+  ["#F2542D",[[12,74],[28,100],[92,100],[108,74],[66,74],[98,58],[66,10],[26,56],[52,72]],`<path d="M59 73L66 10" ${L}/><path d="M22 86h76" stroke="#fff" stroke-width="5"/>`],
+  ["#8ED35E",[[8,84],[28,62],[54,54],[74,44],[80,14],[104,10],[114,28],[94,34],[92,62],[88,82],[86,104],[68,104],[62,84],[44,84],[42,104],[24,104]],`${stip(100,20,3)}<path d="M100 28q6 1 10-1" fill="none" ${L3}/><circle cx="50" cy="68" r="4" fill="${INK}" opacity=".3"/><circle cx="70" cy="62" r="5" fill="${INK}" opacity=".3"/>`],
+  ["#FF8FC7",[[60,34],[84,10],[110,20],[108,48],[80,58],[102,76],[90,102],[60,78],[30,102],[18,76],[40,58],[12,48],[10,20],[36,10]],`<ellipse cx="60" cy="56" rx="6" ry="24" fill="${INK}"/><path d="M58 34L48 18M62 34l10-16" ${L3}/><circle cx="92" cy="32" r="6" fill="#FFD23F" ${L3}/><circle cx="28" cy="32" r="6" fill="#FFD23F" ${L3}/>`],
+  ["#E9E4F7",[[18,100],[16,50],[32,20],[60,8],[88,20],[104,50],[102,100],[87,84],[74,102],[60,84],[46,102],[33,84]],`<ellipse cx="46" cy="42" rx="5" ry="8" fill="${INK}"/><ellipse cx="74" cy="42" rx="5" ry="8" fill="${INK}"/><ellipse cx="60" cy="60" rx="6" ry="8" fill="${INK}"/>`],
+  ["#5B9BFF",[[60,6],[80,30],[84,64],[106,96],[76,88],[60,104],[44,88],[14,96],[36,64],[40,30]],`<circle cx="60" cy="44" r="10" fill="#FFF8E1" ${L}/><path d="M46 74h28" ${L}/>`],
+  ["#F2542D",[[8,56],[20,26],[44,10],[76,10],[100,26],[112,56],[78,62],[82,98],[60,106],[38,98],[42,62]],`<g fill="#fff" ${L3}><circle cx="38" cy="34" r="7"/><circle cx="66" cy="26" r="6"/><circle cx="88" cy="42" r="6"/></g>${stip(54,76)}${stip(66,76)}<path d="M55 85q5 4 10 0" fill="none" ${L3}/>`]
+];
+let beeldVorig=-1;
+// figuren voor "in een streep": punten en lijnen
+const STREPEN=[[
+  [[[100,16],[180,160],[20,160]],"01 12 20"], [[[30,24],[170,24],[170,164],[30,164]],"01 12 23 30 02"], [[[100,14],[164,72],[100,130],[36,72],[100,180]],"01 12 23 30 24"],
+  [[[24,24],[176,24],[100,94],[176,164],[24,164]],"01 12 20 23 34 42"], [[[34,176],[166,176],[166,80],[34,80],[100,14]],"01 12 23 30 24 43"]
+],[
+  [[[34,176],[166,176],[166,80],[34,80],[100,14]],"01 12 23 30 02 13 24 43"], [[[14,92],[74,34],[132,92],[74,150],[184,40],[184,144]],"01 12 23 30 24 45 52 13"],
+  [[[20,30],[20,160],[100,95],[180,30],[180,160],[100,14]],"01 12 20 23 34 42 05 53"], [[[100,10],[190,78],[156,180],[44,180],[10,78]],"02 24 41 13 30 01 12"], [[[100,12],[145,90],[190,168],[100,168],[10,168],[55,90]],"01 12 23 34 45 50 13 35 51"]
+],[
+  [[[100,10],[190,78],[156,180],[44,180],[10,78]],"01 12 23 34 40 02 24 41 13 30"], [[[100,8],[184,52],[184,140],[100,184],[16,140],[16,52]],"01 12 23 34 45 50 02 24 40 13 35 51"],
+  [[[14,176],[100,176],[186,176],[186,90],[100,90],[14,90],[57,20],[143,20]],"01 12 23 34 45 50 14 04 15 56 64 47 73"], [[[100,96],[20,20],[100,20],[180,20],[180,96],[180,176],[100,176],[20,176],[20,96]],"01 12 20 03 34 40 05 56 60 07 78 80"]
+]].map(l=>l.map(([p,e])=>[p,e.split(" ").map(x=>[+x[0],+x[1]])]));
+// rijen van een schuifpuzzel: 6 bij 6, A is de kleine dino en moet er rechts uit
+const STENEN=[
+  ".CC........BAA...BD.....D........... ...DD.........AA.C.....C...B.C...B.. .....D.....D.AAC..B..C..B.EE..B..... ....C.....C.AAB.....BEEEDD.....FF... ...BDD...B.C..AA.C.....C............ .EE.....BC..AABC.................DDD ..DDD.CC...FAA.B.F...B...EE......... ...BBF....DF.AA.D.......EECCC....... ...C.....C..AA.C....B.D...B.D....EE. .DDD...EEE..AA..BC....BC....BC......",
+  "..IFFFC.I..EC.AA.EB.D...B.D..JHHHGGJ EE..BB..DD.CAA.IJCGGGIJH.....H.FFF.H .FF.C.....C.BAAGHEB..GHEB.DDD....... ...DDDEE....IAA..GI.HB.GC.HB.GC.HFFF ..FFFJ.C..DJ.CAADJBEEE..B.IHH...I.GG ..DDD.I.EEFHI.AAFHC.B..HC.B.GGC...JJ C....BC....BAA.D.B...DEE.GGGHH.FF... BBB.FICCC.FI.AA.F.......D.HHEED...GG JJ.GGGI.HHC.IAA.C...FFC.D..BEED..B.. .GGGCC.....F.AAIDFE..ID.EH.ID..H.BBB ...IIH.....HGDAA.FGDCCCFG..E.F...EBB .D...F.DG..FAAG..E..G..E.CBBB..C....",
+  ".G.IIK.G.EDK.AAEDFB.H.DFB.HCCC.JJ... BBDDD..GGH.FAA.HEFI.KKEJICCC.JI..... .EEEBB.CCCF.G.AAF.G.I.DD..I.HH...... KBJJG.KB..GH.IAA.HCI.E.HC..EFFC.DD.. IIHHB....GB.AA.GB.CCDFJJ..DF....EEE. E.DDDIE...HIAA..HIGGG.JJ...C..BBBCFF ..I.EEF.I...F.AAG.FDDDG.CCC.BBHH.... ...DJEGG.DJEIAA.J.IFFF....BCCC..BHH. ..D.FI..D.FI.AA.FIBEEE..BHCCGGBH.... .EEEDD...I..AAGI..J.GCFBJ.GCFBJHHH.B .CIIE..C.HE..AAH..F.....F..BDDFGGB.. ..HHDD...KFIAA.KFIEEEJJ..GGCC....BBB"].map(s=>s.split(" "));
+
+const opnieuwKnop=fn=>{ const kr=el("div","knoprij"), b=knop("knopje","Opnieuw",()=>{ if(R.klaar) return; play("plop"); fn() }); kr.appendChild(b); vak.appendChild(kr); return b };
+
+Object.assign(RAADSEL,{
+  /* --- van ster naar ster --- */
+  sterren(lv){
+    const kan=BEELDEN.map((b,i)=>i).filter(i=>i!==beeldVorig&&(lv<=1?i<6:i>=6)), nr=beeldVorig=pick(kan), [kleur,punten,erbij]=BEELDEN[nr], n=punten.length, s0=rnd(0,n-1), om=Math.random()<.5, p=Array.from({length:n},(_,i)=>punten[(s0+(om?n-i:i))%n]);
+    const stap=lv>=3?pick([2,3,5,10]):1, van=lv>=3?pick([0,0,stap]):0, tekst=i=>van+(i+1)*stap, ster=k=>`<path d="M0-10l3 6.4 7 .8-5.2 4.7 1.4 6.9L0 5.4-6.2 8.8l1.4-6.9L-10-2.8l7-.8z" transform="scale(.98)" fill="${k}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    const v=vel(120,114,`<rect x="-7" y="-7" width="134" height="128" fill="#3A2F78"/>${Array.from({length:26},(_,i)=>`<circle cx="${ruis(i,nr,31)*120}" cy="${ruis(i,nr,32)*114}" r="${.4+.6*ruis(i,nr,33)}" fill="#fff" opacity=".6"/>`).join("")}<g class="af"></g><polyline class="lijn" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points=""/><g class="st">${p.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="s">${ster("#FFF8E1")}<text y="3.4" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="${tekst(i)>99?6:tekst(i)>9?7.6:9}" fill="${INK}">${tekst(i)}</text></g></g>`).join("")}</g>`,"Sterren met getallen",7);
+    const st=[...v.querySelectorAll(".s")], lijn=v.querySelector(".lijn"); let bij=0, vorig=null, mis_=-1;
+    const trek=q=>lijn.setAttribute("points",[...p.slice(0,bij),...(q&&bij?[q]:[])].map(a=>a.join()).join(" "));
+    const raak=()=>{ st[bij].querySelector("path").setAttribute("fill","#FFD23F"); herstart(st[bij],"hupje"); ladder(bij); bij++; if(bij<n) return; trek(); v.querySelector(".af").innerHTML=`<path d="M${p.map(a=>a.join(" ")).join("L")}z" fill="${kleur}" ${L}/>${erbij}`; v.querySelector(".st").remove(); lijn.remove(); opgelost(); return true };
+    const volg=(x,y)=>{ let klaar=false; tussen(vorig,[x,y],4,(a,b)=>{ if(ver([a,b],p[bij])<10.5){ if(raak()) return klaar=true } else { const f=p.findIndex((q,i)=>i>bij&&ver([a,b],q)<6.5); if(f>=0&&f!==mis_&&bij){ mis_=f; play("plof"); herstart(st[f],"mis") } else if(f<0) mis_=-1 } }); if(!klaar){ vorig=[x,y]; trek([x,y]) } };
+    vinger_(v,{neer:(x,y)=>{ vorig=null; mis_=-1; volg(x,y) },beweeg:volg,op:()=>{ vorig=null; trek() }});
+    R.hulp=()=>{ herstart(st[bij],"wijs"); praat("help") }; R.test={stap:raak}; return lv>=3?"u|sterren2":"u|sterren" },
+
+  /* --- verbind wat bij elkaar hoort --- */
+  draden(lv){
+    const n=[4,5,6][Math.min(3,lv)-1], aant=n-1, C=60, dino=R.h.wie==="dino", KL=["#2F7BEA","#FFC93C","#F2542D","#A45CF6","#2FBF6B"], BU=[[1,0],[-1,0],[0,1],[0,-1]], id=(x,y)=>y*n+x, xy=i=>[i%n,(i/n)|0]; let sol;
+    // een lange slang door alle vakjes, in stukken geknipt: dan is er altijd een oplossing
+    for(let poging=0;poging<500;poging++){ let s=[]; for(let y=0;y<n;y++) for(let x=0;x<n;x++) s.push(id(y%2?n-1-x:x,y));
+      for(let k=0;k<n*n*8;k++){ if(Math.random()<.5) s.reverse(); const [x,y]=xy(s[0]), [a,b]=pick(BU), nx=x+a, ny=y+b; if(nx<0||ny<0||nx>=n||ny>=n) continue; const j=s.indexOf(id(nx,ny)); if(j>1) s=[...s.slice(0,j).reverse(),...s.slice(j)] }
+      const kn=shuffle(Array.from({length:n*n-5},(_,i)=>i+3)).slice(0,aant-1).sort((a,b)=>a-b), l=[0,...kn,n*n]; sol=l.slice(1).map((e,i)=>s.slice(l[i],e));
+      if(sol.every(q=>{ const a=xy(q[0]), b=xy(q[q.length-1]); return q.length>=3&&q.length<=n*2+2&&Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])>1 })) break }
+    sol=sol.map(q=>Math.random()<.5?q:[...q].reverse()); const eind=new Map(); sol.forEach((q,c)=>{ eind.set(q[0],c); eind.set(q[q.length-1],c) });
+    const bl=(k,c)=>`<g>${Array.from({length:[5,6,4,8,7][c]},(_,i,a=[5,6,4,8,7][c])=>`<ellipse cx="0" cy="-12" rx="${[6.5,5.5,8,4.5,5][c]}" ry="9" fill="${k}" ${L3} transform="rotate(${i*360/a})"/>`).join("")}<circle r="7" fill="#FFF8E1" ${L3}/>${stip(-2.6,-1,1.3)}${stip(2.6,-1,1.3)}</g>`;
+    const ic=(i,c)=>{ const [x,y]=xy(i), t=`translate(${x*C+C/2} ${y*C+C/2})`; return `<g transform="${t}"><g class="ic">${!dino?bl(KL[c],c):sol[c][0]===i?`<svg x="-26" y="-27" width="52" height="52" viewBox="0 0 100 100">${WEZEN.dino(KL[c],{})}</svg>`:EITJE(0,21,1.05,KL[c])}</g></g>` };
+    const v=vel(n*C,n*C,`${Array.from({length:n*n},(_,i)=>{ const [x,y]=xy(i); return `<rect x="${x*C+3}" y="${y*C+3}" width="${C-6}" height="${C-6}" rx="12" fill="${(x+y)%2?"#E9F6DC":"#F5FBEA"}"/>` }).join("")}<g class="ln"></g>${[...eind].map(([i,c])=>ic(i,c)).join("")}`,"Vakjes met gekleurde figuren");
+    const P=sol.map(()=>[]), icn=[...v.querySelectorAll(".ic")], ei=[...eind.keys()], af=c=>P[c].length>1&&eind.get(P[c][P[c].length-1])===c; let nu=-1, vorig=null;
+    const teken=()=>v.querySelector(".ln").innerHTML=P.map((q,c)=>q.length<2?"":[[24,INK],[16,KL[c]]].map(([b,k])=>`<polyline points="${q.map(i=>{ const [x,y]=xy(i); return (x*C+C/2)+","+(y*C+C/2) }).join(" ")}" fill="none" stroke="${k}" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")).join("");
+    const klaar=()=>{ if(P.every((_,c)=>af(c))) opgelost() }, hupje=c=>ei.forEach((i,j)=>{ if(eind.get(i)===c) herstart(icn[j],"hupje") });
+    const naar=i=>{ const q=P[nu], al=q.indexOf(i); if(al>=0){ q.length=al+1; return true } if(af(nu)) return false; if(eind.has(i)&&eind.get(i)!==nu) return false;
+      P.forEach((o,c)=>{ const j=c===nu?-1:o.indexOf(i); if(j>=0){ o.length=j; play("plop") } }); q.push(i); if(af(nu)){ play("ding"); hupje(nu) } else play("stap"); return true };
+    const cel=(x,y)=>id(Math.max(0,Math.min(n-1,Math.floor(x/C))),Math.max(0,Math.min(n-1,Math.floor(y/C))));
+    const volg=(x,y)=>{ if(nu<0) return; const [dx,dy]=xy(cel(x,y)); for(let k=0;k<n*2;k++){ const [hx,hy]=xy(P[nu][P[nu].length-1]), a=dx-hx, b=dy-hy; if(!a&&!b) break; const l=(Math.abs(a)>=Math.abs(b)?[[Math.sign(a),0],[0,Math.sign(b)]]:[[0,Math.sign(b)],[Math.sign(a),0]]).filter(([p,q])=>p||q); if(!l.some(([p,q])=>naar(id(hx+p,hy+q)))) break } teken() };
+    vinger_(v,{neer:(x,y)=>{ const i=cel(x,y); nu=eind.has(i)?eind.get(i):P.findIndex(q=>q.includes(i)); if(nu<0) return; if(eind.has(i)) P[nu]=[i]; else P[nu].length=P[nu].indexOf(i)+1; play("plop"); teken() },beweeg:volg,op:()=>{ if(nu>=0&&P[nu].length<2) P[nu]=[]; nu=-1; teken(); klaar() }});
+    const goed=c=>P[c].length===sol[c].length&&sol[c].every(i=>P[c].includes(i)), wijs=()=>{ let c=sol.findIndex((_,c)=>!af(c)); if(c<0) return; const botst_=sol.findIndex((q,k)=>af(k)&&!goed(k)&&P[k].some(i=>sol[c].includes(i))); if(botst_>=0) c=botst_; P[c]=[...sol[c]]; P.forEach((o,k)=>{ if(k!==c&&o.some(i=>sol[c].includes(i))) P[k]=[] }); play("ding"); hupje(c); teken(); klaar() };
+    R.hulp=()=>{ wijs(); if(!R.klaar) praat("help") }; R.test={stap:wijs,sol,P,n}; return dino?"u|draden2":"u|draden" },
+
+  /* --- het spiegelbeeld --- */
+  spiegel(lv){
+    lv=Math.min(3,lv); const k=[3,3,4][lv-1], r=[4,5,5][lv-1], KL=["#F2542D","#2F7BEA","#FFC93C"].slice(0,lv), S_=40, M=30, spook=R.h.wie==="spook", ax=16+k*S_, tot=[4,7,10][lv-1], doel=Array(k*r).fill(0), ik_=Array(k*r).fill(0); shuffle(doel.map((_,i)=>i)).slice(0,tot).forEach((i,j)=>doel[i]=j%KL.length+1);
+    const B_=ax*2+M, H_=r*S_+(spook?32:56), y0=spook?16:40, vk=(kant)=>doel.map((_,i)=>{ const x=i%k, y=(i/k)|0, X=kant?ax+M+x*S_:ax-(x+1)*S_; return `<rect class="${kant?"r":"l"}" x="${X+2}" y="${y0+y*S_+2}" width="${S_-4}" height="${S_-4}" rx="9" stroke="${INK}" stroke-width="2.5" fill="${kant||!doel[i]?"#fff":KL[doel[i]-1]}"/>` }).join(""); // de vakjes tellen vanaf het midden: zo is dezelfde i precies het spiegelbeeld
+    const achter=spook?`<rect width="${B_}" height="${H_}" fill="#C9BDE6"/><rect x="${ax+M-9}" y="${y0-9}" width="${k*S_+18}" height="${r*S_+18}" rx="14" fill="#DFF3FF" stroke="${INK}" stroke-width="13"/><rect x="${ax+M-9}" y="${y0-9}" width="${k*S_+18}" height="${r*S_+18}" rx="14" fill="none" stroke="#FFC93C" stroke-width="6"/>`
+      :`<rect width="${B_}" height="${H_}" fill="#D9F2E3"/>${[0,1].map(z=>`<path d="M${ax+M/2} ${y0+6}Q${z?B_-60:60} ${-14} ${z?B_-6:6} ${y0-12}Q${z?B_+8:-8} ${y0+r*S_*.5} ${z?B_-20:20} ${H_*.56}Q${z?B_+2:-2} ${H_-2} ${z?B_-70:70} ${H_-3}Q${z?ax+M+20:ax-20} ${H_-6} ${ax+M/2} ${H_*.7}z" fill="${z?"#FFE3F0":"#FFC2DD"}" ${L}/>`).join("")}<path d="M${ax+M/2-3} ${y0}q-4-26-22-30M${ax+M/2+3} ${y0}q4-26 22-30" fill="none" ${L}/><rect x="${ax+M/2-8}" y="${y0-8}" width="16" height="${r*S_+14}" rx="8" fill="#6A4BD6" ${L}/>${stip(ax+M/2-3.4,y0+2,1.8)}${stip(ax+M/2+3.4,y0+2,1.8)}`;
+    const v=vel(B_,H_,achter+vk(0)+vk(1),"Twee helften met vakjes"), rr=[...v.querySelectorAll(".r")], ll=[...v.querySelectorAll(".l")]; let kl=1, verf=0, gezien="";
+    const zet=(i,w)=>{ if(ik_[i]===w) return; ik_[i]=w; rr[i].setAttribute("fill",w?KL[w-1]:"#fff"); play(w?"plop":"stap") }, klaar=()=>{ if(doel.every((x,i)=>x===ik_[i])){ opgelost(); return true } };
+    const cel=(x,y)=>{ const a=Math.floor((x-ax-M)/S_), b=Math.floor((y-y0)/S_); return a>=0&&b>=0&&a<k&&b<r?b*k+a:-1 };
+    vinger_(v,{neer:(x,y)=>{ const i=cel(x,y); verf=-1; if(i<0) return; verf=ik_[i]===kl?0:kl; zet(i,verf) },beweeg:(x,y)=>{ const i=cel(x,y); if(i>=0&&verf>=0) zet(i,verf) },
+      op:()=>{ if(klaar()) return; const s=ik_.join(""); if(s!==gezien&&ik_.filter(x=>x).length===tot){ gezien=s; mis("fout2") } }});
+    if(KL.length>1){ const vf=el("div","knoprij verfrij"), bt=KL.map((c,i)=>{ const b=knop("","",()=>{ kl=i+1; play("plop"); kies() }); b.style.background=c; b.setAttribute("aria-label",["rood","blauw","geel"][i]); vf.appendChild(b); return b }), kies=()=>bt.forEach((b,i)=>{ b.classList.toggle("gekozen",i+1===kl); b.setAttribute("aria-pressed",String(i+1===kl)) }); kies(); vak.appendChild(vf) }
+    const wijs=()=>{ const i=doel.findIndex((x,j)=>x!==ik_[j]); if(i<0) return; zet(i,doel[i]); herstart(rr[i],"wijs"); herstart(ll[i],"wijs"); klaar() }; R.hulp=()=>{ wijs(); if(!R.klaar) praat("help") }; R.test={stap:wijs}; return "u|spiegel" },
+
+  /* --- alles in een streep --- */
+  streep(lv){
+    const l=STREPEN[Math.min(3,lv)-1], [p,e]=l[(streepNr++)%l.length], gr=p.map((_,i)=>e.filter(x=>x.includes(i)).length), oneven=p.map((_,i)=>i).filter(i=>gr[i]%2), vrij=new Set(e.map((_,i)=>i)); let weg=[], kn=-1, vorig=null; // weg: [knoop, lijn] van elke stap
+    const v=vel(200,196,`<rect width="200" height="196" fill="${R.h.wie==="spook"?"#D5CBEC":"#DDF6E6"}"/>${e.map(([a,b])=>`<path d="M${p[a].join(" ")}L${p[b].join(" ")}" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>`).join("")}${e.map(([a,b])=>`<path class="e" d="M${p[a].join(" ")}L${p[b].join(" ")}" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`).join("")}<path class="los" d="" stroke="#F2542D" stroke-width="6" stroke-linecap="round" opacity=".6"/>${p.map(([x,y])=>`<g transform="translate(${x} ${y})"><circle class="k" r="10" fill="#fff" ${L}/></g>`).join("")}<svg class="ik" width="36" height="36" viewBox="0 0 100 100" visibility="hidden">${MON[groep[wieNu%groep.length]||0][1]}</svg>`,"Een figuur van lijnen");
+    const E=[...v.querySelectorAll(".e")], K=[...v.querySelectorAll(".k")], los=v.querySelector(".los"), ikk=v.querySelector(".ik"), lijn=(a,b)=>e.findIndex(([c,d])=>c===a&&d===b||c===b&&d===a);
+    const teken=()=>{ E.forEach((x,i)=>x.setAttribute("stroke",vrij.has(i)?"#fff":"#FFB020")); K.forEach((x,i)=>x.setAttribute("fill",i===kn?"#FFD23F":kn<0&&lv<=1&&(!oneven.length||oneven.includes(i))?"#A8E6D6":"#fff")); los.setAttribute("d",""); ikk.setAttribute("visibility",kn<0?"hidden":"visible"); if(kn>=0){ ikk.setAttribute("x",p[kn][0]-18); ikk.setAttribute("y",p[kn][1]-20) } };
+    const begin=i=>{ kn=i; weg=[]; play("plop"); teken() }, ga=j=>{ const i=lijn(kn,j); if(i<0) return false; if(!vrij.has(i)){ if(!weg.length||weg[weg.length-1][1]!==i) return false; vrij.add(i); weg.pop(); kn=j; play("stap"); teken(); return true } vrij.delete(i); weg.push([kn,i]); kn=j; ladder(weg.length-1); teken(); if(!vrij.size) opgelost(); return true };
+    const vol=(k0,vr)=>{ // kun je vanaf hier alles nog in een keer? Geeft de volgende knoop terug
+      const nog=e.filter((_,i)=>vr.has(i)); if(!nog.length) return k0; const g=p.map((_,i)=>nog.filter(x=>x.includes(i)).length), on=g.map((x,i)=>x%2?i:-1).filter(i=>i>=0); if(on.length>2||on.length&&!on.includes(k0)||!g[k0]) return -1;
+      for(const [a,b] of shuffle(nog.filter(x=>x.includes(k0)))){ const j=a===k0?b:a, r=new Set(vr); r.delete(lijn(a,b)); if(!r.size) return j; const g2=p.map((_,i)=>[...r].filter(q=>e[q].includes(i)).length), rij=[j], ge=new Set(rij); while(rij.length){ const q=rij.pop(); r.forEach(z=>{ if(e[z].includes(q)) e[z].forEach(w=>{ if(!ge.has(w)){ ge.add(w); rij.push(w) } }) }) } if(g2.every((x,i)=>!x||ge.has(i))) return j } return -1 };
+    const alles=()=>{ e.forEach((_,i)=>vrij.add(i)); kn=-1; weg=[]; teken() }, bk=opnieuwKnop(alles);
+    const volg=(x,y)=>{ tussen(vorig,[x,y],6,(a,b)=>{ const j=p.findIndex(q=>ver(q,[a,b])<15); if(j>=0&&j!==kn&&kn>=0) ga(j); return R.klaar }); vorig=[x,y]; if(!R.klaar&&kn>=0) los.setAttribute("d",`M${p[kn].join(" ")}L${x} ${y}`) };
+    vinger_(v,{neer:(x,y)=>{ const j=p.findIndex(q=>ver(q,[x,y])<22); vorig=[x,y]; if(j>=0&&!weg.length&&j!==kn) begin(j); else if(j<0&&kn<0) herstart(K[oneven.length?oneven[0]:0],"wijs") },beweeg:volg,op:()=>{ los.setAttribute("d",""); if(kn>=0&&weg.length&&!e.some((x,i)=>vrij.has(i)&&x.includes(kn))){ play("uhoh"); herstart(bk,"wijs") } }});
+    const goedZo=()=>{ if(kn<0){ begin(oneven.length?oneven[0]:0); return kn } let j=vol(kn,vrij); while(j<0&&weg.length){ const [k,i]=weg.pop(); vrij.add(i); kn=k; j=vol(kn,vrij) } if(j<0){ alles(); begin(oneven.length?oneven[0]:0); j=vol(kn,vrij) } teken(); return j };
+    R.hulp=()=>{ const j=goedZo(); herstart(K[j],"wijs"); praat("help") }; R.test={stap:()=>{ const j=goedZo(); if(j!==kn) ga(j) },e,p,oneven}; teken(); return "u|streep" },
+
+  /* --- spookjes zoeken met de zaklamp --- */
+  zaklamp(lv){
+    lv=Math.min(3,lv); const n=[4,5,6][lv-1], spr=[0,1,2][lv-1], B_=360, H_=300, KK=shuffle(Object.keys(KLEUR)), sp=shuffle(["schommelstoel","kaarsen","pompoen","staandeklok","kat","harnas","piano","boekenkast","wasmand","spinnewiel","kastje","heksenketel","globe","vaas"]);
+    const PL=[]; [48,132,226,312].forEach((x,i)=>[52,142,236].forEach((y,j)=>PL.push([x+rnd(-14,14),y+(i%2?12:-8)+rnd(-8,8)]))); const plek=shuffle(PL);
+    const meubel=[[60,150],[180,138],[300,150],[62,286],[182,292],[300,286]].map(([x,y],i)=>{ const d=OPDEGROND[sp[i]], f=Math.min(i<3?.86:1,96/d[1]*(i<3?1:1.12)); return `<g transform="translate(${x-d[0]*f/2} ${y-d[1]*f}) scale(${f})">${d[3]}</g>` });
+    const v=vel(B_,H_,`<radialGradient id="straal"><stop offset="0" stop-color="#160C36" stop-opacity="0"/><stop offset=".1" stop-color="#160C36" stop-opacity="0"/><stop offset=".125" stop-color="#160C36" stop-opacity=".975"/><stop offset="1" stop-color="#160C36" stop-opacity=".985"/></radialGradient><rect width="${B_}" height="${H_}" fill="#B9A7E0"/><path d="M0 150H${B_}V${H_}H0z" fill="#9A86C4"/><path d="M0 150H${B_}" ${L}/>${meubel.join("")}<g class="sp"></g><circle class="nacht" r="520" fill="url(#straal)"/><circle class="rand" r="55" fill="rgba(255,226,120,.2)" stroke="#FFD23F" stroke-width="3"/><g class="ogen"></g><g class="gevonden"></g>`,"Een donkere kamer");
+    const S_=Array.from({length:n},(_,i)=>({p:plek[i],k:KK[i%KK.length],spr,los:0})), vrije=plek.slice(n), nacht=v.querySelector(".nacht"), rand=v.querySelector(".rand"); let li=[180,150], tel=0;
+    const teken=()=>{ v.querySelector(".sp").innerHTML=S_.map(s=>s.weg?"":`<svg x="${s.p[0]-31}" y="${s.p[1]-31}" width="62" height="62" viewBox="0 0 100 100">${wezen("spook",s.k,{})}</svg>`).join("") };
+    const schijn=(x,y)=>{ li=[Math.max(0,Math.min(B_,x)),Math.max(0,Math.min(H_,y))]; [nacht,rand].forEach(c=>{ c.setAttribute("cx",li[0]); c.setAttribute("cy",li[1]) });
+      const s=S_.find(s=>!s.weg&&ver(s.p,li)<30&&performance.now()>s.los); if(!s) return; if(s.spr>0){ s.spr--; const ver_=vrije.map((q,i)=>[ver(q,li),i]).sort((a,b)=>b[0]-a[0]).slice(0,3), i=pick(ver_)[1], o=s.p; s.p=vrije[i]; vrije[i]=o; s.los=performance.now()+350; play("zoef"); teken(); return }
+      s.weg=1; tel++; play(pick(["giechel","spook","boing"])); teken(); v.querySelector(".gevonden").insertAdjacentHTML("beforeend",`<g transform="translate(${s.p[0]} ${s.p[1]})"><g class="hupje"><circle r="34" fill="#FFE98A" opacity=".5"/><svg x="-31" y="-31" width="62" height="62" viewBox="0 0 100 100">${wezen("spook",s.k,{})}</svg></g></g>`); dotjes(0,tel,n); if(tel===n){ nacht.remove(); rand.remove(); opgelost() } };
+    vinger_(v,{neer:schijn,beweeg:schijn}); teken(); schijn(...li); if(!tel) dotjes(0,0,n); R.eigenDots=n;
+    R.toets=k=>{ const d={ArrowUp:[0,-16],ArrowRight:[16,0],ArrowDown:[0,16],ArrowLeft:[-16,0]}[k]; if(d&&!R.klaar) schijn(li[0]+d[0],li[1]+d[1]) };
+    R.hulp=()=>{ const s=S_.find(s=>!s.weg), o=v.querySelector(".ogen"); if(!s) return; o.innerHTML=`<g transform="translate(${s.p[0]} ${s.p[1]-6})" fill="#FFE14D"><g class="wijs"><ellipse cx="-8" rx="5" ry="7"/><ellipse cx="8" rx="5" ry="7"/></g></g>`; play("spook"); praat("help"); later(()=>{ o.innerHTML="" },2600) };
+    R.test={stap:()=>{ const s=S_.find(s=>!s.weg); if(s){ s.los=0; schijn(...s.p) } }}; return "u|zaklamp" },
+
+  /* --- touwen in de knoop --- */
+  knoop(lv){
+    lv=Math.min(3,lv); const n=lv+2, lagen=lv+1, B_=340, H_=360, X=i=>B_*(i+.5)/n, Y=j=>62+j*(208/lagen), rijen=[Array.from({length:n},(_,i)=>i)]; // rijen[j][touw] = plek op laag j
+    for(let j=0;j<lagen;j++){ let q; do{ q=shuffle(rijen[0]) }while(q.filter((x,i)=>x===i).length>(n>3?1:0)); rijen.push(rijen[j].map(x=>q[x])) }
+    const doel=rnd(0,n-1), goed=rijen[lagen][doel], K=shuffle(["rood","blauw","groen","geel","paars","roze"]), stukje=(t,j)=>{ const a=X(rijen[j][t]), b=X(rijen[j+1][t]), y=Y(j), z=Y(j+1), m=(z-y)*.55; return `M${a} ${y}C${a} ${y+m} ${b} ${z-m} ${b} ${z}` }, heel=(t,tot)=>Array.from({length:tot},(_,j)=>stukje(t,j)).join("");
+    const dingen=shuffle(["🧦","🎈","🧸","⚽","🪣","🎒"]); let touw=""; for(let j=0;j<lagen;j++) touw+=shuffle(rijen[0]).map(t=>`<path d="${stukje(t,j)}" stroke="${INK}" stroke-width="17"/><path d="${stukje(t,j)}" stroke="#E0A45E" stroke-width="10"/><path d="${stukje(t,j)}" stroke="#B4713A" stroke-width="10" stroke-dasharray="2 11"/>`).join("");
+    const v=vel(B_,H_,`<rect width="${B_}" height="${H_}" fill="#E7DFF6"/><g fill="none" stroke-linecap="butt">${touw}</g><path class="wijzer" fill="none" stroke="#2ED3A8" stroke-width="9" stroke-linecap="round" d=""/><polyline class="spoor" fill="none" stroke="#FFD23F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9" points=""/>${rijen[0].map(t=>t===doel?`<svg class="lamp" x="${X(t)-28}" y="6" width="56" height="56" viewBox="0 0 100 100">${LAMP(0)}</svg>`:`<text x="${X(t)}" y="54" text-anchor="middle" font-size="44">${dingen[t]}</text>`).join("")}${rijen[0].map(i=>`<g transform="translate(${X(i)} 308)"><g class="wie_" role="button" tabindex="0" aria-label="Spook ${i+1}" style="cursor:pointer"><svg x="-37" y="-42" width="74" height="74" viewBox="0 0 100 100">${wezen("spook",K[i],{})}</svg></g></g>`).join("")}`,"Touwen die door elkaar lopen");
+    const G=[...v.querySelectorAll(".wie_")], uit=new Set(), sp=v.querySelector(".spoor"); let lijn=[], hulp=0;
+    const kies=i=>{ if(R.klaar||uit.has(i)) return; if(i===goed){ v.querySelector(".lamp").innerHTML=LAMP(1); v.querySelector(".wijzer").setAttribute("d",heel(doel,lagen)); herstart(G[i],"hupje"); opgelost(); return } uit.add(i); G[i].style.opacity=.3; lijn=[]; sp.setAttribute("points",""); mis() };
+    G.forEach((g,i)=>g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); kies(i) } }));
+    vinger_(v,{neer:(x,y)=>{ if(y<90||!lijn.length||ver(lijn[lijn.length-1],[x,y])>50) lijn=[]; lijn.push([x,y]) },beweeg:(x,y)=>{ lijn.push([x,y]); if(lijn.length>700) lijn.shift(); sp.setAttribute("points",lijn.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ")) },op:(x,y)=>{ if(y<262) return; const i=Math.max(0,Math.min(n-1,Math.floor(x/B_*n))); kies(i) }});
+    R.hulp=()=>{ hulp=Math.min(lagen,hulp+1); v.querySelector(".wijzer").setAttribute("d",heel(doel,hulp)); if(hulp===lagen) herstart(G[goed],"wijs"); praat("help") }; R.test={stap:()=>kies(goed),goed,X}; return "u|knoop" },
+
+  /* --- doolhof in het donker --- */
+  donker(lv){ return RAADSEL.doolhof(lv,1) },
+
+  /* --- het ei naar het nest --- */
+  pad(lv){
+    lv=Math.min(3,lv); const w=[52,42,34][lv-1], B_=340, H_=330, w_=()=>rnd(-13,13); let p=lv===1?pick([[[38,48],[170,48+w_()],[296,50],[296,165],[170,165+w_()],[44,165],[44,282],[170,282+w_()],[292,280]],[[42,42],[42,280],[170,280],[170,50],[298,50],[298,282]]])
+      :pick([[[34,40],[298,40],[298,122],[42,122],[42,206],[298,206],[298,288],[44,288]],[[38,38],[300,38],[300,290],[40,290],[40,122],[216,122],[216,206],[128,206]],[[38,288],[38,42],[126,42],[126,288],[212,288],[212,42],[300,42],[300,284]]]);
+    if(Math.random()<.5) p=p.map(([x,y])=>[B_-x,y]); if(Math.random()<.5) p=p.map(([x,y])=>[x,H_-y]); const rr=lv===1?52:38;
+    let d=`M${p[0].join(" ")}`; for(let i=1;i<p.length-1;i++){ const a=p[i-1],b=p[i],c=p[i+1],q=(u,z)=>{ const l=ver(u,z), f=Math.min(rr,l/2)/l; return [z[0]+(u[0]-z[0])*f,z[1]+(u[1]-z[1])*f] }; d+=`L${q(a,b).join(" ")}Q${b.join(" ")} ${q(c,b).join(" ")}` } d+=`L${p[p.length-1].join(" ")}`;
+    const lava=lv>1, eind=p[p.length-1], v=vel(B_,H_,`<rect width="${B_}" height="${H_}" fill="${lava?"#FF8A3C":"#8ED35E"}"/>${Array.from({length:24},(_,i)=>`<path d="M${rnd(0,33)*10} ${rnd(1,32)*10}q8-8 16 0" fill="none" stroke="${lava?"#FFD23F":"#5DBB4A"}" stroke-width="5" stroke-linecap="round"/>`).join("")}<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="buis" d="${d}" stroke="${INK}" stroke-width="${w+9}"/><path d="${d}" stroke="#F6E3B0" stroke-width="${w}"/><path class="wijzer" d="" stroke="#2ED3A8" stroke-width="8" stroke-dasharray="1 15"/></g><g class="vl"></g><g transform="translate(${eind[0]} ${eind[1]})"><path d="M-24-2q24 9 48 0q-2 20-14 20h-20q-12 0-14-20z" fill="#C98A4B" ${L}/><path d="M-18 6l12 4M4 9l12-3" ${L3}/></g><g class="ei"></g>`,"Een slingerend pad");
+    const lijn=v.querySelector(".buis"), tot=lijn.getTotalLength(), N=Math.round(tot/4), P=Array.from({length:N+1},(_,i)=>{ const q=lijn.getPointAtLength(tot*i/N); return [q.x,q.y] }), rust=Array.from({length:[6,5,4][lv-1]},(_,i,a=[6,5,4][lv-1])=>Math.round(N*i/a)), ei=v.querySelector(".ei"); let t=0, vast_=false, keer=0;
+    v.querySelector(".vl").innerHTML=rust.slice(1).map(i=>`<circle cx="${P[i][0]}" cy="${P[i][1]}" r="${w*.32}" fill="#FFF8E1" stroke="${INK}" stroke-width="2.5" stroke-dasharray="5 5"/>`).join("");
+    const zet=()=>{ ei.setAttribute("transform",`translate(${P[t][0]} ${P[t][1]})`) }; ei.innerHTML=`<g class="ei_">${EITJE(0,19,.98,"#A8E6D6")}</g>`; zet(); const sprong=()=>herstart(ei.firstChild,"hupje");
+    const verder=n=>{ const oud=rust.filter(i=>i<=t).length; t=Math.max(0,Math.min(N,n)); zet(); if(rust.filter(i=>i<=t).length>oud) ladder(rust.filter(i=>i<=t).length); if(t>=N-2){ ei.innerHTML=`<g class="hupje"><svg x="-30" y="-44" width="60" height="60" viewBox="0 0 100 100">${wezen("dino","mint",{})}</svg></g>`; opgelost(); return true } };
+    const volg=(x,y)=>{ if(!vast_) return; let m=-1, md=1e9; for(let i=Math.max(0,t-8);i<=Math.min(N,t+16);i++){ const a=ver(P[i],[x,y]); if(a<md){ md=a; m=i } } if(md>w/2+7){ vast_=false; t=rust.filter(i=>i<=t).pop(); zet(); sprong(); gast("sip"); if(keer++<2) praat("pad|oeps"); play("plof"); return } v.querySelector(".wijzer").setAttribute("d",""); verder(m) };
+    vinger_(v,{neer:(x,y)=>{ vast_=ver(P[t],[x,y])<36; if(vast_) play("plop"); else sprong() },beweeg:volg,op:()=>{ vast_=false }});
+    R.toets=k=>{ if(!R.klaar) verder(t+(k==="ArrowRight"||k==="ArrowDown"?5:-5)) };
+    R.hulp=()=>{ const l=P.slice(t,Math.min(N,t+Math.ceil(N/3))+1); v.querySelector(".wijzer").setAttribute("d","M"+l.map(q=>q.map(a=>a.toFixed(1)).join(" ")).join("L")); sprong(); praat("help") }; R.test={stap:()=>verder(t+Math.ceil(N/6)),P,plek:()=>t,w}; return "u|pad" },
+
+  /* --- schuif de stenen opzij --- */
+  schuif(lv){
+    const l=STENEN[Math.min(3,lv)-1]; let i0; do{ i0=rnd(0,l.length-1) }while(i0===steenVorig); steenVorig=i0; const s0=l[i0], C=50, M=12, D=[...new Set(s0)].filter(c=>c!==".").sort().map(c=>{ const v=[...s0].map((x,i)=>x===c?i:-1).filter(i=>i>=0); return {x:v[0]%6,y:(v[0]/6)|0,l:v.length,h:v[1]===v[0]+1} }), KL=["#A9A3BF","#C2A98A","#8FA8B8","#B59BC0","#9DB08E"];
+    const steen=(d,i)=>{ const b=(d.h?d.l:1)*C-6, h=(d.h?1:d.l)*C-6; if(!i) return `<rect x="3" y="3" width="${b}" height="${h}" rx="14" fill="#FFE08A" ${L}/><svg x="${C-24}" y="2" width="48" height="46" viewBox="0 0 100 100">${wezen("dino","groen",{})}</svg>`; return `<rect x="3" y="3" width="${b}" height="${h}" rx="15" fill="${KL[i%5]}" ${L}/><path d="M13 ${h*.55}q3-${h*.3} 12-${h*.34}M${b*.62} ${h-8}h${b*.16}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/><path d="M${b*.55} ${h*.3}l6 7-3 8" fill="none" ${L3} opacity=".5"/>` };
+    const v=vel(6*C+2*M+26,6*C+2*M,`<rect width="${6*C+2*M+26}" height="${6*C+2*M}" fill="#8ED35E"/><rect x="${M-5}" y="${M-5}" width="${6*C+10}" height="${6*C+10}" rx="16" fill="#EBCB8B" stroke="${INK}" stroke-width="7"/><path d="M${M+6*C+5} ${M+2*C+2}v${C-4}" stroke="#EBCB8B" stroke-width="13"/><path d="M${M+6*C+2} ${M+2.5*C}h20m-9-9l10 9-10 9" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${Array.from({length:36},(_,i)=>`<circle cx="${M+(i%6+.5)*C}" cy="${M+(((i/6)|0)+.5)*C}" r="4" fill="#D6B06C"/>`).join("")}${D.map((d,i)=>`<g class="b"><g class="b_">${steen(d,i)}</g></g>`).join("")}`,"Stenen die je kunt schuiven"); v.style.background="#8ED35E";
+    const G=[...v.querySelectorAll(".b")]; let pos=D.map(d=>d.h?d.x:d.y), nu=-1, grip=0, van=0, lo=0, hi=0, plaats_=0;
+    const plek=(i,q)=>{ const d=D[i]; G[i].setAttribute("transform",`translate(${M+(d.h?q:d.x)*C} ${M+(d.h?d.y:q)*C})`) }, vol=(ps,z)=>{ const g=new Uint8Array(36); D.forEach((d,i)=>{ if(i!==z) for(let j=0;j<d.l;j++) g[d.h?d.y*6+ps[i]+j:(ps[i]+j)*6+d.x]=1 }); return g };
+    const ruim=(ps,i)=>{ const g=vol(ps,i), d=D[i], op=q=>q>=0&&q<6&&!g[d.h?d.y*6+q:q*6+d.x]; let a=ps[i], b=ps[i]; while(op(a-1)) a--; while(op(b+d.l)) b++; return [a,b] };
+    const klaar=()=>{ if(pos[0]===4){ G[0].firstChild.classList.add("weg_"); play("hop"); opgelost() } }, zet=(i,q)=>{ if(q!==pos[i]){ pos[i]=q; play("klop") } plek(i,q); klaar() }, alles=()=>{ pos=D.map(d=>d.h?d.x:d.y); pos.forEach((q,i)=>plek(i,q)) }; alles();
+    vinger_(v,{neer:(x,y)=>{ const cx=(x-M)/C, cy=(y-M)/C; nu=D.findIndex((d,i)=>d.h?cy>=d.y&&cy<d.y+1&&cx>=pos[i]&&cx<pos[i]+d.l:cx>=d.x&&cx<d.x+1&&cy>=pos[i]&&cy<pos[i]+d.l); if(nu<0) return; van=pos[nu]; grip=D[nu].h?x:y; plaats_=van; [lo,hi]=ruim(pos,nu); play("stap") },
+      beweeg:(x,y)=>{ if(nu<0) return; plaats_=Math.max(lo,Math.min(hi,van+((D[nu].h?x:y)-grip)/C)); plek(nu,plaats_) },op:()=>{ if(nu<0) return; const i=nu; nu=-1; zet(i,Math.round(plaats_)) }});
+    // de kortste oplossing vanaf hier: welke steen gaat waarheen
+    const los=()=>{ const sl=a=>a.join(""), uit=new Map([[sl(pos),null]]), q=[pos]; for(let k=0;k<q.length&&k<30000;k++){ const s=q[k]; if(s[0]===4){ let c=sl(s), z=null; while(uit.get(c)){ z=uit.get(c); c=z[0] } return z&&[z[1],z[2]] } D.forEach((d,i)=>{ const [a,b]=ruim(s,i); for(let w=a;w<=b;w++) if(w!==s[i]){ const n=[...s]; n[i]=w; const c=sl(n); if(!uit.has(c)){ uit.set(c,[sl(s),i,w]); q.push(n) } } }) } return null };
+    const wijs=()=>{ if(nu>=0) return; const z=los(); if(!z) return; herstart(G[z[0]].firstChild,"wijs"); zet(...z) }; const bk=opnieuwKnop(()=>{ nu=-1; alles() });
+    R.hulp=()=>{ wijs(); if(!R.klaar) praat("help") }; R.test={stap:wijs,D,pos:()=>pos,los}; return "u|schuif" },
+
+  /* --- plaatje in stukjes --- */
+  puzzel(lv){
+    const [k,r]=[[3,2],[3,3],[4,3]][Math.min(3,lv)-1], S_=k===4?60:80, B_=k*S_, H_=r*S_, n=k*r, g=H_*.62, h0=R.h, wie=R.nr?pick(["draak","elf","spook","eenhoorn","tovenaar","heks"]):"dino", bz=(q,x,y,m)=>`<svg x="${x}" y="${y}" width="${m}" height="${m}" viewBox="0 0 100 100">${q}</svg>`, m=Math.min(132,H_*.8), hs=pick(["paddenstoel","ei","bloem","kasteel","heksenhut"]), bm=pick(["boomvaren","roze","appel","tulp","madelief"]);
+    const tafereel=`<rect width="${B_}" height="${H_}" fill="#BDE7FB"/><circle cx="30" cy="26" r="17" fill="#FFD23F" ${L3}/><path d="M${B_*.42} 34q-2-14 12-14q6-12 20-4q14-2 13 12q-1 7-9 7h-28q-7 0-8-1z" fill="#fff" ${L3}/><path d="M${B_-62} 30q-1-10 9-10q5-9 15-3q11-1 10 9q-1 6-7 6h-20q-6 0-7-2z" fill="#fff" ${L3}/><path d="M-5 ${g}q${B_*.3}-26 ${B_*.55}-6t${B_*.6}-6V${H_+5}H-5z" fill="#A5D86B" ${L3}/><path d="M-5 ${H_*.86}q${B_*.35}-14 ${B_*.6} 2t${B_*.5}-4V${H_+5}H-5z" fill="#7CC24A"/>`
+      +`<svg x="2" y="${g-62}" width="78" height="84" viewBox="-3 -3 126 134">${HUIS[hs](pick(["#FF8FC7","#F2542D","#8A5CF6","#FFB020"]),1)}</svg><svg x="${B_-66}" y="${g-56}" width="62" height="76" viewBox="-3 -3 106 126">${NATUUR[bm]}</svg>`+bz(wezen(wie,R.nr?pick(Object.keys(KLEUR)):h0.wk,R.nr?{}:h0.draag),B_/2-m/2+6,H_-m-4,m)+DRAAGBLOEM(18,H_-16)+DRAAGBLOEM(B_-24,H_-14)+DRAAGBLOEM(B_-48,H_-28);
+    const v=vel(B_,H_,`<defs><g id="tafereel">${tafereel}</g></defs><rect width="${B_}" height="${H_}" fill="#EAD7A4"/>${Array.from({length:n},(_,i)=>`<g class="stk"><g class="stk_"><svg width="${S_}" height="${S_}" viewBox="${i%k*S_} ${((i/k)|0)*S_} ${S_} ${S_}"><use href="#tafereel"/></svg><rect class="rd" x="1.5" y="1.5" width="${S_-3}" height="${S_-3}" rx="5" fill="none" stroke="${INK}" stroke-width="3.5"/></g></g>`).join("")}`,"Een plaatje in stukjes");
+    const G=[...v.querySelectorAll(".stk")]; let op; do{ op=shuffle(Array.from({length:n},(_,i)=>i)) }while(op.some((x,i)=>x===i)); // op[stuk] = de plek waar het ligt
+    let nu=-1, d0=null, hand=-1, bew=false; const xy=q=>[q%k*S_,((q/k)|0)*S_], leg=i=>{ G[i].setAttribute("transform",`translate(${xy(op[i]).join(" ")})`); G[i].classList.toggle("goed",op[i]===i) }; G.forEach((_,i)=>leg(i));
+    const licht=()=>G.forEach((g_,i)=>g_.classList.toggle("hand",i===hand)), wissel=(a,b)=>{ const q=op[a]; op[a]=op[b]; op[b]=q; leg(a); leg(b); const ok=[a,b].filter(i=>op[i]===i); play(ok.length?"ding":"plop"); ok.forEach(i=>herstart(G[i].firstChild,"hupje")); if(op.every((x,i)=>x===i)) opgelost() };
+    const onder=(x,y)=>{ const a=Math.floor(x/S_), b=Math.floor(y/S_); return a>=0&&b>=0&&a<k&&b<r?op.indexOf(b*k+a):-1 };
+    vinger_(v,{neer:(x,y)=>{ const i=onder(x,y); nu=-1; if(i<0||op[i]===i) return; nu=i; d0=[x,y]; bew=false; v.appendChild(G[i]); play("stap") },
+      beweeg:(x,y)=>{ if(nu<0) return; if(!bew&&ver(d0,[x,y])<7) return; bew=true; hand=-1; licht(); const [a,b]=xy(op[nu]); G[nu].setAttribute("transform",`translate(${a+x-d0[0]} ${b+y-d0[1]})`) },
+      op:(x,y)=>{ if(nu<0) return; const i=nu; nu=-1; if(bew){ const [a,b]=xy(op[i]), j=onder(a+x-d0[0]+S_/2,b+y-d0[1]+S_/2); if(j>=0&&j!==i&&op[j]!==j) wissel(i,j); else leg(i); return } if(hand>=0&&hand!==i){ const h=hand; hand=-1; licht(); wissel(h,i) } else { hand=hand===i?-1:i; licht() } }});
+    const wijs=()=>{ if(nu>=0) return; hand=-1; licht(); const i=op.findIndex((x,j)=>x!==j); if(i>=0) wissel(i,op.indexOf(i)) }; R.hulp=()=>{ wijs(); if(!R.klaar) praat("help") }; R.test={stap:wijs,op,S:S_,k}; return "u|puzzel" }
+});
+const DRAAGBLOEM=(x,y)=>DRAAG.bloem(x,y); let streepNr=rnd(0,4), steenVorig=-1;
 
 /* ================= DE KAMER: tekent de muur, de vloer en de spullen op maat van het scherm ================= */
 let kamerNu="", kamerWacht=0, wolkMax=84;
@@ -1824,9 +2330,9 @@ function toonStreek(r){ if(r<0) return; $("streek").textContent=STREEK[r].naam; 
 function bord(plaatje,html,knopTekst,fn){ const b=$("bord"); b.innerHTML=plaatje+`<div>${html}</div>`; if(knopTekst) b.appendChild(knop("",knopTekst,fn)); b.hidden=false }
 function sluitBord(){ $("bord").hidden=true; bordPoort=-1 }
 function huisBord(h){ bord(svg(wezen(h.wie,h.wk,h.draag)),`<b>${h.naam}</b>${B.l[h.id]?"Het lampje brandt.":"Het lampje is uit."}`,"▲ Naar binnen",()=>{ if(vliegt){ ik.x=h.deur[0]+.5; ik.y=h.deur[1]+.5; land() } naarBinnen(h) }); if(!aantal()&&!gezegd.has("deur")){ gezegd.add("deur"); zeg("deur") } }
-function toonPoort(n){ bordPoort=n; const over=HUISJES.filter(h=>h.r===POORTEN[n].r&&B.l[h.id]).length; bord(svg(n===1?PLANKKAPOT:n===2?BOOT:POORT_SVG[POORTEN[n].soort]),TEKST[`p${n}|dicht`]+` <b>${over} van de ${NODIG}</b>`); zeg(`p${n}|dicht`) }
+function toonPoort(n){ bordPoort=n; const over=HUISJES.filter(h=>h.r===POORTEN[n].r&&h.id!==27&&B.l[h.id]).length; bord(svg(n===1?PLANKKAPOT:n===2?BOOT:POORT_SVG[POORTEN[n].soort]),TEKST[`p${n}|dicht`]+` <b>${over} van de ${nodig(n)}</b>`); zeg(`p${n}|dicht`) }
 // sta je bij iets dat dicht is?
-function bijPoort(){ if(vliegt) return false; const n=POORTEN.findIndex((p,i)=>!zichtOpen(i)&&Math.hypot(p.kijk[0]+.5-ik.x,p.kijk[1]+.5-ik.y)<(i===6?1.2:2.4)); if(n<0||n===bordPoort) return false; toonPoort(n); return true }
+function bijPoort(){ if(vliegt) return false; const n=POORTEN.findIndex((p,i)=>!zichtOpen(i)&&[p.kijk,p.ook].some(k=>k&&Math.hypot(k[0]+.5-ik.x,k[1]+.5-ik.y)<(i===6?1.2:2.4))); if(n<0||n===bordPoort) return false; toonPoort(n); return true }
 function kijkRond(){ const [x,y]=celIk(), h=vliegt?HUISJES.find(h=>Math.hypot(h.x+.5-ik.x,h.y+.5-ik.y)<1.8):deurVan(x,y); if(h&&(h.id!==27||zichtOpen(6))){ huisBord(h); return true } return bijPoort() }
 function nieuwVak(){ const [x,y]=celIk(), i=idx(x,y); if(!vliegt){ B.x=x; B.y=y; if(grond[i]===STEIGER) B.boot=x>49?1:0 }
   const v=!vliegt&&plekVan(x,y), nieuw=v&&!B.v[v.id], r=streek[i];
@@ -1874,10 +2380,10 @@ $("hTerug").addEventListener("click",()=>{ play("deur"); naarBuiten() });
 addEventListener("keydown",e=>{ if($("huis").classList.contains("on")&&R&&R.toets&&e.key.startsWith("Arrow")){ e.preventDefault(); R.toets(e.key) } });
 let banier=null; const wegBanier=()=>{ if(banier){ banier.remove(); banier=null } };
 function huisKlaar(){ const h=R.h, nieuw=!B.l[h.id]; volgendeLoper(); if(!nieuw){ naarBuiten(); return } B.l[h.id]=1; bewaar(); $("kamer").classList.add("aan"); play("tadaa"); gast("blij"); banier=el("div","banier",svg(LAMP(1))); document.body.appendChild(banier);
-  let weg=false; const verder=()=>{ if(weg) return; weg=true; wegBanier(); if(h.id===27) feest(); else { naarBuiten(); vonken(h.x+1.6,h.y+.8,40) } }; praat("licht",()=>later(verder,300)); later(verder,6000); later(wegBanier,1750) }
+  let weg=false; const verder=()=>{ if(weg) return; weg=true; wegBanier(); if(h.id===27||aantal()===HUISJES.length) feest(); else { naarBuiten(); vonken(h.x+1.6,h.y+.8,40) } }; praat("licht",()=>later(verder,300)); later(verder,6000); later(wegBanier,1750) }
 function naarBuiten(){ clearTimers(); stil(); wegBanier(); const h=R&&R.h; R=null; if(h){ B.x=h.deur[0]; B.y=h.deur[1] } naarWereldkaart() }
-function feest(){ clearTimers(); R=null; vliegt=true; const k=aantal()===HUISJES.length?"einde":"einde2"; $("winSvg").innerHTML=wezen("draak","rood",{}); $("winText").textContent=TEKST[k]; show("win"); play("tadaa"); later(()=>zeg(k),700); hud() }
-$("verder").addEventListener("click",()=>{ clearTimers(); stil(); play("zoef"); const h=HUISJES[27]; ik.x=h.deur[0]+.5; ik.y=h.deur[1]+.5; vliegt=true; naarWereldkaart() });
+function feest(){ clearTimers(); if(R){ B.x=R.h.deur[0]; B.y=R.h.deur[1]; bewaar() } R=null; vliegt=true; const k=aantal()===HUISJES.length?"einde":"einde2"; $("winSvg").innerHTML=wezen("draak","rood",{}); $("winText").textContent=TEKST[k]; show("win"); play("tadaa"); later(()=>zeg(k),700); hud() }
+$("verder").addEventListener("click",()=>{ clearTimers(); stil(); play("zoef"); ik.x=B.x+.5; ik.y=B.y+.5; vliegt=true; naarWereldkaart() });
 document.querySelectorAll(".mute").forEach(b=>b.addEventListener("click",()=>{ muted=!muted; if(muted){ try{ const f=speler.onended; speler.pause(); if(f) f() }catch(e){} try{ speechSynthesis.cancel() }catch(e){} }
   document.querySelectorAll(".mute").forEach(m=>{ const t=muted?"Geluid uit":"Geluid aan"; const w=m.querySelector("span"); if(w) w.textContent=t; m.setAttribute("aria-label",t); m.setAttribute("aria-pressed",String(muted)) }); if(!muted) play("plop") }));
 tekenMenu(); $("menukaart").addEventListener("click",()=>$("start").click());
