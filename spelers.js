@@ -4,6 +4,8 @@
 "use strict";
 var KEY="spelers:lijst", ACT="spelers:actief", MAX_ACTIEF=4;
 var DIEREN=["🦊","🐼","🐸","🦁","🐯","🐵","🐰","🐻","🐨","🦄","🐙","🐢","🐧","🦉","🐶","🐱","🦖","🐝"];
+// offline spelen (sw.js): alleen op de eigen website (GitHub Pages) en bij het testen op deze computer
+var SW="serviceWorker" in navigator&&(/github\.io$/.test(location.hostname)||location.hostname==="localhost");
 var geheugen={};   // reserve als de browser niets mag bewaren
 
 function lees(k,d){
@@ -47,13 +49,21 @@ var S={
     var a=actiefIds(), i=a.indexOf(id);
     if(i>=0) a.splice(i,1); else { if(a.length>=MAX_ACTIEF) return false; a.push(id); }
     schrijf(ACT,a); return true;
+  },
+  // alle stemfragmenten van een spel alvast ophalen, zodat het ook offline praat.
+  // Alleen als sw.js meekijkt worden ze bewaard. Bij het allereerste bezoek is die nog niet klaar: dan halen we ze op zodra hij er is
+  // (en duurt dat lang, dan vast één keer zonder bewaren, zodat de stem in elk geval vlot is).
+  haalGeluid:function(clips){
+    var sw=SW&&navigator.serviceWorker;
+    function haal(){
+      var gehad={}; Object.keys(clips).forEach(function(k){ var v=clips[k]; if(gehad[v]) return; gehad[v]=1; fetch("audio/"+v+".mp3").catch(function(){}); });
+    }
+    if(!sw||sw.controller){ haal(); return; }
+    sw.addEventListener("controllerchange",haal,{once:true});
+    setTimeout(function(){ if(!sw.controller) haal(); },15000);
   }
 };
 window.Spelers=S;
 
-// offline spelen: alleen op de eigen website (GitHub Pages) en bij het testen op deze computer
-try{
-  if("serviceWorker" in navigator&&(/github\.io$/.test(location.hostname)||location.hostname==="localhost"))
-    navigator.serviceWorker.register("sw.js").catch(function(){});
-}catch(e){}
+try{ if(SW) navigator.serviceWorker.register("sw.js").catch(function(){}); }catch(e){}
 })();

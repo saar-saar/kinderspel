@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet"></noscript>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:#fbf8f3;font-family:'Fredoka',system-ui,sans-serif;color:#22223a}
@@ -415,7 +415,9 @@ function zeg(key,ketting=false){
     speler.pause();
     speler.src="audio/"+d+".mp3";
     speler.currentTime=0;
-    const p=speler.play(); if(p&&p.catch)p.catch(()=>{});
+    const p=speler.play();
+    // een fragment dat niet laadt overslaan, zodat de rest van de zin en het spel doorgaan
+    if(p&&p.catch)p.catch(e=>{ const f=speler.onended; if(e.name!=="AbortError"&&f) f() });
   }catch(e){}
 }
 function flits(t){
@@ -450,9 +452,10 @@ function naarTab(t){
   if(t==="kleurplaat"){ location.href="kleurplaat.html"; return; }
   tabs.forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   Object.entries(secties).forEach(([k,s])=>s.classList.toggle("open",k===t));
-  stopAnimatie();
+  stopAnimatie(); vergeetNa();
   $("beurt").classList.toggle("open",t==="raad"||t==="verzamel"||t==="stop"||(t==="verf"&&vModus==="maak"));
   if(t==="raad") nieuweVraag();
+  if(t==="verf"&&vModus==="maak"&&mBezig) nieuwDoel();
   if(t==="stop") nieuweRonde();
   scrollTo(0,0);
 }
@@ -532,11 +535,13 @@ function nieuweVraag(){
   const drie=kiesDrie();
   doel=drie[Math.floor(Math.random()*3)];
   $("target").textContent=doel[0];
-  const o=$("opts"); o.innerHTML="";
+  const o=$("opts"); o.innerHTML=""; let geraden=false;
   drie.forEach(k=>{
     const c=maakKaart(k,false,false);
     c.onclick=()=>{
+      if(geraden) return;
       if(k===doel){
+        geraden=true;
         sterren++; $("stars").textContent=sterren;
         flits("🎉"); zeg("g|"+k[0]);
         naZeggen(()=>{ wissel(); if(secties.raad.classList.contains("open")) nieuweVraag(); });
@@ -562,6 +567,7 @@ function bouwZKies(){
   });
 }
 function startVerzamel(f){
+  vergeetNa();
   zFam=f; zNodig=f.kleuren.length; zHeb=0;
   $("zKies").style.display="none"; $("zSpel").style.display="";
   $("klaar").classList.remove("open");
@@ -592,7 +598,7 @@ function startVerzamel(f){
   scrollTo(0,0);
   zeg("v|"+f.naam);
 }
-$("zTerug").onclick=()=>{ $("zSpel").style.display="none"; $("zKies").style.display=""; };
+$("zTerug").onclick=()=>{ vergeetNa(); $("zSpel").style.display="none"; $("zKies").style.display=""; };
 $("zOpnieuw").onclick=()=>startVerzamel(zFam);
 $("zHoor").onclick=()=>zeg("v|"+zFam.naam);
 
@@ -629,9 +635,13 @@ function dichtstbijzijndeNaam(rgb){
   return best;
 }
 // wacht tot Jan uitgesproken is (ook als een zin uit stukjes bestaat), dan nog even rust
-function naZeggen(fn,rust=500){
-  const t0=Date.now();
+let naId=0, naFn=null;   // naFn: wat er nog moet gebeuren; op het startscherm blijft dat liggen tot je terugkomt
+function vergeetNa(){ naId++; naFn=null }
+function naZeggen(naf,rust=500){
+  const t0=Date.now(), id=++naId; naFn=naf;
+  const fn=()=>{ if(id!==naId||$("home").classList.contains("open")) return; naFn=null; naf() };
   const kijk=()=>{
+    if(id!==naId) return;
     const stil=(speler.paused||speler.ended)&&!speler.onended;
     if((stil&&Date.now()-t0>700)||Date.now()-t0>7000) setTimeout(fn,rust); else setTimeout(kijk,120);
   };
@@ -946,7 +956,7 @@ function toonLader(){
 window.addEventListener("pageshow",()=>{ const l=document.getElementById("lader"); if(l) l.remove() });
 
 // ---------- Startscherm ----------
-$("hKleuren").onclick=()=>{ if(magSpelen()) $("home").classList.remove("open"); };
+$("hKleuren").onclick=()=>{ if(!magSpelen()) return; $("home").classList.remove("open"); const f=naFn; vergeetNa(); if(f) f(); };
 $("hSommen").onclick=()=>ga("sommen.html");
 $("hLezen").onclick=()=>ga("lezen.html");
 $("hKoken").onclick=()=>ga("koken.html");
@@ -980,7 +990,7 @@ function controleer(){
   }else if(inKom.length>=MAX_SCHEP){ wiebel($("leeg")); zeg("k|vol"); }
 }
 function zetVerf(v){
-  vModus=v;
+  vModus=v; vergeetNa();
   document.querySelectorAll("#vKies button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
   $("vMeng").style.display=v==="wiel"?"none":""; $("vWiel").style.display=v==="wiel"?"":"none";
   $("mDoel").style.display=v==="maak"?"":"none";
@@ -998,7 +1008,9 @@ $("mHulp").onclick=()=>{
 tekenWie();
 // terug van de kleurplaat: meteen naar Kleuren, zonder het startscherm
 try{ if(sessionStorage.getItem("terug")==="kleuren"){ sessionStorage.removeItem("terug"); $("home").classList.remove("open"); } }catch(e){}
-$("naarHome").onclick=()=>{ stopAnimatie(); try{speler.pause()}catch(e){} $("home").classList.add("open"); };
+$("naarHome").onclick=()=>{
+  if(sAnim){ stopAnimatie(); $("sStart").style.display=""; $("sStop").style.display="none"; $("sVlak").style.background=rgb2css(kleurBij(sStartWaarde)); }   // Stop!: deze ronde straks opnieuw
+  try{ speler.onended=null; speler.pause() }catch(e){} $("home").classList.add("open"); };
 </script>
 </body>
 </html>

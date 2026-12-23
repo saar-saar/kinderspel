@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leren lezen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   /* Layout: een leeshoek. Mintgroen papier, dikke inktlijnen. Alles wat gelezen moet worden staat in Andika,
@@ -493,7 +493,7 @@ const CLIPS = {"goed":"lezen/f6d6a5a51f",
 "p|zoek":"lezen/b07462f269",
 "p|schrijf":"lezen/af2a2bd7ac"};
 /* stemfragmenten staan als losse mp3 in audio/; alvast ophalen zodat het spel ook offline praat */
-setTimeout(()=>{for(const v of new Set(Object.values(CLIPS)))fetch("audio/"+v+".mp3").catch(()=>{})},1500);
+setTimeout(()=>Spelers.haalGeluid(CLIPS),1500);
 
 (function(){
 "use strict";
@@ -604,7 +604,7 @@ function klinkt(keys,elems,klaar){ // speelt klanken na elkaar en laat steeds de
     const d=CLIPS[keys[i]]; i++;
     if(muted||!d){ later(stap,450); return }
     try{ speler.onended=()=>later(stap,120); speler.pause(); speler.src="audio/"+d+".mp3"; speler.currentTime=0;
-      const p=speler.play(); if(p&&p.catch)p.catch(()=>later(stap,450)); }catch(e){ later(stap,450) }
+      const p=speler.play(); if(p&&p.catch)p.catch(e=>{ if(e.name!=="AbortError") later(stap,450) }); }catch(e){ later(stap,450) }
   };
   stap();
 }

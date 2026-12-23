@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kleurplaat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   /* Layout: hoort bij Alle kleuren (zelfde papier, inkt en letter). Boven de platen om uit te kiezen,
@@ -70,6 +70,7 @@ button:focus-visible{outline:3px solid var(--inkt);outline-offset:2px}
 </div>
 <div class="flash" id="flash"></div>
 
+<script src="spelers.js"></script>
 <script src="clips-nl.js"></script>
 <script>
 (function(){
@@ -263,7 +264,7 @@ function toon(f0,f1,dur,at){
 const plop=()=>toon(700,180,.1);
 
 /* ---------- toestand ---------- */
-let plaat=PLATEN[0], kleur=FAMILIES[0][2][3], fam=FAMILIES[0], stappen=[];
+let plaat=PLATEN[0], kleur=FAMILIES[0][2][3], fam=FAMILIES[0], stappen=[];   // een stap: lijst van [vlak, kleur ervoor]
 const sleutel=()=>"kleurplaat:"+plaat.id;
 const vlakken=()=>[...$("doek").querySelectorAll(".v")];
 function bewaar(){ try{ localStorage.setItem(sleutel(),JSON.stringify(vlakken().map(v=>v.style.fill||""))); }catch(e){} }
@@ -276,11 +277,11 @@ function toonPlaat(pl){
 }
 $("doek").addEventListener("click",e=>{
   const v=e.target.closest(".v"); if(!v) return;
-  stappen.push([v,v.style.fill||""]); if(stappen.length>200) stappen.shift();
+  stappen.push([[v,v.style.fill||""]]); if(stappen.length>200) stappen.shift();
   v.style.fill=kleur[1]; plop(); bewaar();
 });
-$("undo").onclick=()=>{ const s=stappen.pop(); if(!s) return; s[0].style.fill=s[1]; toon(300,500,.1); bewaar(); };
-$("leeg").onclick=()=>{ const vs=vlakken(); if(!vs.some(v=>v.style.fill)) return; vs.forEach(v=>{stappen.push([v,v.style.fill||""]); v.style.fill=""}); stappen=[]; toon(600,150,.25); bewaar(); };
+$("undo").onclick=()=>{ const s=stappen.pop(); if(!s) return; s.forEach(([v,k])=>v.style.fill=k); toon(300,500,.1); bewaar(); };
+$("leeg").onclick=()=>{ const vs=vlakken().filter(v=>v.style.fill); if(!vs.length) return; stappen.push(vs.map(v=>[v,v.style.fill])); vs.forEach(v=>v.style.fill=""); toon(600,150,.25); bewaar(); };
 $("klaar").onclick=()=>{
   const f=$("flash"); f.textContent="🎉"; f.classList.add("show"); setTimeout(()=>f.classList.remove("show"),1100);
   [523,659,784,1047].forEach((n,i)=>toon(n,n,i===3?.45:.14,i*.14));

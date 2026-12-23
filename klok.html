@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Klok kijken</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   /* Layout: een savanne. Op de klok wonen twee dieren: de schildpad op de korte wijzer (langzaam, de uren)
@@ -374,7 +374,7 @@ const CLIPS = {"uitleg":"klok/3348ebce29",
 "over|60":"klok/ab36518332",
 "over|90":"klok/a88c6ae0e8"};
 /* stemfragmenten staan als losse mp3 in audio/; alvast ophalen zodat het spel ook offline praat */
-setTimeout(()=>{for(const v of new Set(Object.values(CLIPS)))fetch("audio/"+v+".mp3").catch(()=>{})},1500);
+setTimeout(()=>Spelers.haalGeluid(CLIPS),1500);
 
 (function(){
 "use strict";
@@ -693,7 +693,7 @@ function straks(){
 const DAG={7:["🥣","d|7"],8:["🎒","d|8"],10:["🍎","d|10"],12:["🥪","d|12"],15:["🛝","d|15"],18:["🍝","d|18"],19:["🛁","d|19"],20:["🛏️","d|20"]};
 const LUCHT=h=>h<9?"#FFE3C2":h<17?"#CFE9FF":h<19?"#FFD0A8":"#3B3870";
 function dag(){
-  let loopt=false, raf=0, last=0, dagTijd=420, wacht=false;
+  let loopt=false, raf=0, last=0, dagTijd=420, wacht=false; // wacht: de stem vertelt hoe laat het is, daarna loopt de tijd verder
   function zetLucht(){ const h=Math.floor(dagTijd/60); $("lucht").style.backgroundColor=LUCHT(h) }
   function knopTekst(){ const b=$("run"); if(!b) return; b.textContent=dagTijd>=1200?"↺ Nog een dag":loopt?"⏸ Stop":"▶ Laat de tijd lopen"; b.classList.toggle("stop",loopt) }
   function heelUur(){
@@ -702,9 +702,12 @@ function dag(){
     board(`<b>Het is ${label(dagTijd)}</b><span>${h<12?"'s ochtends":h<18?"'s middags":"'s avonds"}</span>`);
     zetLucht(); play(ev?"koekoek":"ding"); markeer(dagTijd);
     wacht=true;
-    zeg(ev?["hetis",clip(dagTijd),ev[1]]:["hetis",clip(dagTijd)],()=>{ wacht=false; last=performance.now();
-      if(dagTijd>=1200){ loopt=false; knopTekst(); return }
-      if(loopt) raf=requestAnimationFrame(loop) });
+    zeg(ev?["hetis",clip(dagTijd),ev[1]]:["hetis",clip(dagTijd)],verder);
+  }
+  function verder(){
+    wacht=false; last=performance.now();
+    if(dagTijd>=1200){ loopt=false; knopTekst(); return }
+    if(loopt) raf=requestAnimationFrame(loop);
   }
   function loop(n){
     if(!loopt||wacht) return;
@@ -730,7 +733,7 @@ function dag(){
       startDag(); knopTekst(); zeg("d|start");
     },
     stop(){ loopt=false; cancelAnimationFrame(raf); $("lucht").style.backgroundColor=""; $("turns").hidden=false },
-    help(){ zeg("uitleg") }
+    help(){ zeg("uitleg",wacht?verder:null) }
   };
 }
 
@@ -747,7 +750,7 @@ function startSpel(s){
   clearTimers(); stil(); cancelAnimationFrame(anim); if(G&&G.stop) G.stop();
   tijd=Math.round(tijd); huidig=s; G=s.maak(); busy=false;
   turn=rnd(0,KIDS.length-1);
-  $("niveau").innerHTML=""; if(s.niveau) niveauKnoppen(()=>{clearTimers(); stil(); G.opnieuw()});
+  $("niveau").innerHTML=""; if(s.niveau) niveauKnoppen(()=>{clearTimers(); stil(); cancelAnimationFrame(anim); tijd=Math.round(tijd); if(G.stop) G.stop(); G.opnieuw()});
   show("game"); G.start();
 }
 function goMenu(){clearTimers(); stil(); cancelAnimationFrame(anim); if(G&&G.stop) G.stop(); G=null; show("menu")}

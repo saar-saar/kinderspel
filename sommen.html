@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gekke Sommen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   /* Layout: one screen, kermis-kraam. Zonnegeel veld, dikke inktlijnen, alles groot genoeg voor kleine vingers. */
@@ -545,14 +545,15 @@ const CLIPS={"n|0":"sommen/23c56c5be4",
 "d|10":"sommen/9084804904",
 "d|drie":"sommen/e76006756e"};
 /* stemfragmenten staan als losse mp3 in audio/; alvast ophalen zodat het spel ook offline praat */
-setTimeout(()=>{for(const v of new Set(Object.values(CLIPS)))fetch("audio/"+v+".mp3").catch(()=>{})},1500);
+setTimeout(()=>Spelers.haalGeluid(CLIPS),1500);
 
+try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
 const speler=new Audio(); speler.preload="auto"; let zegId=0;
 function zeg(keys,klaar){
   const id=++zegId, rij=keys.filter(k=>CLIPS[k]); speler.onended=null; speler.pause();
   const volg=()=>{ if(id!==zegId) return; const k=rij.shift();
     if(!k||muted){ if(klaar) klaar(); return }
-    speler.src="audio/"+CLIPS[k]+".mp3"; speler.onended=volg; speler.play().catch(()=>{ if(klaar) klaar() }) };
+    speler.src="audio/"+CLIPS[k]+".mp3"; speler.onended=volg; speler.play().catch(()=>{ if(klaar&&id===zegId) klaar() }) };
   volg();
 }
 function stil(){ zegId++; speler.onended=null; speler.pause() }
@@ -598,13 +599,13 @@ const MODES={
   tot100:{name:"Pip",sym:"add10",make(){
     const soort=pick(["plusOver","minOver","plusOver","minOver","tien","twee"]);
     let a,b,op,st;
-    if(soort==="plusOver"){ do{a=rnd(11,89);b=rnd(3,9)}while(a%10+b<10||a+b>100); op="+"; const r=10-a%10; st=[a,"+"+r,a+r,"+"+(b-r),"?"]; }
+    if(soort==="plusOver"){ do{a=rnd(11,89);b=rnd(3,9)}while(a%10+b<10||a+b>100); op="+"; const r=10-a%10; st=b>r?[a,"+"+r,a+r,"+"+(b-r),"?"]:[a,"+"+r,"?"]; }
     else if(soort==="minOver"){ do{a=rnd(21,99);b=rnd(3,9)}while(a%10>=b||a%10===0); op="−"; const r=a%10; st=[a,"−"+r,a-r,"−"+(b-r),"?"]; }
     else if(soort==="tien"){ const x=rnd(1,8); if(Math.random()<.5){a=x*10;b=rnd(1,9-x)*10;op="+"}else{a=rnd(2,9)*10;b=rnd(1,a/10-1)*10;op="−"} st=[`${a/10} tientjes`,op,`${b/10} tientjes`,"=","? tientjes"]; }
-    else { do{a=rnd(11,59);b=rnd(11,39)}while(a%10+b%10>=10||a+b>99); op="+"; const t=b-b%10; st=[a,"+"+t,a+t,"+"+(b%10),"?"]; }
+    else { do{a=rnd(11,59);b=rnd(11,39)}while(a%10+b%10>=10||a+b>99); op="+"; const t=b-b%10; st=b%10?[a,"+"+t,a+t,"+"+(b%10),"?"]:[a,"+"+t,"?"]; }
     const ans=op==="+"?a+b:a-b;
     return{text:`${a} ${op} ${b}`,ans,opts:keuzes(ans,[ans+1,ans-1,ans+10,ans-10,ans+2,ans-2]),help:{t:"stappen",s:st},
-      hint:soort==="tien"?"Pip telt tientjes. Hoeveel is het samen?":"Pip springt eerst naar het hele tiental. Doe maar mee!"}}},
+      hint:soort==="tien"?(op==="+"?"Pip telt tientjes. Hoeveel is het samen?":"Pip telt tientjes. Hoeveel blijven er over?"):"Pip springt eerst naar het hele tiental. Doe maar mee!"}}},
   delen:{name:"Bolle",sym:"monster",make(){
     const g=rnd(2,5), per=rnd(1,10), n=g*per;
     return{html:`${n} : ${g} = <em>?</em>`,ans:per,opts:keuzes(per,[per+1,per-1,per+2,per-2,g,n-g]),help:{t:"delen",a:g,b:per},
@@ -690,7 +691,7 @@ function showHelp(){
   else{h.append(group(a,a),sign("+"),group(b,0,"empty"))}
   h.hidden=false; play("plop"); react("jump"); zeg(["h|"+t]);
   const nm=KIDS[state.turn];
-  if(t==="tafel"||t==="sprong"){ $("hint").textContent=`Tel steeds ${Math.abs(b)} erbij, ${nm}!`; return }
+  if(t==="tafel"||t==="sprong"){ $("hint").textContent=b<0?`Haal er steeds ${-b} af, ${nm}!`:`Tel steeds ${b} erbij, ${nm}!`; return }
   if(t==="stappen"){ $("hint").textContent=`Volg de stapjes, ${nm}!`; return }
   if(t==="delen"){ $("hint").textContent=`Tel de koekjes van één vriendje, ${nm}!`; return }
   $("hint").textContent=t==="rij"?`Spring mee over de getallen, ${KIDS[state.turn]}!`:t==="sub"?`Tel wat er overblijft, ${KIDS[state.turn]}!`:t==="miss"?`Tel de lege plekjes, ${KIDS[state.turn]}!`:`Tel maar mee, ${KIDS[state.turn]}!`;
@@ -752,7 +753,8 @@ function answer(v,el){
 }
 function win(){
   stopArena(); show("win");
-  play("tadaa"); setTimeout(()=>play("joepie"),750); setTimeout(()=>play("twinkel"),1350); setTimeout(()=>zeg(["feest"]),1900);
+  const id=spelId, straks=(fn,ms)=>setTimeout(()=>{ if(id===spelId) fn() },ms);
+  play("tadaa"); straks(()=>play("joepie"),750); straks(()=>play("twinkel"),1350); straks(()=>zeg(["feest"]),1900);
 }
 
 /* ================= VANG HET CIJFER ================= */
@@ -815,9 +817,12 @@ const sleutel=(a,b)=>Math.min(a,b)+"x"+Math.max(a,b);
 function bewaar(){ try{ localStorage.setItem(WIE,JSON.stringify(GEH)); localStorage.setItem("sommen:tafels",JSON.stringify(geleerd)) }catch(e){} }
 function teHerhalen(zonder){ return Object.keys(GEH).filter(k=>VANDAAG-GEH[k].d>=WACHT[GEH[k].b]&&!(zonder&&k.split("x").map(Number).includes(zonder))).sort((x,y)=>GEH[x].b-GEH[y].b) }
 const isOpen=t=>{ const g=GROEP.findIndex(g=>g.includes(t)); return g===0||GROEP[g-1].every(x=>geleerd.includes(x)) };
-const L={t:0,fase:"",rij:[],q:null,fout:false,t0:0,goed:0,herhaal:false};
+const L={t:0,fase:"",rij:[],q:null,fout:false,t0:0,goed:0,herhaal:false,bezig:false};
 const knop=(txt,fn,cls)=>{ const b=document.createElement("button"); b.className="big"+(cls?" "+cls:""); b.textContent=txt; b.onclick=()=>{play("plop");fn()}; return b };
-function leerToon(ids){ ["tafelKeus","herhaalKnop","plaatje","leerBeeld","rijen","puntjes","leerSom","leerHulp","leerAns"].forEach(id=>$(id).hidden=!ids.includes(id)); $("leerHelp").hidden=!ids.includes("leerSom"); $("leerKnoppen").innerHTML="" }
+// telt op bij elk nieuw scherm; wat nog op een timer stond, gaat dan niet meer door
+let leerId=0;
+const leerStraks=(fn,ms)=>{ const id=leerId; setTimeout(()=>{ if(id===leerId) fn() },ms) };
+function leerToon(ids){ leerId++; L.bezig=false; ["tafelKeus","herhaalKnop","plaatje","leerBeeld","rijen","puntjes","leerSom","leerHulp","leerAns"].forEach(id=>$(id).hidden=!ids.includes(id)); $("leerHelp").hidden=!ids.includes("leerSom"); $("leerKnoppen").innerHTML="" }
 function regel(a,b){ return [N(a),"w|keer",N(b),"w|is",N(a*b)] }
 const flip=(a,b)=>Math.random()<.5?[a,b]:[b,a];
 
@@ -862,8 +867,8 @@ function leerTafel(t){
   $("plaatje").innerHTML=`<div class="dingen">${[0,1,2].map(()=>`<div class="d">${dingSVG(t)}<b>${t}</b></div>`).join("")}</div><p>3 × ${t} = ${3*t}</p>`;
   const d=$("plaatje").querySelectorAll(".d"), som=$("plaatje").querySelector("p"); som.style.opacity=0;
   d[0].classList.add("zie");
-  zeg(["t|tafelvan",N(t),"d|"+t],()=>{ d[1].classList.add("zie"); setTimeout(()=>d[2].classList.add("zie"),350);
-    setTimeout(()=>zeg(["d|drie",...regel(3,t)]),700); setTimeout(()=>{som.style.transition="opacity .5s";som.style.opacity=1},1500) });
+  zeg(["t|tafelvan",N(t),"d|"+t],()=>{ d[1].classList.add("zie"); leerStraks(()=>d[2].classList.add("zie"),350);
+    leerStraks(()=>zeg(["d|drie",...regel(3,t)]),700); leerStraks(()=>{som.style.transition="opacity .5s";som.style.opacity=1},1500) });
   $("leerKnoppen").append(knop("Verder",leerAnkers));
 }
 // stipjes-rooster voor de hulp: bekend stuk in rood, het stukje erbij in blauw (of doorgestreept bij min)
@@ -882,7 +887,7 @@ function leerAnkers(){
   const A=[[1,"het getal zelf","t|a1"],[2,"het dubbele","t|a2"],[10,"zet er een 0 achter","t|a10"],[5,"de helft van 10 ×","t|a5"]];
   $("rijen").innerHTML=A.map(([i,uitleg])=>`<div>${i} × ${t} = ${i*t}<small>${uitleg}</small></div>`).join("");
   const rij=$("rijen").children; let n=0;
-  const volgende=()=>{ if(L.fase!=="anker"||n>=A.length) return; const [i,,clip]=A[n]; rij[n].classList.add("zie"); n++; zeg([clip,...regel(i,t)],()=>setTimeout(volgende,400)) };
+  const volgende=()=>{ if(L.fase!=="anker"||n>=A.length) return; const [i,,clip]=A[n]; rij[n].classList.add("zie"); n++; zeg([clip,...regel(i,t)],()=>leerStraks(volgende,400)) };
   zeg(["t|anker"],volgende);
   $("leerKnoppen").append(knop("Oefenen",()=>leerOefen()));
 }
@@ -901,6 +906,7 @@ function leerHerhaal(){
 function leerVragen(lijst,clip){
   L.rij=lijst.map(([a,b])=>({a,b,terug:false})); L.goed=0; L.totaal=L.rij.length;
   leerToon(["puntjes","leerSom","leerAns"]);
+  L.q=null; $("leerSom").textContent=""; $("leerAns").innerHTML="";   // de laatste som van een vorige ronde weg
   $("puntjes").innerHTML="<i></i>".repeat(L.totaal);
   if(!L.herhaal) $("leerKop").textContent="De tafel van "+L.t;
   zeg([clip],()=>leerVraag());
@@ -925,14 +931,15 @@ function leerAntwoord(v,b){
     f.d=VANDAAG; GEH[k]=f; bewaar();
     $("puntjes").querySelectorAll("i").forEach((p,n)=>p.classList.toggle("ok",n<L.goed));
     $("leerSom").textContent=`${q.a} × ${q.b} = ${q.a*q.b}`;
-    zeg(regel(q.a,q.b),()=>setTimeout(()=>{L.bezig=false; leerVraag()},500));
+    zeg(regel(q.a,q.b),()=>leerStraks(()=>{L.bezig=false; leerVraag()},500));
   }else{
     L.fout=true; b.classList.add("wrong"); play("uhoh"); zeg(["t|nog"]);
   }
 }
 // hulp: afleiden vanuit een anker, bv. 7 × 4 = 5 × 4 + 2 × 4
 function leerHulp(){
-  if(!$("leerHulp").hidden||!L.q) return;
+  if(!$("leerHulp").hidden||!L.q||L.bezig) return;
+  L.t0=Math.min(L.t0,performance.now());   // de hulp breekt het voorlezen af: de tijd telt vanaf nu
   const q=L.q, m=(L.t&&(q.a===L.t||q.b===L.t))?L.t:Math.max(q.a,q.b), i=q.a*q.b/m;
   const AF={3:[2,"+",1],4:[5,"−",1],6:[5,"+",1],7:[5,"+",2],8:[10,"−",2],9:[10,"−",1]};
   const h=$("leerHulp"); h.innerHTML="";
@@ -952,20 +959,23 @@ function leerHulp(){
 }
 function leerKlaar(){
   L.fase="klaar";
-  if(L.herhaal){ leerToon([]); $("leerKop").textContent="Alles herhaald!"; play("tadaa"); setTimeout(()=>zeg(["t|alles"]),900);
+  if(L.herhaal){ leerToon([]); $("leerKop").textContent="Alles herhaald!"; play("tadaa"); leerStraks(()=>zeg(["t|alles"]),900);
     $("leerKnoppen").append(knop("Terug naar de tafels",leerStart)); return }
   if(!geleerd.includes(L.t)){ geleerd.push(L.t); bewaar() }
   leerToon(["rijen"]); $("leerKop").textContent="Je kent de tafel van "+L.t+"!";
   const t=L.t; $("rijen").innerHTML=""; for(let r=1;r<=5;r++) $("rijen").insertAdjacentHTML("beforeend",`<div class="zie">${r} × ${t} = ${r*t}</div><div class="zie">${r+5} × ${t} = ${(r+5)*t}</div>`);
-  play("tadaa"); setTimeout(()=>zeg(["t|kent",N(t),"t|klaar"]),900);
+  play("tadaa"); leerStraks(()=>zeg(["t|kent",N(t),"t|klaar"]),900);
   $("leerKnoppen").append(knop("Nog een keer",()=>leerTafel(t)),knop("Andere tafel",leerStart,"alt"));
 }
 $("leerTerug").addEventListener("click",()=>{ stil(); L.fase==="kies"?goMenu():leerStart() });
 $("leerHelp").addEventListener("click",leerHulp);
 $("herhaalKnop").addEventListener("click",()=>{play("plop"); leerHerhaal()});
 $("leerStem").addEventListener("click",()=>{
-  if(L.fase==="kies") zeg(["t|kies"]); else if(L.fase==="plaatje") zeg(["t|plaatje",...regel(3,L.t)]);
-  else if(L.q&&L.fase==="oefen") zeg([N(L.q.a),"w|keer",N(L.q.b)]) });
+  if(L.fase==="kies") zeg(["t|kies"]);
+  else if(L.fase==="plaatje"){ // het verhaaltje is afgebroken: laat meteen alles zien
+    leerId++; $("plaatje").querySelectorAll(".d").forEach(d=>d.classList.add("zie")); $("plaatje").querySelector("p").style.opacity=1;
+    zeg(["t|plaatje",...regel(3,L.t)]) }
+  else if(L.q&&L.fase==="oefen"&&!L.bezig) zeg([N(L.q.a),"w|keer",N(L.q.b)],()=>{ L.t0=Math.min(L.t0,performance.now()) }) });
 document.querySelectorAll(".mode[data-leer]").forEach(b=>b.addEventListener("click",()=>{play("plop"); leerStart()}));
 
 /* ================= KNOPPEN ================= */
@@ -975,7 +985,7 @@ $("back").addEventListener("click",goMenu);
 $("home").addEventListener("click",()=>{location.href="index.html"});
 $("helpBtn").addEventListener("click",showHelp);
 $("mute").addEventListener("click",e=>{
-  muted=!muted; e.currentTarget.textContent=muted?"Geluid uit":"Geluid aan";
+  muted=!muted; if(muted){ const f=speler.onended; speler.pause(); if(f) f() } e.currentTarget.textContent=muted?"Geluid uit":"Geluid aan";
   e.currentTarget.setAttribute("aria-pressed",String(muted)); if(!muted) play("plop");
 });
 $("again").addEventListener("click",()=>{play("plop"); startGame(state.mode)});

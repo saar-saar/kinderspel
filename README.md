@@ -28,7 +28,7 @@ Gedeeld door alle pagina's:
 - `clips-nl.js`: die lijst voor het startscherm, het kleurenspel en de kleurplaat
 - `ouders.js`: de speeltijd-timer voor ouders (het klokje rechtsboven op het startscherm, code `9999`)
 - `voortgang.js`: onthoudt per kind welke sommen en woorden nog lastig zijn, zodat die af en toe stil terugkomen (geen punten of meldingen)
-- `sw.js`: zorgt dat de spellen ook zonder internet werken, nadat de site één keer online is geopend
+- `sw.js`: zorgt dat de spellen ook zonder internet werken, nadat de site één keer online is geopend. De stem wordt per spel bewaard: open elk spel één keer met internet (en laat het even openstaan), dan praat het daarna ook offline
 - `manifest.webmanifest`, `icon-192.png`, `icon-512.png`: zodat je de site als app op het beginscherm van een telefoon of tablet kunt zetten
 
 ## Online zetten met GitHub Pages

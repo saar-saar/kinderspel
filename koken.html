@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koken</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   /* Layout: een keukentje. Tegeltjes op de achtergrond, een aanrecht (bord) bovenin, de keuzes eronder,
@@ -656,7 +656,7 @@ const CLIPS = {"wat":"koken/64cf3d8606",
 "mk|start":"koken/ff677dffdd",
 "mk|help":"koken/dc83d869a0"};
 /* stemfragmenten staan als losse mp3 in audio/; alvast ophalen zodat het spel ook offline praat */
-setTimeout(()=>{for(const v of new Set(Object.values(CLIPS)))fetch("audio/"+v+".mp3").catch(()=>{})},1500);
+setTimeout(()=>Spelers.haalGeluid(CLIPS),1500);
 
 const TEKST = {"_behoud": true, "_weg": ["r|cupcake", "l|cupcake", "r|pepernoot", "l|pepernoot", "r|ijs", "l|ijs"], "g|beer": "Hoi, ik ben Beer. Ik heb zo'n honger!", "g|konijn": "Hoi, ik ben Konijn. Ik heb zo'n honger!", "g|vos": "Hoi, ik ben Vos. Ik heb zo'n honger!", "g|panda": "Hoi, ik ben Panda. Ik heb zo'n honger!", "g|kikker": "Hoi, ik ben Kikker. Ik heb zo'n honger!", "g|varken": "Hoi, ik ben Varken. Ik heb zo'n honger!", "g|koala": "Hoi, ik ben Koala. Ik heb zo'n honger!", "g|aap": "Hoi, ik ben Aap. Ik heb zo'n honger!", "o|pasta": "Mag ik een bord pasta", "o|spinazietaart": "Mag ik een stuk spinazietaart?", "o|pannenkoeken": "Mag ik pannenkoeken", "o|pizza": "Mag ik een pizza", "o|soep": "Mag ik een kom groentesoep", "o|spiesjes": "Mag ik fruitspiesjes", "o|tosti": "Mag ik een tosti", "o|smoothie": "Mag ik een groene smoothie", "o|cupcakes": "Mag ik een cupcake", "o|pepernoten": "Mag ik pepernoten?", "o|met|broccoli": "Met broccoli.", "o|en|broccoli": "En broccoli!", "o|met|paprika": "Met paprika.", "o|en|paprika": "En paprika!", "o|met|courgette": "Met courgette.", "o|en|courgette": "En courgette!", "o|met|erwtjes": "Met erwtjes.", "o|en|erwtjes": "En erwtjes!", "o|met|appel": "Met appel.", "o|en|appel": "En appel!", "o|met|banaan": "Met banaan.", "o|en|banaan": "En banaan!", "o|met|kaas": "Met kaas.", "o|en|kaas": "En kaas!", "o|met|spinazie": "Met spinazie.", "o|en|spinazie": "En spinazie!", "o|met|champignons": "Met champignons.", "o|en|champignons": "En champignons!", "o|met|olijven": "Met olijven.", "o|en|olijven": "En olijven!", "o|met|ananas": "Met ananas.", "o|en|ananas": "En ananas!", "o|met|mais": "Met maïs.", "o|en|mais": "En maïs!", "o|met|tomaat": "Met tomaat.", "o|en|tomaat": "En tomaat!", "o|met|aardbei": "Met aardbeien.", "o|en|aardbei": "En aardbeien!", "o|met|druiven": "Met druiven.", "o|en|druiven": "En druiven!", "o|met|kiwi": "Met kiwi.", "o|en|kiwi": "En kiwi!", "o|met|mandarijn": "Met mandarijn.", "o|en|mandarijn": "En mandarijn!", "o|met|ham": "Met ham.", "o|en|ham": "En ham!", "o|met|mango": "Met mango.", "o|en|mango": "En mango!", "o|met|bessen": "Met blauwe bessen.", "o|en|bessen": "En blauwe bessen!", "i|pasta": "Pasta!", "i|tomaat": "Tomaten!", "i|ui": "Een ui!", "i|broccoli": "Broccoli!", "i|paprika": "Paprika!", "i|courgette": "Courgette!", "i|erwtjes": "Erwtjes!", "i|kaas": "Kaas!", "i|spinazie": "Spinazie!", "i|ei": "Een ei!", "i|creme": "Crème fraîche!", "i|zalm": "Zalm!", "i|bladerdeeg": "Bladerdeeg!", "i|meel": "Meel!", "i|melk": "Melk!", "i|appel": "Een appel!", "i|banaan": "Een banaan!", "i|boter": "Boter!", "i|deeg": "Pizzadeeg!", "i|champignons": "Champignons!", "i|olijven": "Olijven!", "i|ananas": "Ananas!", "i|mais": "Maïs!", "i|wortel": "Een wortel!", "i|water": "Water!", "i|aardbei": "Aardbeien!", "i|druiven": "Druiven!", "i|kiwi": "Een kiwi!", "i|mandarijn": "Een mandarijn!", "i|stokjes": "Stokjes!", "i|brood": "Brood!", "i|ham": "Ham!", "i|yoghurt": "Yoghurt!", "i|mango": "Een mango!", "i|bessen": "Blauwe bessen!", "i|suiker": "Suiker!", "i|kruiden": "Kruiden!", "bah|sok": "Een sok in het eten? Bah, gatver!", "bah|knuffel": "Een knuffel? Die kun je niet opeten, gekkie!", "bah|schoen": "Een schoen? Bah! Die stinkt!", "bah|steen": "Een steen? Au, daar breek je je tanden op!", "bah|slak": "Een slak? Die wil gewoon in de tuin blijven!", "bah|potlood": "Een potlood? Daar kun je mee tekenen, niet mee koken!", "bah|ballon": "Een ballon? Die knalt in de pan!", "k|start": "Pak uit de kast wat we nodig hebben!", "k|klaar": "Alles is er! Dan gaan we koken.", "k|nogeen": "Nog een!", "k|algenoeg": "Die hebben we al.", "k|nietbesteld": "Mmm, dat is lekker, maar dat heeft de gast niet besteld.", "k|nietinrecept": "Dat hoort niet in dit recept.", "k|stappen": "Wat doen we eerst?", "st|handen": "Handen wassen", "su|handen": "Eerst handen wassen. Dan blijft het eten schoon.", "st|waterkoken": "Water koken", "su|waterkoken": "Het water moet borrelen.", "st|pastaerin": "Pasta in het water", "su|pastaerin": "In het hete water wordt de pasta zacht.", "st|groentesnijden": "Groenten snijden", "su|groentesnijden": "In kleine stukjes. Een grote mens helpt met het mes!", "st|saus": "Saus maken", "su|saus": "Tomaten en ui worden een lekkere saus.", "st|mengen": "Alles mengen", "su|mengen": "Pasta, saus en groenten door elkaar.", "st|slinken": "Spinazie laten slinken", "su|slinken": "In de warme pan wordt de spinazie heel klein!", "st|mixtaart": "Mixen met ei, kaas, crème fraîche en zalm", "su|mixtaart": "Alles door elkaar. Het wordt een groen mengsel.", "st|bladerdeeg": "Vorm bekleden met bladerdeeg", "su|bladerdeeg": "Het bladerdeeg wordt de bodem van de taart.", "st|mengselerin": "Het mengsel erin", "su|mengselerin": "Het groene mengsel gaat in de vorm.", "st|kaasover": "Kaas erover strooien", "su|kaasover": "Een laagje kaas. Dat wordt lekker knapperig.", "st|oven": "De oven in", "su|oven": "De oven is heet. Even geduld!", "st|beslag": "Beslag maken", "su|beslag": "Alles door elkaar roeren, tot er geen klontjes meer zijn.", "st|boterpan": "Boter in de pan", "su|boterpan": "Dan plakt het niet vast.", "st|bakken": "Beslag in de pan", "su|bakken": "Een schep beslag in de hete pan.", "st|omdraaien": "Omdraaien!", "su|omdraaien": "Hop! Nu wordt de andere kant ook bruin.", "st|beleg": "Beleg erop", "su|beleg": "Nu het lekkerste: het beleg!", "st|uitrollen": "Deeg uitrollen", "su|uitrollen": "Plat en rond.", "st|saus2": "Tomatensaus erop", "su|saus2": "Mooi uitsmeren.", "st|pizzabeleg": "Kaas en groenten erop", "su|pizzabeleg": "Zo veel kleuren!", "st|punten": "In punten snijden", "su|punten": "Zo kan iedereen een stukje.", "st|pruttelen": "Laten pruttelen", "su|pruttelen": "Zachtjes koken, dan worden de groenten zacht.", "st|groentenerin": "Groenten in de pan", "su|groentenerin": "Plons, alles erin!", "st|scheppen": "In de kom scheppen", "su|scheppen": "Pas op, heet! Even blazen.", "st|fruitwassen": "Fruit wassen", "su|fruitwassen": "Dan is het schoon.", "st|fruitsnijden": "Fruit snijden", "su|fruitsnijden": "In stukjes, dan past het op het stokje.", "st|prikken": "Aan het stokje prikken", "su|prikken": "Om en om. Wat een vrolijke kleuren!", "st|bord": "Op een bord leggen", "su|bord": "Mooi neerleggen.", "st|boterbrood": "Boter op het brood", "su|boterbrood": "Aan de buitenkant, dan wordt het knapperig.", "st|tostibeleg": "Kaas en beleg ertussen", "su|tostibeleg": "Tussen de twee boterhammen.", "st|tostiijzer": "In het tosti-ijzer", "su|tostiijzer": "Even wachten tot de kaas smelt.", "st|doormidden": "Doormidden snijden", "su|doormidden": "Twee driehoekjes!", "st|smoothiesnijden": "Fruit snijden", "su|smoothiesnijden": "In stukjes, voor de blender.", "st|blender": "Alles in de blender", "su|blender": "Fruit, spinazie en yoghurt erin.", "st|mixen": "Mixen!", "su|mixen": "Brrrr! Alles wordt een dik drankje.", "st|glas": "In een glas schenken", "su|glas": "Groen, maar heel lekker!", "st|vormpjes": "In de vormpjes", "su|vormpjes": "Niet te vol, want ze rijzen nog.", "st|afkoelen": "Laten afkoelen", "su|afkoelen": "Anders smelt het versiersel.", "st|versieren": "Versieren", "su|versieren": "Met fruit erop. Mooi!", "st|kneden": "Deeg kneden", "su|kneden": "Duwen en vouwen, met je handen.", "st|balletjes": "Balletjes rollen", "su|balletjes": "Kleine balletjes, net knikkers.", "st|bakplaat": "Op de bakplaat", "su|bakplaat": "Met een beetje ruimte ertussen.", "st|proeven": "Proeven", "su|proeven": "Mmm, nog warm!", "do|roer": "Tik vijf keer om te roeren!", "do|snij": "Tik vier keer om te snijden!", "do|draai": "Tik op de pan om hem om te draaien!", "do|rol": "Tik vier keer om te rollen!", "do|mix": "Tik vijf keer om te mixen!", "do|prik": "Tik drie keer om te prikken!", "do|kneed": "Tik vier keer om te kneden!", "do|wacht": "Even wachten. Tel je mee? Drie, twee, een!", "eet|1": "Mmm! Heerlijk! Precies wat ik wilde.", "eet|2": "Jammie! Mag ik nog een keer?", "eet|3": "Wat lekker! Dankjewel, kok!", "kook|klaar": "Goed gekookt! Wat een lekker eten.", "bn|ijs": "IJs.", "bv|ijs": "In de vriezer! Anders smelt het.", "bn|ijsblokjes": "IJsblokjes.", "bv|ijsblokjes": "In de vriezer! Daar blijft water bevroren.", "bn|diepvrieserwtjes": "Erwtjes uit de diepvries.", "bv|diepvrieserwtjes": "In de vriezer! Zo blijven ze heel lang goed.", "bn|vissticks": "Vissticks.", "bv|vissticks": "In de vriezer! Je bakt ze pas als je ze gaat eten.", "bn|melk": "Melk.", "bv|melk": "In de koelkast! Dan blijft de melk lekker en goed.", "bn|kaas": "Kaas.", "bv|kaas": "In de koelkast! Dan blijft de kaas goed.", "bn|yoghurt": "Yoghurt.", "bv|yoghurt": "In de koelkast!", "bn|boter": "Boter.", "bv|boter": "In de koelkast! Anders wordt de boter zacht.", "bn|sla": "Sla.", "bv|sla": "In de koelkast! Dan blijft de sla fris en knapperig.", "bn|ham": "Ham.", "bv|ham": "In de koelkast! Vlees moet altijd koud blijven.", "bn|pasta": "Pasta.", "bv|pasta": "In de kast! Droge pasta blijft heel lang goed.", "bn|rijst": "Rijst.", "bv|rijst": "In de kast! Droge rijst hoeft niet koud.", "bn|meel": "Meel.", "bv|meel": "In de kast, in een dichte zak of pot.", "bn|koekjes": "Koekjes.", "bv|koekjes": "In de kast, in een trommel. Dan blijven ze knapperig.", "bn|pindakaas": "Pindakaas.", "bv|pindakaas": "In de kast! Pindakaas hoeft niet in de koelkast.", "bn|hagelslag": "Hagelslag.", "bv|hagelslag": "In de kast!", "bn|aardappelen": "Aardappelen.", "bv|aardappelen": "In een donkere, koele kast. Licht vinden aardappelen niet fijn.", "bn|bananen": "Bananen.", "bv|bananen": "In de kast of op tafel! In de koelkast worden bananen bruin.", "bw|start": "Waar bewaar je dit? In de vriezer, de koelkast of de kast?", "bw|help": "Moet het bevroren blijven, koud, of mag het gewoon in de kast?", "bw|klaar": "Goed zo! Nu weet jij waar alles hoort.", "aw|start": "Afwassen doe je in een slimme volgorde.", "aw|kies": "Wat was je nu af? Het schoonste eerst, het vetste als laatste!", "aw|fout": "Nee, eerst iets dat schoner is. Glazen eerst, pannen als laatste.", "aw|r1": "Ja! Glazen en bekers eerst. Dan blijft het water lang schoon.", "aw|r2": "Goed! Nu het bestek.", "aw|r3": "Ja! Nu de borden en kommen.", "aw|r4": "En de vette pan als allerlaatste!", "mis|pasta": "Oei! Er is geen pasta.", "mis|tomaat": "Oei! Er zijn geen tomaten.", "mis|ui": "Oei! Er is geen ui.", "mis|spinazie": "Oei! Er is geen spinazie.", "mis|ei": "Oei! Er zijn geen eieren.", "mis|kaas": "Oei! Er is geen kaas.", "mis|creme": "Oei! Er is geen crème fraîche.", "mis|zalm": "Oei! Er is geen zalm.", "mis|bladerdeeg": "Oei! Er is geen bladerdeeg.", "mis|meel": "Oei! Er is geen meel.", "mis|melk": "Oei! Er is geen melk.", "mis|deeg": "Oei! Er is geen pizzadeeg.", "mis|wortel": "Oei! Er zijn geen wortels.", "mis|stokjes": "Oei! Er zijn geen stokjes.", "mis|brood": "Oei! Er is geen brood.", "mis|boter": "Oei! Er is geen boter.", "mis|banaan": "Oei! Er zijn geen bananen.", "mis|yoghurt": "Oei! Er is geen yoghurt.", "mis|suiker": "Oei! Er is geen suiker.", "mis|kruiden": "Oei! Er zijn geen kruiden.", "nee|pasta": "Dus pasta kunnen we nu niet maken.", "kan|pasta": "Ja! Alles staat in de kast. We maken pasta!", "nee|spinazietaart": "Dus spinazietaart kunnen we nu niet maken.", "kan|spinazietaart": "Ja! Alles staat in de kast. We maken spinazietaart!", "nee|pannenkoeken": "Dus pannenkoeken kunnen we nu niet maken.", "kan|pannenkoeken": "Ja! Alles staat in de kast. We maken pannenkoeken!", "nee|pizza": "Dus pizza kunnen we nu niet maken.", "kan|pizza": "Ja! Alles staat in de kast. We maken pizza!", "nee|soep": "Dus groentesoep kunnen we nu niet maken.", "kan|soep": "Ja! Alles staat in de kast. We maken groentesoep!", "nee|spiesjes": "Dus fruitspiesjes kunnen we nu niet maken.", "kan|spiesjes": "Ja! Alles staat in de kast. We maken fruitspiesjes!", "nee|tosti": "Dus een tosti kunnen we nu niet maken.", "kan|tosti": "Ja! Alles staat in de kast. We maken een tosti!", "nee|smoothie": "Dus een groene smoothie kunnen we nu niet maken.", "kan|smoothie": "Ja! Alles staat in de kast. We maken een groene smoothie!", "nee|cupcakes": "Dus cupcakes kunnen we nu niet maken.", "kan|cupcakes": "Ja! Alles staat in de kast. We maken cupcakes!", "nee|pepernoten": "Dus pepernoten kunnen we nu niet maken.", "kan|pepernoten": "Ja! Alles staat in de kast. We maken pepernoten!", "mk|start": "Kijk goed in de kast. Wat kunnen we maken? Voor één gerecht is alles er.", "mk|help": "Kijk bij elk gerecht wat je nodig hebt. Staat het allemaal in de kast?"};   // zinnen van het nieuwe spel Wat koken we vandaag? (de oudere spellen hebben alleen fragmenten)
 (function(){
@@ -798,49 +798,6 @@ function klaar(pic,tekst,clip){
   play("tadaa"); later(()=>zeg(clip),900);
 }
 
-/* ---------- 1. recepten: wat doen we nu? ---------- */
-function recept(r){
-  let i=0, leesVoor=()=>{}; const n=r.stappen.length;
-  function strip(){return `<div class="strip">${r.stappen.map((s,k)=>`<i class="${k<i?"vol":k===i?"nu":""}">${k<i?s[0]:k+1}</i>`).join("")}</div>`}
-  function vraag(spreek){
-    busy=false; toonBeurt(); dots(n,i);
-    board(`<div class="naam">${r.pic} ${r.naam}</div>${strip()}<div class="zin">${naam()}, wat doen we ${i===0?"eerst":"nu"}?</div>`);
-    const rest=shuffle(r.stappen.filter((s,k)=>k>i)), oud=shuffle(r.stappen.filter((s,k)=>k<i));
-    const keuzes=shuffle([r.stappen[i],...[...rest,...oud].slice(0,2)]);
-    const o=document.createElement("div"); o.className="opts drie";
-    keuzes.forEach(s=>o.appendChild(knop("opt",`<b>${s[0]}</b><span>${s[1]}</span>`,b=>{
-      if(busy) return;
-      if(s===r.stappen[i]){
-        busy=true; [...o.children].forEach(x=>x.classList.remove("lees")); b.classList.add("right"); goed(); i++; dots(n,i);
-        board(`<div class="pic">${s[0]}</div><div class="naam">${s[1]}</div><div class="zin">${s[2]}</div>`);
-        zeg(`r|${r.id}|${i-1}`,()=>{ if(i>=n) klaar(r.pic,r.klaar+" Goed gedaan, "+WIENAAM+"!",`r|${r.id}|klaar`); else {wissel(); vraag(true)} });
-      }else fout(b);
-    })));
-    const st=$("stage"); st.innerHTML=""; st.appendChild(o);
-    o.dataset.goed=keuzes.indexOf(r.stappen[i]);
-    // lees de drie keuzes een voor een voor; het plaatje dat aan de beurt is licht op
-    leesVoor=()=>{
-      const ks=[...o.children];
-      const stap=k=>{
-        if(busy||!o.isConnected) return;
-        ks.forEach(x=>x.classList.remove("lees"));
-        if(k>=ks.length) return;
-        if(ks[k].classList.contains("wrong")){ stap(k+1); return }
-        ks[k].classList.add("lees");
-        zeg(`l|${r.id}|${r.stappen.indexOf(keuzes[k])}`,()=>stap(k+1));
-      };
-      stap(0);
-    };
-    if(spreek) zeg(i===0?`r|${r.id}|start`:"wat",leesVoor);
-  }
-  return {start(){i=0; vraag(true)}, help(){
-    const o=$("stage").querySelector(".opts"); if(!o||busy) return;
-    const fouten=[...o.children].filter((b,k)=>k!=o.dataset.goed&&!b.classList.contains("wrong"));
-    if(fouten.length>1) pick(fouten).classList.add("wrong"); else o.children[o.dataset.goed].classList.add("tip");
-    zeg("help|recept",leesVoor);
-  }};
-}
-
 /* ---------- 2. warm of koud ---------- */
 // gevorderd: waar bewaar je het? (vriezer, koelkast of kast)
 const BEWAAR=[["🍦","ijs","vriezer"],["🧊","ijsblokjes","vriezer"],["🫛","diepvrieserwtjes","vriezer"],["🐟","vissticks","vriezer"],
@@ -926,7 +883,7 @@ function afwassen(){
   function ding(gekozen){
     if(GEV&&!gekozen){ kiesVolgende(); return }
     busy=false; toonBeurt(); dots(vaat.length,i); const v=vaat[i];
-    board(`<div class="naam">Bah, een vies${v[3]?"e":""} ${v[1]}!</div><div class="zin">${naam()}, poets alle vlekken weg.</div>`);
+    board(`<div class="naam">Bah, een ${v[3]?"vieze":"vies"} ${v[1]}!</div><div class="zin">${naam()}, poets alle vlekken weg.</div>`);
     const st=$("stage"); st.innerHTML=`<div class="sink"><div class="vaat">${v[0]}</div></div>`;
     const sink=st.firstChild, bord=sink.querySelector(".vaat");
     over=rnd(4,6);
@@ -944,7 +901,7 @@ function afwassen(){
     if(i===0&&!GEV) zeg("a|start");
   }
   return {start(){ vaat=GEV?shuffle(DATA.vaat):DATA.vaat; i=0; ding() }, help(){
-    $("stage").querySelectorAll(".vlek:not(.weg)").forEach(v=>{v.classList.remove("tip"); void v.offsetWidth; v.classList.add("tip")}); zeg("help|afwas");
+    if(busy) return; $("stage").querySelectorAll(".vlek:not(.weg)").forEach(v=>{v.classList.remove("tip"); void v.offsetWidth; v.classList.add("tip")}); zeg("help|afwas");
   }};
 }
 
@@ -1038,7 +995,7 @@ function versieren(){
     teken();
     if(spreek) zeg(spreek);
   }
-  return {start(){ti=0; nieuw("v|start")}, help(){zeg("v|start")}};
+  return {start(){ti=0; nieuw("v|start")}, help(){ if(!busy) zeg("v|start") }};
 }
 
 /* ---------- 5. let op de pan: twee dingen tegelijk ---------- */
@@ -1279,7 +1236,7 @@ function kook(vast){
       if(vast){ keuze=[]; kookStappen() } else bestelling();
     },
     help(){
-      if(fase==="kast"){ board(bon(true)+`<div class="zin">${naam()}, pak wat we nodig hebben!</div>`);
+      if(fase==="kast"){ if(busy) return; board(bon(true)+`<div class="zin">${naam()}, pak wat we nodig hebben!</div>`);
         const o=$("stage").querySelector(".kast"); if(o) [...o.children].forEach(b=>{ const id=Object.keys(nodig).find(k=>b.querySelector("span").textContent.startsWith(naamVan(k))&&(gepakt[k]||0)<nodig[k]); if(id) b.classList.add("tip") });
         zeg(bestelZinnen()); return }
       if(fase==="stap"){ const o=$("stage").querySelector(".opts"); if(!o||busy) return;
