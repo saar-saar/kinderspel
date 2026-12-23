@@ -36,6 +36,7 @@ button:disabled{cursor:default}
 .screen.on{display:flex}
 .small{padding:6px 14px;font-family:var(--display);font-weight:800;font-size:16px;border-width:3px;box-shadow:0 4px 0 var(--ink);border-radius:16px}
 .helpbtn{background:var(--ink);color:#fff;font-size:18px}
+[aria-pressed="true"]>svg .gl-aan,[aria-pressed="false"]>svg .gl-uit{display:none}
 .top{display:flex;justify-content:space-between;gap:10px;flex:none}
 
 /* menu */
@@ -209,11 +210,14 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,14vw,76px);li
 @media (max-width:380px) and (max-height:640px){.tip{font-size:16px;line-height:1.2;padding:0 6px}.tips{gap:3px}.opt{min-height:62px}.kluisgrid{gap:7px}}
 /* telefoon op zijn kant: de kamer links, het raadsel rechts */
 @media (max-height:500px) and (min-width:560px){#huis{flex-direction:row}.toneel{flex:0 0 41%;height:100%;min-height:0}.tafel{flex:1 1 0;min-width:0;border-top:0;border-left:5px solid var(--ink);box-shadow:inset 9px 0 0 rgba(255,255,255,.4)}.tafel>.beurt{top:8px}.vak{padding-top:42px;padding-bottom:7px;gap:6px}.opt{min-height:62px;padding:5px}.opt .e{font-size:34px}.opt svg{width:48px;height:48px}.opties{gap:8px}.tips{gap:2px}.tip{font-size:16px}.vraagkaart.tekst{font-size:19px;padding:8px 12px}.rij svg,.rij.lang svg,.rij.lang .gat{width:min(5.4vw,48px);height:min(5.4vw,48px)}.rij .e,.rij.lang .e{font-size:min(4.6vw,40px)!important}.rij span[style]:not(.getal){font-size:32px!important}.rij .getal{font-size:26px;line-height:1.2}.rij .gat{width:42px;height:42px;font-size:24px}.kluisgrid{gap:6px}.kluisgrid button{padding:3px 0}.vraagkaart{min-height:70px;padding:6px}.toneel .small{font-size:14px;padding:6px 9px;white-space:nowrap}.toneel .top{gap:5px;padding:10px 8px 0}}
-@media (max-height:500px) and (min-width:560px) and (max-width:760px){.toneel{flex-basis:43%}.toneel .small{font-size:12.5px;padding:6px 6px;border-width:3px}.toneel .top{gap:3px;padding:8px 5px 0}}
+@media (max-height:500px) and (min-width:560px) and (max-width:760px){.toneel{flex-basis:43%}.toneel .small{font-size:12.5px;padding:6px 6px;border-width:3px}.toneel .gl-w{display:none}.toneel .top{gap:3px;padding:8px 5px 0}}
 @media (max-width:619px){.bord{left:3%;right:3%;bottom:auto;top:56px;gap:8px;padding:8px 10px;font-size:17px}.bord>svg{width:54px;height:54px}.bord button{font-size:17px;padding:8px 10px}}
+@media (max-width:619px){.hud .hp-w{display:none}}
 @media (max-width:480px){.hud{padding:8px 6px;gap:5px}.hud .groep{gap:5px}.hud .small{font-size:14px;padding:5px 9px}.lampjes{font-size:15px;padding:1px 9px 1px 3px}.lampjes svg{width:22px;height:22px}}
-@media (max-width:374px){.hud{padding:8px 4px;gap:3px}.hud .groep{gap:3px}.hud .small{font-size:13px;padding:5px 7px}.lampjes{font-size:14px;padding:1px 7px 1px 2px}}
+@media (max-width:379px){.hud{padding:8px 4px;gap:3px}.hud .groep{gap:3px}.hud .small{font-size:13px;padding:5px 7px}.lampjes{font-size:14px;padding:1px 7px 1px 2px}}
+@media (max-width:619px){.hud.vol #wTerug{font-size:0!important}.hud.vol #wTerug svg{width:15px!important;height:18px!important;margin:0!important}}
 @media (max-width:345px){#wTerug{font-size:0!important}#wTerug svg{width:15px!important;height:18px!important;margin:0!important}.hud .small{font-size:12px;padding:5px 5px}}
+@media (max-width:440px){.toneel .gl-w{display:none}}
 @media (max-width:380px){#huis.krap .wolk{font-size:15px;padding:6px 10px}#huis.krap .wolk b{font-size:16px}.small{font-size:14px;padding:6px 10px;white-space:nowrap}}
 @media (min-width:700px) and (min-height:700px){.opt>span:not(.e):not(.getal){font-size:23px}.opt{min-height:120px}.opt svg{width:94px;height:94px}.tip{font-size:21px}.vraagkaart.tekst{font-size:30px}.wolk{font-size:21px}.wolk b{font-size:22px}}
 @media (min-width:700px) and (min-height:700px) and (max-height:800px){.opt{min-height:104px}.opt svg{width:82px;height:82px}}
@@ -246,7 +250,7 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
   <canvas id="veld" role="img" aria-label="De wereldkaart van Monsterland. Loop met de pijltjes."></canvas>
   <div class="hud">
     <div class="groep"><button class="small" id="wTerug" style="white-space:nowrap"><svg viewBox="1 0 17 20" aria-hidden="true" style="display:inline-block;width:1.02em;height:1.2em;margin-right:.3em;vertical-align:-.24em"><path d="M15 3L4 10l11 7z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Terug</button><button class="small" id="wKaart">Kaart</button></div>
-    <div class="groep"><span class="lampjes" id="lampjes"></span><button class="small" id="wVlieg" hidden>Vliegen</button><button class="small helpbtn" id="wHelp">Help mij!</button><button class="small mute kort" aria-pressed="false" aria-label="Geluid aan">🔊</button></div>
+    <div class="groep"><span class="lampjes" id="lampjes"></span><button class="small" id="wVlieg" hidden>Vliegen</button><button class="small helpbtn" id="wHelp" aria-label="Help mij!" style="white-space:nowrap"><svg viewBox="0 0 20 20" aria-hidden="true" style="display:inline-block;width:1.25em;height:1.25em;vertical-align:-.27em"><circle cx="10" cy="10" r="9.2" fill="#FFF8E1"/><path d="M7 7.8a3 3 0 1 1 4.5 2.6q-1.5.8-1.5 2" fill="none" stroke="#2B1B5A" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="15.5" r="1.5" fill="#2B1B5A"/></svg><span class="hp-w" style="margin-left:.35em">Help mij!</span></button><button class="small mute kort" aria-pressed="false" aria-label="Geluid aan"><svg viewBox="0 0 23 20" aria-hidden="true" style="display:inline-block;width:1.45em;height:1.26em;vertical-align:-.27em"><path d="M2 7.2h4L10.5 3v14L6 12.8H2z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="gl-aan" d="M14 6.8q2.2 3.2 0 6.4M17.6 3.8q4.4 6.2 0 12.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="gl-uit" d="M14.8 7l6 6M20.8 7l-6 6" fill="none" stroke="#E0452A" stroke-width="2.8" stroke-linecap="round"/></svg></button></div>
   </div>
   <div id="streek" aria-live="polite"></div>
   <div class="bord" id="bord" aria-live="polite" hidden></div>
@@ -257,8 +261,8 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
   <div class="toneel" id="toneel"><svg id="kamer" aria-hidden="true"></svg>
     <div class="top">
       <button class="small" id="hTerug" style="white-space:nowrap"><svg viewBox="1 0 17 20" aria-hidden="true" style="display:inline-block;width:1.02em;height:1.2em;margin-right:.3em;vertical-align:-.24em"><path d="M15 3L4 10l11 7z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Terug</button>
-      <button class="small helpbtn" id="hHelp">Help mij!</button>
-      <button class="small mute" aria-pressed="false">Geluid aan</button>
+      <button class="small helpbtn" id="hHelp" style="white-space:nowrap"><svg viewBox="0 0 20 20" aria-hidden="true" style="display:inline-block;width:1.25em;height:1.25em;vertical-align:-.27em"><circle cx="10" cy="10" r="9.2" fill="#FFF8E1"/><path d="M7 7.8a3 3 0 1 1 4.5 2.6q-1.5.8-1.5 2" fill="none" stroke="#2B1B5A" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="15.5" r="1.5" fill="#2B1B5A"/></svg><span class="hp-w" style="margin-left:.35em">Help mij!</span></button>
+      <button class="small mute" aria-pressed="false" aria-label="Geluid aan" style="white-space:nowrap"><svg viewBox="0 0 23 20" aria-hidden="true" style="display:inline-block;width:1.45em;height:1.26em;vertical-align:-.27em"><path d="M2 7.2h4L10.5 3v14L6 12.8H2z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="gl-aan" d="M14 6.8q2.2 3.2 0 6.4M17.6 3.8q4.4 6.2 0 12.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="gl-uit" d="M14.8 7l6 6M20.8 7l-6 6" fill="none" stroke="#E0452A" stroke-width="2.8" stroke-linecap="round"/></svg><span class="gl-w" style="margin-left:.35em">Geluid aan</span></button>
     </div>
     <svg id="gastheer" viewBox="0 0 100 100" role="button" aria-label="Zeg het nog eens"></svg>
     <div class="wolk" id="wolk"><div id="tekst" aria-live="polite"></div></div>
@@ -1706,7 +1710,7 @@ function naarWereldkaart(){
   if(openPoorten()){ welkom=true; return }
   if(!welkom){ welkom=true; toonStreek(hier); gezegd.add(hier); const k=aantal()?"verder":"intro"; bord(svg(MON[groep[0]][1]),TEKST[k]); zeg(k) } else kijkRond() }
 function herbereken(){ const s=stroom(...celIk()); bereik=new Set(); if(vliegt) STREEK.forEach((_,r)=>bereik.add(r)); else for(let i=0;i<W*H;i++) if(s.af[i]<1e9&&streek[i]>=0) bereik.add(streek[i]) }
-function hud(){ $("lampjes").innerHTML=svg(LAMP(1))+`<span>${aantal()} / ${HUISJES.length}</span>`; $("lampjes").setAttribute("aria-label",`${aantal()} van de ${HUISJES.length} lampjes branden`); $("wVlieg").hidden=!eindeGehaald(); $("wVlieg").textContent=vliegt?"Landen":"Vliegen" }
+function hud(){ $("lampjes").innerHTML=svg(LAMP(1))+`<span>${aantal()} / ${HUISJES.length}</span>`; $("lampjes").setAttribute("aria-label",`${aantal()} van de ${HUISJES.length} lampjes branden`); $("wVlieg").hidden=!eindeGehaald(); $("wVlieg").closest(".hud").classList.toggle("vol",!$("wVlieg").hidden); $("wVlieg").textContent=vliegt?"Landen":"Vliegen" }
 function toonStreek(r){ if(r<0) return; $("streek").textContent=STREEK[r].naam; herstart($("streek"),"toon") }
 function bord(plaatje,html,knopTekst,fn){ const b=$("bord"); b.innerHTML=plaatje+`<div>${html}</div>`; if(knopTekst) b.appendChild(knop("",knopTekst,fn)); b.hidden=false }
 function sluitBord(){ $("bord").hidden=true; bordPoort=-1 }
@@ -1766,7 +1770,7 @@ function naarBuiten(){ clearTimers(); stil(); wegBanier(); const h=R&&R.h; R=nul
 function feest(){ clearTimers(); R=null; vliegt=true; const k=aantal()===HUISJES.length?"einde":"einde2"; $("winSvg").innerHTML=wezen("draak","rood",{}); $("winText").textContent=TEKST[k]; show("win"); play("tadaa"); later(()=>zeg(k),700); hud() }
 $("verder").addEventListener("click",()=>{ clearTimers(); stil(); play("zoef"); const h=HUISJES[27]; ik.x=h.deur[0]+.5; ik.y=h.deur[1]+.5; vliegt=true; naarWereldkaart() });
 document.querySelectorAll(".mute").forEach(b=>b.addEventListener("click",()=>{ muted=!muted; if(muted){ try{ const f=speler.onended; speler.pause(); if(f) f() }catch(e){} try{ speechSynthesis.cancel() }catch(e){} }
-  document.querySelectorAll(".mute").forEach(m=>{ const t=muted?"Geluid uit":"Geluid aan"; if(m.classList.contains("kort")){ m.textContent=muted?"🔇":"🔊"; m.setAttribute("aria-label",t) } else m.textContent=t; m.setAttribute("aria-pressed",String(muted)) }); if(!muted) play("plop") }));
+  document.querySelectorAll(".mute").forEach(m=>{ const t=muted?"Geluid uit":"Geluid aan"; const w=m.querySelector("span"); if(w) w.textContent=t; m.setAttribute("aria-label",t); m.setAttribute("aria-pressed",String(muted)) }); if(!muted) play("plop") }));
 tekenMenu(); $("menukaart").addEventListener("click",()=>$("start").click());
 Promise.all(Object.values(SPR).map(s=>s.im.decode().catch(()=>{}))).then(()=>{ Object.values(SPR).forEach(s=>s.klaar=true); plaatjesKlaar=true; if($("menu").classList.contains("on")) tekenMenu() });
 setTimeout(()=>{ if(window.Spelers&&Spelers.haalGeluid) Spelers.haalGeluid(CLIPS) },1500);
