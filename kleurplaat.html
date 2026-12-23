@@ -5,62 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kleurplaat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
-  /* Layout: hoort bij Alle kleuren (zelfde papier, inkt en letter). Boven de platen om uit te kiezen,
+  /* Layout: hoort bij Kleuren (zelfde papier, inkt en letters als alle spellen). Boven de platen om uit te kiezen,
      in het midden de kleurplaat, onderaan eerst de kleurfamilies en daaronder alle tinten van die familie. */
-  --papier:#fbf8f3;
-  --inkt:#22223a;
-  --zacht:#ece7df;
-  --grijs:#5d5d78;
-  --accent:#d7141a;
-  --font:'Fredoka',system-ui,sans-serif;
+  --paper:#FFF8E1;
+  --doek:#FFFCF4;
+  --ink:#2B1B5A;
+  --zon:#FFD23F;
+  --display:"Baloo 2","Trebuchet MS",sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
 html,body{height:100%}
-body{background:var(--papier);color:var(--inkt);font-family:var(--font);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-button{font:inherit;color:inherit;cursor:pointer;border:0}
-button:focus-visible{outline:3px solid var(--inkt);outline-offset:2px}
-.app{height:100%;max-width:560px;margin:0 auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+body{background:var(--doek);
+  background-image:radial-gradient(circle at 18px 20px,rgba(242,84,45,.2) 0 5px,transparent 6px),radial-gradient(circle at 66px 44px,rgba(47,123,234,.18) 0 4px,transparent 5px),radial-gradient(circle at 34px 78px,rgba(255,200,40,.32) 0 6px,transparent 7px),radial-gradient(circle at 88px 90px,rgba(18,168,134,.18) 0 4px,transparent 5px);
+  background-size:104px 104px;color:var(--ink);font-family:var(--display);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;padding:0;border:3px solid var(--ink);background:var(--paper);transition:transform .08s,box-shadow .08s}
+button:focus-visible{outline:4px dashed var(--ink);outline-offset:3px}
+.app{height:100%;max-width:560px;margin:0 auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .top{display:flex;align-items:center;gap:8px}
-.top h1{flex:1;text-align:center;font-size:24px;font-weight:700}
-.pill{border-radius:999px;padding:8px 14px;background:var(--zacht);font-size:16px;white-space:nowrap}
-.pill.donker{background:var(--inkt);color:#fff}
+.small{padding:6px 14px;font-weight:800;font-size:16px;line-height:1.5;border-radius:16px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.small:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.donker{background:var(--ink);color:#fff}
 .platen{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;flex:none;scrollbar-width:none}
 .platen::-webkit-scrollbar{display:none}
-.platen button{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;padding:3px;box-shadow:inset 0 0 0 2px #e4ddd2}
-.platen button.on{box-shadow:inset 0 0 0 3px var(--inkt)}
-.platen svg{width:100%;height:100%;pointer-events:none}
+.platen button{flex:none;width:56px;height:56px;border-radius:14px;padding:2px;box-shadow:0 3px 0 var(--ink)}
+.platen button.on{background:var(--zon)}
+.platen svg{width:100%;height:100%;pointer-events:none;display:block}
 .doek{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .doek svg{max-width:100%;max-height:100%;height:100%;aspect-ratio:1/1;display:block}
-.plaat .v{fill:#fff;stroke:var(--inkt);stroke-width:4;stroke-linejoin:round;cursor:pointer}
-.plaat .l{fill:none;stroke:var(--inkt);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.plaat .z{fill:var(--inkt);pointer-events:none}
+.plaat .v{fill:#fff;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;cursor:pointer}
+.plaat .l{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.plaat .z{fill:var(--ink);pointer-events:none}
 .klein .v{stroke-width:9}.klein .l{stroke-width:9}
-.nu{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:700;min-height:40px;flex:none}
-.nu i{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.15);flex:none}
+.nu{display:flex;align-items:center;justify-content:center;gap:10px;font-size:23px;line-height:1.1;font-weight:800;min-height:38px;flex:none}
+.nu i{width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);flex:none}
 .rij{display:flex;gap:6px;flex:none}
 .rij.fam{justify-content:space-between}
-.rij.tint{overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
-.stip{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.14)}
-.fam .stip{width:auto;flex:1;aspect-ratio:1/1;max-width:44px}
+.rij.tint{overflow-x:auto;padding:5px 5px 9px;margin:0 -5px;gap:8px;scrollbar-width:thin}
+.stip{flex:none;width:34px;height:34px;border-radius:50%}
+.fam .stip{width:auto;height:auto;min-width:0;flex:1;aspect-ratio:1/1;max-width:44px}
 .tint .stip{width:44px;height:44px}
-.stip.on{box-shadow:0 0 0 3px var(--papier),0 0 0 6px var(--inkt)}
-.fam .stip.on{box-shadow:0 0 0 2px var(--papier),0 0 0 5px var(--inkt)}
+.stip.on{box-shadow:0 0 0 3px var(--zon),0 0 0 6px var(--ink)}
+.fam .stip.on{box-shadow:0 0 0 2px var(--zon),0 0 0 4px var(--ink)}
 .flash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:20}
 .flash.show{opacity:1}
+@media (max-width:389px){.top{gap:6px}.top .small{padding:6px 9px;font-size:15px}}
+@media (max-width:345px){.top .small{padding:6px 7px;font-size:14px}}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="top">
-    <button class="pill" id="terug">◀ Kleuren</button>
+    <button class="small" id="terug"><svg viewBox="1 0 17 20" aria-hidden="true" style="display:inline-block;width:1.02em;height:1.2em;margin-right:.3em;vertical-align:-.24em"><path d="M15 3L4 10l11 7z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Terug</button>
     <span style="flex:1"></span>
-    <button class="pill" id="undo" aria-label="Eén stap terug">↩</button>
-    <button class="pill" id="leeg">🧽 Leeg</button>
-    <button class="pill donker" id="klaar">Klaar!</button>
+    <button class="small" id="undo" aria-label="Eén stap terug">↩</button>
+    <button class="small" id="leeg">🧽 Leeg</button>
+    <button class="small donker" id="klaar">Klaar!</button>
   </div>
   <div class="platen" id="platen"></div>
   <div class="doek" id="doek"></div>
