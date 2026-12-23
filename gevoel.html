@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe gaat het?</title>
+<meta name="claude:search" content="Kinderspel over gevoelens en bewegen. In het ene deel zie je een vriendje iets meemaken, raad je hoe hij zich voelt en kies je wat hem helpt. In het andere deel doe je bewegingen na, zoals springen, klappen en stampen, en word je daarna rustig met ademen. Kleurige figuurtjes op een grasveld.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  /* Zelfde kermis-stijl als Sommen, maar zachter: lichtblauwe lucht, gras, rustige kleuren. */
+  --lucht:#CDEBFF; --gras:#8FD694; --paper:#FFF8E1; --ink:#2B1B5A;
+  --tomato:#F2542D; --mint:#12A886; --sun:#FFD23F; --gum:#E24C9F;
+  --display:"Baloo 2","Comic Sans MS","Trebuchet MS",sans-serif;
+  --body:"Nunito","Trebuchet MS",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--lucht);color:var(--ink);font-family:var(--body);font-weight:600;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow:hidden;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;border:4px solid var(--ink);border-radius:22px;background:var(--paper);
+  box-shadow:0 6px 0 var(--ink);transition:transform .08s, box-shadow .08s}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.35;pointer-events:none}
+[hidden]{display:none!important}
+.screen{display:none;height:100%;max-width:560px;margin:0 auto;padding:14px;flex-direction:column;gap:12px}
+.screen.on{display:flex}
+.small{font-size:16px;padding:6px 14px;border-width:3px;box-shadow:0 4px 0 var(--ink);border-radius:16px}
+
+/* menu */
+h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,12vw,66px);line-height:.9;transform:rotate(-2deg);margin:6px 0 0}
+h1 span{color:var(--tomato);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.modes{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;min-height:96px}
+.mode svg{width:76px;height:76px;flex:none}
+.mode strong{font-family:var(--display);font-size:25px;line-height:1.05;display:block}
+.mode small{font-size:15px;opacity:.8}
+.mode:nth-child(1){background:#FFD9C7;transform:rotate(-1deg)} .mode:nth-child(2){background:#FFE9A8;transform:rotate(1deg)} .mode:nth-child(3){background:#C9F0E4;transform:rotate(-.5deg)}
+.vriendjes{display:flex;justify-content:center;gap:4px;margin-top:auto}
+.vriendjes svg{width:54px;height:54px}
+
+/* speelveld */
+.top{display:flex;align-items:center;gap:10px}
+.top .sp{flex:1}
+.veld{position:relative;flex:none;width:100%;aspect-ratio:4/3.1;max-height:58vh;margin:0 auto;border:4px solid var(--ink);border-radius:28px;overflow:hidden;
+  background:linear-gradient(var(--lucht) 0 68%, var(--gras) 68%)}
+.veld svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.kies{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kies button{display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:64px;font-family:var(--display);font-size:21px;text-align:left}
+.kies button .i{font-size:32px;line-height:1;flex:none}
+.kies button svg{width:44px;height:44px;flex:none}
+.kies.een{grid-template-columns:1fr}
+.kies button.verder{background:var(--sun);justify-content:center}
+.kaart{background:#fff;border:4px dashed var(--gum);border-radius:22px;padding:12px 16px;font-size:19px;text-align:center}
+.kaart b{display:block;font-family:var(--display);font-size:15px;color:var(--gum);letter-spacing:.5px}
+
+/* bewegingen van de figuren */
+.fig{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wiebel{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.fig.rust{animation:wiebel 3s ease-in-out infinite}
+@keyframes spring{0%,100%{transform:translateY(0) scaleY(1)}15%{transform:translateY(0) scaleY(.82)}45%{transform:translateY(-38%) scaleY(1.08)}75%{transform:translateY(0) scaleY(.9)}}
+.fig.spring{animation:spring .8s ease-in-out infinite}
+@keyframes ster{0%,100%{transform:scale(1,1)}20%{transform:scale(.85,1.1)}50%{transform:translateY(-25%) scale(1.35,1.05)}}
+.fig.ster{animation:ster .9s ease-in-out infinite}
+@keyframes schud{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) translateX(-4%)}75%{transform:rotate(10deg) translateX(4%)}}
+.fig.schud{animation:schud .22s linear infinite}
+@keyframes stamp{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-12%) scale(1,1.05)}55%{transform:translateY(0) scale(1.12,.85)}}
+.fig.stamp{animation:stamp .7s ease-in infinite}
+@keyframes draai{to{transform:rotate(360deg)}}
+.fig.draai{transform-origin:50% 50%;animation:draai 4s linear infinite}
+.fig.boom{transition:transform 2.5s ease-in-out;transform:scale(1.15,1.6)}
+.fig.muis{transition:transform 2.5s ease-in-out;transform:scale(.55,.4)}
+@keyframes klap{0%,100%{transform:scale(1)}40%{transform:scale(1.12,.9)}}
+.fig.klap{animation:klap .6s ease-out infinite}
+@keyframes adem{0%,100%{transform:scale(.55)}45%,55%{transform:scale(1)}}
+.adem{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:50% 50%;animation:pop .5s ease-out both}
+@keyframes zweef{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.zweef{animation:zweef 1.6s ease-out forwards}
+@keyframes beef{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}75%{transform:translate(4px,-2px)}}
+.beef{animation:beef .12s linear 5}
+</style>
+</head>
+<body>
+<div id="lader" aria-label="Even geduld, het spel wordt geladen" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#FFF8E1;opacity:0;animation:laderIn .3s .4s forwards;transition:opacity .3s">
+<style>@keyframes laderIn{to{opacity:1}}@keyframes laderHup{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}@keyframes laderStip{0%,80%,100%{transform:scale(.5);opacity:.35}40%{transform:scale(1);opacity:1}}#lader .e{font-size:86px;animation:laderHup 1.1s ease-in-out infinite}#lader .s{display:flex;gap:14px}#lader .s i{width:18px;height:18px;border-radius:50%;animation:laderStip 1.2s infinite}#lader .s i:nth-child(2){animation-delay:.2s}#lader .s i:nth-child(3){animation-delay:.4s}</style>
+<div class="e">💛</div><div class="s"><i style="background:#F2542D"></i><i style="background:#FFC93C"></i><i style="background:#12A886"></i></div></div>
+<script>
+/* lader: weg zodra de pagina klaar is */
+document.addEventListener("DOMContentLoaded",function(){var l=document.getElementById("lader");if(!l)return;l.style.animation="none";l.style.opacity="0";setTimeout(function(){l.remove()},350)});
+</script>
+
+<main class="screen on" id="menu">
+  <div><button class="small" id="home">Naar start</button></div>
+  <h1>Hoe gaat <span>het?</span></h1>
+  <div class="modes">
+    <button class="mode" data-mode="alsof"><svg viewBox="-20 -10 140 140" id="ikAlsof"></svg><span><strong>Doe alsof!</strong><small>Een kaart met een gevoel. Speel het maar na.</small></span></button>
+    <button class="mode" data-mode="raad"><svg viewBox="-20 -10 140 140" id="ikRaad"></svg><span><strong>Raad wat ik doe</strong><small>Bekijk de kaart stiekem. Kunnen de anderen het raden?</small></span></button>
+    <button class="mode" data-mode="doe"><svg viewBox="0 0 100 100" id="ikDoe"></svg><span><strong>Doe mee!</strong><small>Springen, klappen, stampen… en dan weer rustig.</small></span></button>
+  </div>
+  <div class="vriendjes" id="vriendjes"></div>
+</main>
+
+<main class="screen" id="spel">
+  <div class="top"><button class="small" id="terug">Terug</button><span class="sp"></span><button class="small" id="opnieuw" title="Nog een keer horen">🔈</button></div>
+  <div style="flex:.35"></div>
+  <div class="veld" id="veld"><svg class="scene" id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"></svg></div>
+  <div id="ondertitel" hidden style="background:#fff;border:3px solid #2B1B5A;border-radius:16px;padding:8px 12px;font-size:17px;text-align:center"></div>
+  <div id="onder"></div>
+  <div style="flex:1"></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const schud=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const wacht=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================= STEM ================= */
+const CLIPS={"n|1":"sommen/88798632ec",
+"n|2":"sommen/671ebe38aa",
+"n|3":"sommen/72f0f5293e",
+"n|4":"sommen/6ef9bafda6",
+"n|5":"sommen/eb765b46ad",
+"d|start":"gevoel/aefccaa4cd",
+"e|blij":"gevoel/ac7b868b07",
+"e|verdrietig":"gevoel/5325fd375f",
+"e|boos":"gevoel/32ff210d54",
+"e|bang":"gevoel/cee95f94a0",
+"d|klap":"gevoel/663239e3c9",
+"d|kikker":"gevoel/f9a2d2436d",
+"d|hond":"gevoel/e4160f357f",
+"d|olifant":"gevoel/a1386de9fe",
+"d|ster":"gevoel/87baeacd9a",
+"d|boom":"gevoel/ae1f6dbbb1",
+"d|muis":"gevoel/7fc8e67bc4",
+"d|draai":"gevoel/87e775bf08",
+"d|wolk":"gevoel/a137bca221",
+"d|in":"gevoel/7ae0a8d0cd",
+"d|uit":"gevoel/1d5a2d159f",
+"d|voel":"gevoel/f48950b3cd",
+"d|klaar":"gevoel/22ba4b0166",
+"d|berg":"gevoel/9a0683bf30",
+"d|flamingo":"gevoel/883a18debd",
+"d|stoel":"gevoel/f29aa9c365",
+"d|krijger":"gevoel/1bd802aeeb",
+"d|vliegtuig":"gevoel/900b4a7745",
+"d|regenboog":"gevoel/4fb2e6d349",
+"d|lappenpop":"gevoel/1095d90fe4",
+"d|leeuw":"gevoel/dee7893900",
+"d|vlinder":"gevoel/b87c2545f1",
+"k|intro":"gevoel/564097f19e",
+"k|raad":"gevoel/5a15c27e4b",
+"k|blij":"gevoel/24f067329c",
+"k|huil":"gevoel/62b3e1d3c3",
+"k|boos":"gevoel/acdc346fcf",
+"k|bang":"gevoel/38c41370a8",
+"k|verrast":"gevoel/7b2bdeaca5",
+"k|moe":"gevoel/e9b3ca5eb2",
+"k|trots":"gevoel/bb3e972994",
+"k|verlegen":"gevoel/0d85e4af44",
+"k|vies":"gevoel/a4a8e07b55",
+"k|koud":"gevoel/a2005963ab",
+"k|giechel":"gevoel/2d892bfb08",
+"e|verrast":"gevoel/fa59756a4c",
+"e|moe":"gevoel/a17fd31e01",
+"e|trots":"gevoel/44767aa01c",
+"e|verlegen":"gevoel/a89fd01a82",
+"e|vies":"gevoel/2021ed9dfa",
+"e|koud":"gevoel/762bca44f8",
+"e|giechelig":"gevoel/44599c86ad",
+"k|geraden":"gevoel/3abb552175",
+"n|6":"sommen/e5d9855960",
+"n|7":"sommen/cbb42b3461",
+"n|8":"sommen/aeeff5c6f3",
+"n|9":"sommen/9b808067a2",
+"n|10":"sommen/72c834e987"};
+/* stemfragmenten staan als losse mp3 in audio/; alvast ophalen zodat het spel ook offline praat */
+setTimeout(()=>{for(const v of new Set(Object.values(CLIPS)))fetch("audio/"+v+".mp3").catch(()=>{})},1500);
+const speler=new Audio(); speler.preload="auto"; let zegId=0, laatste=[];
+// De zinnen als tekst. Zolang een zin nog niet is ingesproken, staat hij in beeld als ondertitel.
+const TEKST={"d|start":"Doe je mee? Kijk goed, en doe het na!",
+"e|blij":"Blij.",
+"e|verdrietig":"Verdrietig.",
+"e|boos":"Boos.",
+"e|bang":"Bang.",
+"d|klap":"Klap in je handen! Doe maar mee.",
+"d|kikker":"Spring als een kikker! Zak door je knieën, en spring!",
+"d|hond":"Schud je handen, als een natte hond. Schud, schud, schud!",
+"d|olifant":"Stamp als een olifant. Stamp, stamp!",
+"d|ster":"Spring als een ster! Armen en benen wijd.",
+"d|boom":"Word zo groot als een boom. Rek je uit, helemaal naar de lucht.",
+"d|muis":"En nu zo klein als een muis. Maak je heel klein.",
+"d|draai":"Draai een rondje. Langzaam, niet te snel.",
+"d|wolk":"Nu worden we rustig. Kijk naar de wolk.",
+"d|in":"Adem in door je neus.",
+"d|uit":"En blaas langzaam uit.",
+"d|voel":"Voel je je hart kloppen? Leg je hand er maar eens op.",
+"d|klaar":"Goed gedaan! Je lijf is wakker, en je bent weer rustig.",
+"d|berg":"Sta zo stil als een berg. Je voeten staan stevig op de grond.",
+"d|flamingo":"Sta als een flamingo op één been. Kun je je evenwicht houden?",
+"d|stoel":"Ga zitten op een onzichtbare stoel. Buig je knieën, en steek je armen naar voren.",
+"d|krijger":"Word een sterke krijger! Benen wijd, buig je knieën, en armen opzij.",
+"d|vliegtuig":"Vlieg als een vliegtuig! Armen wijd, en één been naar achteren.",
+"d|regenboog":"Maak een regenboog. Eén arm over je hoofd, en buig opzij.",
+"d|lappenpop":"Word een slappe lappenpop. Hang naar voren, en laat je armen bungelen.",
+"d|leeuw":"Brul als een leeuw! Adem diep in, en blaas uit met je tong naar buiten. Haaa!",
+"d|vlinder":"Ga zitten als een vlinder. Voetjes tegen elkaar, en fladder met je knieën.",
+"k|intro":"Doe alsof! Kijk goed naar de kaart, en doe maar na.",
+"k|raad":"Raad wat ik doe! Kijk stiekem naar de kaart, en speel het na zonder iets te zeggen. Kunnen de anderen het raden?",
+"k|blij":"Doe alsof je heel blij bent!",
+"k|huil":"Doe alsof je moet huilen.",
+"k|boos":"Doe alsof je boos bent! Grrr.",
+"k|bang":"Doe alsof je bang bent.",
+"k|verrast":"Doe alsof je heel verrast bent. Oh!",
+"k|moe":"Doe alsof je heel moe bent. Gaap maar.",
+"k|trots":"Doe alsof je trots bent!",
+"k|verlegen":"Doe alsof je verlegen bent.",
+"k|vies":"Doe alsof je iets heel vies ruikt. Bah!",
+"k|koud":"Doe alsof je het heel koud hebt. Brrr!",
+"k|giechel":"Doe alsof je moet giechelen.",
+"e|verrast":"Verrast.",
+"e|moe":"Moe.",
+"e|trots":"Trots.",
+"e|verlegen":"Verlegen.",
+"e|vies":"Vies!",
+"e|koud":"Koud.",
+"e|giechelig":"Giechelig.",
+"k|geraden":"Hadden ze het goed geraden?"};
+function zeg(keys){ // geeft een belofte die klaar is als alles gezegd is (of als er iets anders begint)
+  keys=[].concat(keys); laatste=keys;
+  return new Promise(klaar=>{
+    const id=++zegId, rij=keys.filter(k=>CLIPS[k]||TEKST[k]); speler.onended=null; speler.pause();
+    const volg=()=>{ if(id!==zegId) return klaar(false); const k=rij.shift(); ondertitel("");
+      if(!k) return klaar(true);
+      if(!CLIPS[k]){ ondertitel(TEKST[k]); return setTimeout(volg,Math.max(1100,TEKST[k].length*60)) }
+      speler.src="audio/"+CLIPS[k]+".mp3"; speler.onended=volg; speler.play().catch(()=>klaar(true)) };
+    volg();
+  });
+}
+function ondertitel(t){ const o=document.getElementById("ondertitel"); if(o){ o.textContent=t; o.hidden=!t } }
+function stil(){ zegId++; speler.onended=null; speler.pause() }
+$("opnieuw").addEventListener("click",()=>{ if(laatste.length) zeg(laatste) });
+
+/* ================= GELUIDJES (Web Audio) ================= */
+let ac=null;
+function audio(){ try{ if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); return ac }catch(e){ return null } }
+function ruis(dur,vol,freq){ const c=audio(); if(!c) return; const n=c.sampleRate*dur, b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+  const s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain(); s.buffer=b; f.type="bandpass"; f.frequency.value=freq; g.gain.value=vol;
+  s.connect(f); f.connect(g); g.connect(c.destination); s.start() }
+function toon(f0,f1,dur,vol,type){ const c=audio(); if(!c) return; const t=c.currentTime, o=c.createOscillator(), g=c.createGain();
+  o.type=type||"sine"; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.02) }
+const GELUID={
+  klap:()=>ruis(.12,1.2,1800),
+  boing:()=>toon(180,620,.25,.25,"triangle"),
+  stamp:()=>{toon(110,40,.3,.6,"sine");ruis(.15,.5,200)},
+  plof:()=>{toon(300,80,.25,.3,"triangle");ruis(.2,.5,600)},
+  boem:()=>{toon(140,35,.6,.6);ruis(.5,.8,300)},
+  hart:()=>{toon(660,880,.15,.15);setTimeout(()=>toon(880,1320,.2,.12),130)},
+  wiii:()=>toon(400,1400,.7,.15,"sine"),
+  rits:()=>ruis(.3,.4,3000)
+};
+
+/* ================= FIGUREN ================= */
+// Dezelfde vriendjes als in Sommen. Elk gezicht kan blij, verdrietig, boos, bang of gewoon kijken.
+const INK="#2B1B5A";
+const FIG={
+  bolle:{lijf:`<path d="M14 92c-6-30-2-70 36-72 38 2 42 42 36 72z" fill="#8A5CF6" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M30 22l-6-14M50 19V4M70 22l6-14" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`,
+    ogen:[[36,46,11],[64,44,14]], mond:[50,72,13]},
+  grom:{lijf:`<path d="M22 30l-8-22 22 14zM78 30l8-22-22 14z" fill="#FFF8E1" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><rect x="12" y="24" width="76" height="68" rx="16" fill="#FF7A59" stroke="${INK}" stroke-width="5"/>`,
+    ogen:[[35,50,10],[65,50,10]], mond:[50,74,14]},
+  hup:{lijf:`<path d="M36 30q-10-26 2-28q8 4 6 26M64 30q10-26-2-28q-8 4-6 26" fill="#FFB020" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M36 80l-8 4 10 4-10 4 8 4M64 80l8 4-10 4 10 4-8 4" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="54" rx="32" ry="30" fill="#FFB020" stroke="${INK}" stroke-width="5"/>`,
+    ogen:[[38,46,10],[62,46,10]], mond:[50,66,13]},
+  pip:{lijf:`<path d="M38 26l-8-16M62 26l8-16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="29" cy="9" r="6" fill="#FFD23F" stroke="${INK}" stroke-width="4"/><circle cx="71" cy="9" r="6" fill="#FFD23F" stroke="${INK}" stroke-width="4"/><ellipse cx="34" cy="93" rx="11" ry="5" fill="${INK}"/><ellipse cx="66" cy="93" rx="11" ry="5" fill="${INK}"/><circle cx="50" cy="58" r="36" fill="#2ED3A8" stroke="${INK}" stroke-width="5"/>`,
+    ogen:[[50,48,16]], mond:[50,76,12]},
+  loes:{lijf:`<path d="M29 50l-14 10M71 50l14-10" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><rect x="29" y="5" width="42" height="90" rx="21" fill="#5B9BFF" stroke="${INK}" stroke-width="5"/><path d="M31 62h38M31 76h38" stroke="${INK}" stroke-width="4" opacity=".35"/>`,
+    ogen:[[38,26,7],[50,20,7],[62,26,7]], mond:[50,42,9]},
+  zwiep:{lijf:`<path d="M14 60C14 4 86 4 86 60v32l-12-10-12 10-12-10-12 10-12-10-12 10z" fill="#FF8FC7" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="24" cy="58" r="5" fill="#E24C9F" opacity=".6"/><circle cx="76" cy="58" r="5" fill="#E24C9F" opacity=".6"/>`,
+    ogen:[[36,42,9],[64,42,9]], mond:[50,62,10]}
+};
+function gezicht(f,stem){
+  let s="";
+  for(const [x,y,r] of f.ogen){
+    const px=x+(stem==="bang"?0:1), py=y+(stem==="verdrietig"?r*.35:stem==="bang"?-r*.1:r*.15), pr=stem==="bang"?r*.28:r*.4;
+    if(stem==="giechel"||stem==="trots"){ s+=`<path d="M${x-r*.8} ${y+2}q${r*.8} ${-r*1.1} ${r*1.6} 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`; continue }
+    if(stem==="moe"){ s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="${x}" cy="${y+r*.4}" r="${r*.35}" fill="${INK}"/><path d="M${x-r} ${y}a${r} ${r} 0 0 1 ${2*r} 0z" fill="${INK}" opacity=".85"/>`; continue }
+    s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="${px}" cy="${stem==="verlegen"?y+r*.4:py}" r="${stem==="verrast"?r*.3:pr}" fill="${INK}"/>`;
+    if(stem==="verrast") s+=`<path d="M${x-r*.9} ${y-r-8}q${r*.9} -7 ${r*1.8} 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`;
+    if(stem==="verlegen") s+=`<ellipse cx="${x+(x<50?-r*.3:r*.3)}" cy="${y+r+6}" rx="${r*.6}" ry="${r*.35}" fill="#FF6F91" opacity=".7"/>`;
+    if(stem==="blij") s+=`<path d="M${x-r} ${y+r*.55}q${r} ${-r*.7} ${2*r} 0" fill="#fff" stroke="none"/>`;
+    // wenkbrauwen: binnenkant omhoog bij verdriet, omlaag bij boosheid, hoog bij bang
+    const links=x<50||f.ogen.length===1, b=y-r-6, w=r*.9;
+    if(stem==="verdrietig") s+=`<path d="M${x-w} ${b+(links?4:-4)}L${x+w} ${b+(links?-4:4)}" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`;
+    if(stem==="boos") s+=`<path d="M${x-w} ${b+(links?-5:5)}L${x+w} ${b+(links?5:-5)}" stroke="${INK}" stroke-width="5.5" stroke-linecap="round"/>`;
+    if(stem==="bang") s+=`<path d="M${x-w} ${b-2}q${w} -7 ${2*w} 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`;
+  }
+  const [mx,my,mw]=f.mond;
+  if(stem==="blij") s+=`<path d="M${mx-mw} ${my-3}q${mw} ${mw*1.3} ${2*mw} 0z" fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  else if(stem==="verdrietig") s+=`<path d="M${mx-mw} ${my+5}q${mw} ${-mw*.9} ${2*mw} 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`+
+    `<path class="traan" d="M${f.ogen[0][0]-2} ${f.ogen[0][1]+f.ogen[0][2]+3}q-5 8 0 11q5-3 0-11z" fill="#5BC0FF" stroke="${INK}" stroke-width="2"/>`;
+  else if(stem==="boos") s+=`<path d="M${mx-mw} ${my}h${2*mw}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M${mx-mw*.6} ${my}v6h${mw*.5}v-6M${mx+mw*.1} ${my}v6h${mw*.5}v-6" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`;
+  else if(stem==="verrast") s+=`<ellipse cx="${mx}" cy="${my+2}" rx="${mw*.45}" ry="${mw*.6}" fill="${INK}"/>`;
+  else if(stem==="moe") s+=`<ellipse cx="${mx}" cy="${my+2}" rx="${mw*.55}" ry="${mw*.7}" fill="${INK}"/>`;
+  else if(stem==="trots") s+=`<path d="M${mx-mw*.8} ${my}q${mw*.8} ${mw*.7} ${mw*1.6} 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+  else if(stem==="verlegen") s+=`<path d="M${mx-mw*.4} ${my+2}q${mw*.4} ${mw*.3} ${mw*.8} 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`;
+  else if(stem==="vies") s+=`<path d="M${mx-mw} ${my+2}q${mw*.25} -5 ${mw*.5} 0t${mw*.5} 0t${mw*.5} 0t${mw*.5} 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/><path d="M${mx+mw*.1} ${my+3}q${mw*.3} ${mw*.8} ${mw*.6} 0z" fill="#FF6F91" stroke="${INK}" stroke-width="2.5"/>`;
+  else if(stem==="koud") s+=`<rect x="${mx-mw*.8}" y="${my-4}" width="${mw*1.6}" height="9" rx="3" fill="#fff" stroke="${INK}" stroke-width="3.5"/><path d="M${mx-mw*.4} ${my-4}v9M${mx} ${my-4}v9M${mx+mw*.4} ${my-4}v9" stroke="${INK}" stroke-width="2"/>`;
+  else if(stem==="giechel") s+=`<path d="M${mx-mw} ${my-3}q${mw} ${mw*1.4} ${2*mw} 0z" fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  else if(stem==="brul") s+=`<ellipse cx="${mx}" cy="${my+2}" rx="${mw*.75}" ry="${mw*.8}" fill="${INK}"/><path d="M${mx-mw*.4} ${my+mw*.4}q${mw*.4} ${mw*1.1} ${mw*.8} 0z" fill="#FF6F91" stroke="${INK}" stroke-width="2.5"/>`;
+  else if(stem==="bang") s+=`<ellipse cx="${mx}" cy="${my}" rx="${mw*.38}" ry="${mw*.5}" fill="${INK}"/>`;
+  else s+=`<path d="M${mx-mw*.6} ${my}q${mw*.6} ${mw*.35} ${mw*1.2} 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+  return s;
+}
+const figSVG=(naam,stem)=>FIG[naam].lijf+gezicht(FIG[naam],stem||"gewoon");
+// een figuur in de scène: <g> met eigen positie; binnenin .fig voor animaties
+function zet(naam,x,y,maat,stem,id){ return `<g id="${id||naam}" transform="translate(${x-maat/2} ${y-maat}) scale(${maat/100})"><g class="fig rust" data-naam="${naam}">${figSVG(naam,stem)}</g></g>` }
+function stemming(id,stem){ const g=$(id); if(!g) return; const f=g.querySelector(".fig"); f.innerHTML=figSVG(f.dataset.naam,stem) }
+function beweeg(id,soort){ const g=$(id); if(!g) return; const f=g.querySelector(".fig"); f.setAttribute("class","fig "+(soort||"rust")) }
+
+/* kleine gezichtjes voor de gevoelsknoppen */
+function rondje(stem){ const f={ogen:[[36,44,9],[64,44,9]],mond:[50,68,13]};
+  return `<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="44" fill="#FFE29A" stroke="${INK}" stroke-width="5"/>${gezicht(f,stem)}</svg>` }
+
+/* ================= SCHERMEN ================= */
+function scherm(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)) }
+const scene=$("scene"), onder=$("onder");
+function knoppen(lijst,klasse){ // lijst: [{tekst, icoon, svg, klik, uit}]
+  onder.innerHTML=""; const d=document.createElement("div"); d.className="kies "+(klasse||"");
+  for(const k of lijst){ const b=document.createElement("button"); if(k.klasse) b.className=k.klasse;
+    b.innerHTML=(k.svg||(k.icoon?`<span class="i">${k.icoon}</span>`:""))+`<span>${k.tekst}</span>`; b.disabled=!!k.uit;
+    b.addEventListener("click",()=>{ audio(); k.klik(b) }); d.appendChild(b) }
+  onder.appendChild(d); return d;
+}
+function niksOnder(){ onder.innerHTML="" }
+let beurt=0; // wordt hoger bij elk nieuw spel, zodat een oud verhaal stopt als je teruggaat
+const nog=b=>b===beurt;
+
+/* ================= DECOR ================= */
+const GRAS=`<circle cx="352" cy="44" r="22" fill="#FFD23F" stroke="${INK}" stroke-width="4"/>`+
+  `<g fill="#fff" stroke="${INK}" stroke-width="3" opacity=".9"><path d="M40 62a14 14 0 0 1 22-14 18 18 0 0 1 32 4 12 12 0 0 1 2 24H44a12 12 0 0 1-4-14z"/><path d="M218 40a10 10 0 0 1 16-10 13 13 0 0 1 23 3 9 9 0 0 1 1 17h-37a9 9 0 0 1-3-10z"/></g>`+
+  `<ellipse cx="200" cy="292" rx="220" ry="30" fill="#7CC783"/><g stroke="#4E9E5B" stroke-width="3" stroke-linecap="round"><path d="M30 262l-4-10M36 262l2-11M330 268l-3-9M336 268l3-10M120 284l-2-8"/></g>`;
+function schuif(id,x,y,sc,ms){ // verplaats een figuur (zet-positie = linksboven en schaal) vloeiend
+  const g=$(id); if(!g) return Promise.resolve(); const m=/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/.exec(g.getAttribute("transform"));
+  const [x0,y0,s0]=m.slice(1).map(Number), t0=performance.now();
+  return new Promise(r=>{ const stap=t=>{ const k=Math.min(1,(t-t0)/ms), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    g.setAttribute("transform",`translate(${x0+(x-x0)*e} ${y0+(y-y0)*e}) scale(${s0+(sc-s0)*e})`); k<1?requestAnimationFrame(stap):r() }; requestAnimationFrame(stap) }) }
+function hartjes(x,y){ GELUID.hart(); for(let i=0;i<3;i++){ const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+  t.setAttribute("x",x-30+i*30); t.setAttribute("y",y); t.setAttribute("font-size","34"); t.textContent="💛"; t.setAttribute("class","zweef"); t.style.animationDelay=i*.25+"s"; scene.appendChild(t); setTimeout(()=>t.remove(),2400) } }
+/* ================= DOE MEE! ================= */
+// De vriendjes krijgen hier armen en benen, zodat je echt kunt zien wat je na moet doen.
+// Een figuur = lijf + gezicht uit FIG, met schouders en heupen; armen en benen volgen handen en voeten (twee stukjes, met een elleboog/knie).
+const RIG={
+  hup:  {lijf:`<path d="M36 30q-10-26 2-28q8 4 6 26M64 30q10-26-2-28q-8 4-6 26" fill="#FFB020" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="50" cy="54" rx="32" ry="30" fill="#FFB020" stroke="${INK}" stroke-width="5"/>`, s:[[21,60],[79,60]], h:[[40,82],[60,82]], kl:"#FFB020"},
+  bolle:{lijf:FIG.bolle.lijf, s:[[17,62],[83,62]], h:[[36,90],[64,90]], kl:"#8A5CF6"},
+  grom: {lijf:FIG.grom.lijf,  s:[[13,60],[87,60]], h:[[32,92],[68,92]], kl:"#FF7A59"},
+  pip:  {lijf:`<path d="M38 26l-8-16M62 26l8-16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="29" cy="9" r="6" fill="#FFD23F" stroke="${INK}" stroke-width="4"/><circle cx="71" cy="9" r="6" fill="#FFD23F" stroke="${INK}" stroke-width="4"/><circle cx="50" cy="58" r="36" fill="#2ED3A8" stroke="${INK}" stroke-width="5"/>`, s:[[16,62],[84,62]], h:[[38,92],[62,92]], kl:"#2ED3A8"},
+  loes: {lijf:`<rect x="29" y="5" width="42" height="90" rx="21" fill="#5B9BFF" stroke="${INK}" stroke-width="5"/><path d="M31 62h38M31 76h38" stroke="${INK}" stroke-width="4" opacity=".35"/>`, s:[[30,50],[70,50]], h:[[41,94],[59,94]], kl:"#5B9BFF"}
+};
+const ARM=[21,20], BEEN=[18,17];
+function ik(a,t,len,buiten){ // elleboog/knie: twee stukken van vaste lengte van a naar t, knik naar buiten
+  let dx=t[0]-a[0], dy=t[1]-a[1], d=Math.hypot(dx,dy); const [l1,l2]=len, max=l1+l2-.5;
+  if(d>max){ dx*=max/d; dy*=max/d; d=max } if(d<Math.abs(l1-l2)+1) d=Math.abs(l1-l2)+1;
+  const hoek=Math.atan2(dy,dx), k=Math.acos(Math.min(1,Math.max(-1,(l1*l1+d*d-l2*l2)/(2*l1*d))))*buiten;
+  const e=[a[0]+l1*Math.cos(hoek+k), a[1]+l1*Math.sin(hoek+k)];
+  return [e,[a[0]+dx,a[1]+dy]];
+}
+function tekenRig(naam,P){ // P: {by, rot, sx, handen:[[x,y],[x,y]], voeten:[[x,y],[x,y]]}
+  const r=RIG[naam], by=P.by||0, ledemaat=(a,b,c,dik)=>`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}L${c[0]} ${c[1]}" fill="none" stroke="${INK}" stroke-width="${dik+5}" stroke-linecap="round" stroke-linejoin="round"/><path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}L${c[0]} ${c[1]}" fill="none" stroke="${r.kl}" stroke-width="${dik}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let benen="", armen="";
+  r.h.forEach((h,i)=>{ const a=[h[0],h[1]+by], [k,v]=ik(a,P.voeten[i],BEEN,i?-1:1);
+    benen+=ledemaat(a,k,v,8)+`<ellipse cx="${v[0]+(i?4:-4)}" cy="${v[1]+2}" rx="10" ry="5.5" fill="${INK}"/>` });
+  r.s.forEach((s,i)=>{ const a=[s[0],s[1]+by], [e,hd]=ik(a,P.handen[i],ARM,i?-1:1);
+    armen+=ledemaat(a,e,hd,7)+`<circle cx="${hd[0]}" cy="${hd[1]}" r="6.5" fill="#fff" stroke="${INK}" stroke-width="4"/>` });
+  const rot=P.rot||0, sx=P.sx==null?1:P.sx;
+  return `<g transform="translate(50 ${r.h[0][1]+34}) scale(${sx} 1) rotate(${rot}) translate(-50 ${-(r.h[0][1]+34)})">${benen}<g transform="translate(0 ${by})">${r.lijf}${gezicht({ogen:FIG[naam].ogen,mond:FIG[naam].mond},P.stem||"blij")}</g>${armen}</g>`;
+}
+// houdingen, steeds uitgedrukt in de schouders (s), heupen (h) en de grond (g) van het figuur
+const mix=(a,b,k)=>a+(b-a)*k, mixP=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)];
+const zacht=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function rust(r){ const g=r.h[0][1]+34; return {by:0,handen:r.s.map((s,i)=>[s[0]+(i?6:-6),s[1]+36]),voeten:r.h.map((h,i)=>[h[0]+(i?3:-3),g])} }
+function tussen(A,B,k){ k=zacht(k); return {by:mix(A.by||0,B.by||0,k),rot:mix(A.rot||0,B.rot||0,k),sx:mix(A.sx==null?1:A.sx,B.sx==null?1:B.sx,k),
+  stem:k>.5?B.stem:A.stem,handen:A.handen.map((h,i)=>mixP(h,B.handen[i],k)),voeten:A.voeten.map((v,i)=>mixP(v,B.voeten[i],k))} }
+const HOUDING={
+  klapOpen:r=>({...rust(r),handen:r.s.map((s,i)=>[s[0]+(i?30:-30),s[1]+2])}),
+  klapDicht:r=>({...rust(r),by:2,handen:[[45,r.s[0][1]+22],[55,r.s[0][1]+22]]}),
+  hurk:r=>({...rust(r),by:14,handen:r.h.map((h,i)=>[h[0]+(i?14:-14),h[1]+30])}),
+  sprong:r=>{ const g=r.h[0][1]+34; return {by:-42,handen:r.s.map((s,i)=>[s[0]+(i?14:-14),s[1]-70]),voeten:r.h.map((h,i)=>[h[0]+(i?6:-6),g-36])} },
+  sterUit:r=>{ const g=r.h[0][1]+34; return {by:-24,handen:r.s.map((s,i)=>[s[0]+(i?38:-38),s[1]-58]),voeten:r.h.map((h,i)=>[h[0]+(i?26:-26),g-20])} },
+  stampL:r=>{ const R=rust(r); R.voeten[0]=[r.h[0][0]-6,r.h[0][1]+14]; R.handen=r.s.map((s,i)=>[s[0]+(i?22:-22),s[1]+26]); return R },
+  stampR:r=>{ const R=rust(r); R.voeten[1]=[r.h[1][0]+6,r.h[1][1]+14]; R.handen=r.s.map((s,i)=>[s[0]+(i?22:-22),s[1]+26]); return R },
+  stampNeer:r=>({...rust(r),by:3,handen:r.s.map((s,i)=>[s[0]+(i?22:-22),s[1]+30])}),
+  armenWijd:r=>({...rust(r),handen:r.s.map((s,i)=>[s[0]+(i?38:-38),s[1]-4])}),
+  boom:r=>({...rust(r),by:-10,handen:r.s.map((s,i)=>[s[0]+(i?8:-8),s[1]-78])}),
+  muis:r=>({...rust(r),by:30,handen:r.h.map((h,i)=>[h[0]+(i?8:-8),h[1]+30])}),
+  inadem:r=>({...rust(r),by:-3,handen:r.s.map((s,i)=>[s[0]+(i?30:-30),s[1]-40])}),
+  // yoga-achtige houdingen (naar kinderyoga: berg, flamingo/boom, stoel, krijger, vliegtuig, regenboog, lappenpop, leeuw, vlinder)
+  berg:r=>({...rust(r),handen:r.s.map((s,i)=>[s[0]+(i?2:-2),s[1]+40]),voeten:r.h.map((h,i)=>[h[0]+(i?-2:2),r.h[0][1]+34])}),
+  flamingo:r=>{ const g=r.h[0][1]+34; return {by:-2,handen:r.s.map((s,i)=>[s[0]+(i?40:-40),s[1]-8]),voeten:[[r.h[1][0]-6,g-16],[r.h[1][0]+2,g]]} },
+  stoel:r=>({...rust(r),by:14,handen:[[37,r.s[0][1]+14],[63,r.s[0][1]+14]]}),
+  krijger:r=>{ const g=r.h[0][1]+34; return {by:9,handen:r.s.map((s,i)=>[s[0]+(i?42:-42),s[1]-2]),voeten:r.h.map((h,i)=>[h[0]+(i?30:-30),g])} },
+  vliegtuig:r=>{ const g=r.h[0][1]+34; return {by:0,rot:12,handen:r.s.map((s,i)=>[s[0]+(i?42:-42),s[1]+2]),voeten:[[r.h[0][0]-2,g],[r.h[1][0]+12,g-28]]} },
+  regenboog:r=>({...rust(r),rot:-16,handen:[[r.s[0][0]-8,r.s[0][1]+36],[r.s[1][0]-4,r.s[1][1]-44]]}),
+  lappenpop:r=>{ const g=r.h[0][1]+34; return {by:20,handen:r.h.map((h,i)=>[h[0]+(i?6:-6),g-6]),voeten:r.h.map((h,i)=>[h[0]+(i?6:-6),g])} },
+  leeuw:r=>({...rust(r),stem:"brul",handen:r.s.map((s,i)=>[s[0]+(i?14:-14),s[1]-22])}),
+  vlinder:r=>{ const g=r.h[0][1]+34; return {by:22,handen:[[40,g-4],[60,g-4]],voeten:[[42,g],[58,g]]} }
+};
+// een beweging: een rij houdingen met hun duur (ms) en een geluid op een moment
+const BEWEGING={
+  klap:     {wie:"pip",  tel:5, stappen:[["klapOpen",300],["klapDicht",250,"klap"]]},
+  kikker:   {wie:"hup",  tel:3, stappen:[["hurk",350],["sprong",300,"boing"],["hurk",300],["rust",250]]},
+  ster:     {wie:"loes", tel:3, stappen:[["sterUit",380,"boing"],["rust",420]]},
+  olifant:  {wie:"grom", tel:4, stappen:[["stampL",350],["stampNeer",250,"stamp"],["stampR",350],["stampNeer",250,"stamp"]]},
+  hond:     {wie:"bolle",schud:3500},
+  draai:    {wie:"hup",  draai:4500},
+  // houdingen die je even vasthoudt; Jan telt tot tien
+  boom:     {wie:"loes", houd:"boom"},
+  muis:     {wie:"bolle",houd:"muis"},
+  berg:     {wie:"grom", houd:"berg"},
+  flamingo: {wie:"pip",  houd:"flamingo", wiebel:4},
+  stoel:    {wie:"hup",  houd:"stoel"},
+  krijger:  {wie:"grom", houd:"krijger"},
+  vliegtuig:{wie:"loes", houd:"vliegtuig", wiebel:3},
+  regenboog:{wie:"bolle",houd:"regenboog"},
+  lappenpop:{wie:"pip",  houd:"lappenpop", zwaai:6},
+  leeuw:    {wie:"grom", houd:"leeuw", tel1:true},
+  vlinder:  {wie:"hup",  houd:"vlinder", fladder:true}
+};
+let rigLoop=0;
+function rigScene(naam){ scene.innerHTML=GRAS+`<g transform="translate(128 76) scale(1.45)"><g id="rig"></g></g>`; const R=RIG[naam]; let P=rust(R);
+  const zet=Q=>{ P=Q; $("rig").innerHTML=tekenRig(naam,P) }; zet(P);
+  // vloeiend naar een houding in ms milliseconden
+  const naar=(Q,ms)=>new Promise(k=>{ const A=P, t0=performance.now(), id=++rigLoop;
+    const stap=t=>{ if(id!==rigLoop) return k(); const f=Math.min(1,(t-t0)/ms); zet(tussen(A,Q,f)); f<1?requestAnimationFrame(stap):k() }; requestAnimationFrame(stap) });
+  return {R,naar,zet,nu:()=>P};
+}
+async function doeSpel(){
+  const b=++beurt; scherm("spel"); niksOnder();
+  rigScene("hup");
+  await zeg("d|start"); if(!nog(b)) return;
+  // elke keer zes andere oefeningen in een andere volgorde; het eind is altijd de wolk
+  const rij=schud(Object.keys(BEWEGING)).slice(0,6);
+  for(const k of rij){ if(!nog(b)) return; await beweging(k,b) }
+  if(!nog(b)) return;
+  await ademWolk(b); if(!nog(b)) return;
+  const f=rigScene("bolle"); f.zet({...rust(f.R),handen:[[44,62],[30,70]]});
+  await zeg("d|voel"); if(!nog(b)) return; await wacht(2500); if(!nog(b)) return;
+  hartjes(200,90); await zeg("d|klaar"); if(!nog(b)) return;
+  knoppen([{tekst:"Nog een keer",icoon:"🔁",klik:doeSpel},{tekst:"Terug",icoon:"🏠",klik:naarMenu}]);
+}
+async function beweging(k,b){
+  const m=BEWEGING[k], f=rigScene(m.wie);
+  await zeg("d|"+k); if(!nog(b)) return;
+  if(m.tel){ for(let i=1;i<=m.tel;i++){ for(const [h,ms,geluid] of m.stappen){ if(!nog(b)) return;
+        await f.naar(h==="rust"?rust(f.R):HOUDING[h](f.R),ms); if(geluid){ GELUID[geluid](); if(geluid!=="stamp"||h==="stampNeer") {} } }
+      zeg("n|"+i) } }
+  else if(m.schud){ const t0=performance.now(); const R=f.R;
+    while(performance.now()-t0<m.schud){ if(!nog(b)) return; const t=(performance.now()-t0)/1000;
+      const w=Math.sin(t*28)*7; f.zet({...rust(R),rot:Math.sin(t*28)*5,handen:R.s.map((s,i)=>[s[0]+(i?20:-20)+w,s[1]+8+Math.cos(t*28)*4])});
+      if(Math.random()<.04) GELUID.rits(); await new Promise(r=>requestAnimationFrame(r)) } }
+  else if(m.houd){ const R=f.R, H=HOUDING[m.houd](R);
+    await f.naar(H,1200); if(!nog(b)) return;
+    if(m.tel1){ await wacht(2500) } // de leeuw brult zelf; niet tellen
+    else { const t0=performance.now(); let n=0;
+      while(n<10){ if(!nog(b)) return; const t=(performance.now()-t0)/1000;
+        if(t>=n*1.1){ n++; zeg("n|"+n) }
+        if(m.wiebel) f.zet({...H,rot:(H.rot||0)+Math.sin(t*2.2)*m.wiebel});
+        if(m.zwaai) f.zet({...H,handen:H.handen.map(([x,y])=>[x+Math.sin(t*3)*m.zwaai,y])});
+        if(m.fladder){ const k=Math.sin(t*9); f.zet({...H,by:H.by-3+k*3}) }
+        await new Promise(r=>requestAnimationFrame(r)) }
+      await wacht(900) } }
+  else if(m.draai){ const t0=performance.now(), R=f.R, A=HOUDING.armenWijd(R);
+    await f.naar(A,500);
+    while(performance.now()-t0<m.draai){ if(!nog(b)) return; const t=(performance.now()-t0)/m.draai; f.zet({...A,sx:Math.cos(t*2*Math.PI)}); await new Promise(r=>requestAnimationFrame(r)) } }
+  await f.naar(rust(f.R),400); await wacht(400);
+}
+async function langzaam(wie,houding,clip,b){
+  const f=rigScene(wie); const p=zeg(clip); await f.naar(HOUDING[houding](f.R),2600); await p; if(!nog(b)) return;
+  await wacht(1600); await f.naar(rust(f.R),900);
+}
+async function ademWolk(b){
+  const f=rigScene("bolle");
+  scene.insertAdjacentHTML("afterbegin","");
+  scene.innerHTML=GRAS+`<g id="wolk" class="adem" style="transition:transform 3.5s ease-in-out"><path d="M120 110a40 40 0 0 1 55-45 52 52 0 0 1 95 8 36 36 0 0 1 8 72H130a36 36 0 0 1-10-35z" fill="#fff" stroke="${INK}" stroke-width="5"/></g>`+`<g transform="translate(150 130) scale(1)"><g id="rig"></g></g>`;
+  f.zet(rust(f.R));
+  const w=$("wolk"); w.style.transform="scale(.6)";
+  await zeg("d|wolk"); if(!nog(b)) return;
+  for(let i=0;i<3;i++){ if(!nog(b)) return;
+    w.style.transform="scale(1)"; const a=zeg("d|in"); await f.naar(HOUDING.inadem(f.R),3500); await a; if(!nog(b)) return;
+    w.style.transform="scale(.6)"; const u=zeg("d|uit"); await f.naar(rust(f.R),4000); await u }
+}
+
+/* ================= DOE ALSOF! (kaarten) ================= */
+// Een stapel gevoelskaarten. Op elke kaart speelt een vriendje het gevoel voor, met armen en benen.
+// "Doe alsof": Jan zegt wat je moet spelen. "Raad wat ik doe": je bekijkt de kaart stiekem, speelt het, en de anderen raden.
+const oog=(naam,i)=>{ const o=FIG[naam].ogen; return o.length===1?[o[0][0]+(i?13:-13),o[0][1]+6]:[o[i?o.length-1:0][0],o[i?o.length-1:0][1]+5] };
+const KAART={
+  blij:     {woord:"Blij",       wie:"hup",  stem:"blij",
+             doe:(r,n,t)=>{ const k=Math.abs(Math.sin(t*5)); return {...HOUDING.sprong(r),by:-30*k,voeten:r.h.map((h,i)=>[h[0]+(i?5:-5),r.h[0][1]+34-26*k])} }},
+  huil:     {woord:"Verdrietig", wie:"bolle",stem:"verdrietig", e:"verdrietig",
+             doe:(r,n,t)=>({...rust(r),by:4+Math.sin(t*9)*1.5,handen:[oog(n,0),oog(n,1)].map(([x,y],i)=>[x+(i?2:-2),y+3+Math.sin(t*9)*1.5])})},
+  boos:     {woord:"Boos",       wie:"grom", stem:"boos",
+             doe:(r,n,t)=>{ const f=(t*1.6)%1, L=f<.5, z=Math.sin((f%.5)*2*Math.PI); const R=rust(r); const g=r.h[0][1]+34;
+               R.handen=r.s.map((s,i)=>[s[0]+(i?14:-14),s[1]+24]); R.by=z>0?-4*z:0; R.voeten=r.h.map((h,i)=>[h[0]+(i?4:-4),g-((L?i===0:i===1)?16*Math.max(0,z):0)]); return R }},
+  bang:     {woord:"Bang",       wie:"pip",  stem:"bang",
+             doe:(r,n,t)=>{ const w=Math.sin(t*40)*2; return {...rust(r),by:6,rot:w*.6,handen:[oog(n,0),oog(n,1)].map(([x,y],i)=>[x+(i?18:-18)+w,y-6])} }},
+  verrast:  {woord:"Verrast",    wie:"loes", stem:"verrast",
+             doe:(r,n,t)=>{ const k=Math.max(0,Math.sin(t*2.5)); return {...rust(r),by:-6*k,handen:r.s.map((s,i)=>[s[0]+(i?-2:2),s[1]-12-6*k])} }},
+  moe:      {woord:"Moe",        wie:"bolle",stem:"moe",
+             doe:(r,n,t)=>{ const k=(Math.sin(t*1.2)+1)/2; return tussen({...rust(r),by:8,rot:6},HOUDING.boom(r),k) }},
+  trots:    {woord:"Trots",      wie:"loes", stem:"trots",
+             doe:(r,n,t)=>({...rust(r),by:-3,rot:Math.sin(t*1.5)*3,handen:r.h.map((h,i)=>[h[0]+(i?18:-18),h[1]-8]),voeten:r.h.map((h,i)=>[h[0]+(i?10:-10),r.h[0][1]+34])})},
+  verlegen: {woord:"Verlegen",   wie:"pip",  stem:"verlegen",
+             doe:(r,n,t)=>({...rust(r),rot:Math.sin(t*1.8)*7,handen:[oog(n,0),oog(n,1)].map(([x,y],i)=>[x+(i?-3:3),y+2])})},
+  vies:     {woord:"Bah, vies!", wie:"hup",  stem:"vies", e:"vies",
+             doe:(r,n,t)=>({...rust(r),rot:-8+Math.sin(t*4)*3,handen:r.s.map((s,i)=>[s[0]+(i?34:-6),s[1]+(i?-10:20)])})},
+  koud:     {woord:"Koud",       wie:"grom", stem:"koud",
+             doe:(r,n,t)=>{ const w=Math.sin(t*45)*1.8; return {...rust(r),rot:w,handen:[[r.s[1][0]-14+w,r.s[1][1]+10],[r.s[0][0]+14-w,r.s[0][1]+10]]} }},
+  giechel:  {woord:"Giechelig",  wie:"bolle",stem:"giechel", e:"giechelig",
+             doe:(r,n,t)=>{ const k=Math.abs(Math.sin(t*7)); return {...rust(r),by:-4*k,rot:Math.sin(t*3.5)*4,handen:[[40,r.s[0][1]+24],[60,r.s[0][1]+24]]} }}
+};
+let stapel=[];
+function trekKaart(){ if(!stapel.length) stapel=schud(Object.keys(KAART)); return stapel.pop() }
+// tekent een kaart midden in het veld; open of dicht. Geeft een functie terug die het figuur laat spelen.
+function legKaart(id,open){
+  const k=KAART[id];
+  scene.innerHTML=GRAS+`<g id="kaart"><rect x="115" y="14" width="170" height="272" rx="22" fill="${open?"#FFF8E1":"#E24C9F"}" stroke="${INK}" stroke-width="6"/>`+
+    (open? `<g transform="translate(130 46) scale(1.15)"><g id="rig"></g></g><text x="200" y="268" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="30" fill="${INK}">${k.woord}</text>`
+         : `<text x="200" y="186" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="130" fill="#fff" stroke="${INK}" stroke-width="7" paint-order="stroke fill">?</text><path d="M135 34h130M135 266h130" stroke="#fff" stroke-width="5" stroke-dasharray="8 10" opacity=".7"/>`)+`</g>`;
+  if(!open) return ()=>{};
+  const R=RIG[k.wie]; let loop=++rigLoop; const t0=performance.now();
+  const teken=t=>{ if(loop!==rigLoop||!$("rig")) return; const P=k.doe(R,k.wie,(t-t0)/1000); P.stem=k.stem; $("rig").innerHTML=tekenRig(k.wie,P); requestAnimationFrame(teken) };
+  requestAnimationFrame(teken);
+  return ()=>{ loop=-1 };
+}
+async function draaiKaart(){ const g=$("kaart"); if(!g) return; g.style.transformBox="fill-box"; g.style.transformOrigin="50% 50%";
+  g.style.transition="transform .22s ease-in"; g.style.transform="scaleX(0)"; GELUID.rits(); await wacht(230) }
+async function doeAlsof(){
+  const b=++beurt; scherm("spel"); niksOnder(); stapel=[];
+  legKaart(null,false); await zeg("k|intro"); if(!nog(b)) return;
+  const volgende=async()=>{ if(!nog(b)) return; niksOnder(); const id=trekKaart();
+    legKaart(id,false); await wacht(400); await draaiKaart(); if(!nog(b)) return;
+    legKaart(id,true); const g=$("kaart"); g.style.transformBox="fill-box"; g.style.transformOrigin="50% 50%"; g.style.transform="scaleX(0)";
+    requestAnimationFrame(()=>{ g.style.transition="transform .22s ease-out"; g.style.transform="none" });
+    await zeg("k|"+id); if(!nog(b)) return; await wacht(1500); if(!nog(b)) return;
+    knoppen([{tekst:"Volgende kaart",icoon:"🃏",klasse:"verder",klik:volgende}],"een") };
+  volgende();
+}
+async function raadSpel(){
+  const b=++beurt; scherm("spel"); niksOnder(); stapel=[];
+  legKaart(null,false); await zeg("k|raad"); if(!nog(b)) return;
+  const volgende=()=>{ if(!nog(b)) return; const id=trekKaart(); legKaart(null,false);
+    knoppen([{tekst:"Kijk stiekem",icoon:"🤫",klasse:"verder",klik:async()=>{
+      await draaiKaart(); legKaart(id,true); // even laten zien, zonder stem
+      knoppen([{tekst:"Verstop de kaart",icoon:"🙈",klik:async()=>{ await draaiKaart(); legKaart(null,false);
+        knoppen([{tekst:"Laat zien",icoon:"👀",klasse:"verder",klik:async()=>{ await draaiKaart(); legKaart(id,true);
+          await zeg("e|"+(KAART[id].e||id)); if(!nog(b)) return; await zeg("k|geraden"); if(!nog(b)) return;
+          knoppen([{tekst:"Volgende kaart",icoon:"🃏",klasse:"verder",klik:volgende}],"een") }}],"een");
+        onder.insertAdjacentHTML("afterbegin",`<div class="kaart" style="margin-bottom:10px"><b>SPEEL HET NA</b>Zonder iets te zeggen. Wat denken de anderen?</div>`);
+      }}],"een") }}],"een") };
+  volgende();
+}
+
+/* ================= MENU ================= */
+function naarMenu(){ beurt++; stil(); scherm("menu") }
+$("ikAlsof").innerHTML=tekenRig("grom",{...KAART.boos.doe(RIG.grom,"grom",.15),stem:"boos"});
+$("ikRaad").innerHTML=tekenRig("pip",{...KAART.verlegen.doe(RIG.pip,"pip",0),stem:"verlegen"});
+$("ikDoe").setAttribute("viewBox","-20 -10 140 140"); $("ikDoe").innerHTML=tekenRig("hup",HOUDING.sterUit(RIG.hup));
+$("vriendjes").innerHTML=["pip","grom","loes","zwiep"].map(n=>`<svg viewBox="0 0 100 100">${figSVG(n,"blij")}</svg>`).join("");
+document.querySelectorAll(".mode").forEach(m=>m.addEventListener("click",()=>{ audio(); ({alsof:doeAlsof,raad:raadSpel,doe:doeSpel})[m.dataset.mode]() }));
+$("terug").addEventListener("click",naarMenu);
+$("home").addEventListener("click",()=>{ location.href="index.html" });
+</script>
+<script src="ouders.js"></script>
+</body>
+</html>
