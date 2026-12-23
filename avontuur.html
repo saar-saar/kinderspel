@@ -82,18 +82,12 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,14vw,76px);li
 .pijlen .op{transform:translateY(3px)}
 .pijlen.let svg{animation:wijs .55s 3}
 
-/* wie mag er lopen? Naam en voetstapjes boven de pijltjes, en een bord als de volgende aan de beurt is */
+/* wie mag er lopen? De naam boven de pijltjes, en een bord als de volgende aan de beurt is */
 .loper{position:absolute;right:12px;bottom:calc(28px + var(--pad) + env(safe-area-inset-bottom,0px));width:var(--pad);display:flex;align-items:center;gap:7px;background:var(--paper);border:4px solid var(--ink);border-radius:20px;padding:4px 9px 4px 6px;pointer-events:none}
 .loper[hidden]{display:none}
-.loper>svg{width:42px;height:42px;flex:none}
-.loper div{min-width:0;flex:1}
-.loper p{display:flex;flex-wrap:wrap;gap:0 .3em;height:1.2em;overflow:hidden;font-family:var(--display);font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}/* past "loopt" niet achter een lange naam, dan valt het weg */
-.loper p.lang{font-size:13.5px;height:1.4em;line-height:1.4}
-.loper b{color:var(--tomato);max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.voetjes{display:block;width:100%;max-width:104px;height:auto}
-.voetjes .op{opacity:.16}
-.voetjes .laatst{animation:knip .7s ease-in-out infinite alternate}
-@keyframes knip{to{opacity:.3}}
+.loper>svg{width:48px;height:48px;flex:none}
+.loper p{min-width:0;flex:1;font-family:var(--display);font-weight:800;font-size:15px;line-height:1.1;white-space:nowrap}
+.loper b{display:block;color:var(--tomato);font-size:25px;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
 #wissel{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;background:var(--zon);border:5px solid var(--ink);border-radius:28px;box-shadow:0 7px 0 var(--ink);padding:8px 20px 8px 12px;font-family:var(--display);font-weight:800;font-size:clamp(24px,7vw,38px);line-height:1.05;width:max-content;max-width:94%;pointer-events:none;opacity:0;visibility:hidden}
 #wissel svg{width:clamp(64px,19vw,96px);height:auto;aspect-ratio:1;flex:none}
 #wissel b{overflow-wrap:anywhere}
@@ -584,7 +578,7 @@ const CLIPS = {"intro":"avontuur/b1e10c80d0",
 "w|heks|zing|jij":"avontuur/a83ffe3c24",
 "wissel1":"avontuur/a1867fccc0",
 "wissel2":"avontuur/3441b8d0d4",
-"beurten":"avontuur/5f3fe4424c"};
+"beurten":"avontuur/b26544831d"};
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
@@ -1066,7 +1060,7 @@ const TEKST={
   "p4|open":"De heksen hebben de poort opengemaakt! Je kunt nu naar de Toverbergen.",
   "p5|open":"Het ijs is gesmolten! Je kunt nu naar Drakenland.",
   "p6|open":"Het kasteel van de grote draak is open. Durf jij naar binnen?",
-  "beurten":"Jullie lopen om de beurt. Na elk huisje mag de volgende. En ook als de voetstapjes op zijn.",
+  "beurten":"Jullie lopen om de beurt. Na elk huisje mag de volgende.",
   "wissel1":"Wissel! Nu mag de volgende lopen.","wissel2":"En nu mag de volgende! Pak de pijltjes maar.",
   "goed1":"Goed zo!","goed2":"Knap hoor!","goed3":"Ja, dat klopt!",
   "fout1":"Dat is het niet. Probeer het nog eens.","fout2":"Bijna! Kijk nog eens goed.",
@@ -1517,7 +1511,7 @@ function teken(nu){
   stof=stof.filter(p=>nu-p.t<p.d); stof.forEach(p=>{ const q=(nu-p.t)/p.d; dc.fillStyle=p.k; dc.globalAlpha=1-q; dc.beginPath(); dc.arc((p.x+p.vx*q-cam.x)*s,(p.y+p.vy*q+q*q*1.2-cam.y)*s,.12*s*(1-q*.5),0,7); dc.fill(); dc.globalAlpha=1 });
 }
 // naambordje met een punt boven het monster dat voorop loopt
-function naambord(x,y){ const s=T*DPR, m=Math.max(14*DPR,.25*s), t=KIDS[B.w]; dc.save(); dc.font=`800 ${m}px "Baloo 2","Trebuchet MS",sans-serif`; dc.textAlign="center"; dc.textBaseline="middle"; const b=dc.measureText(t).width+m*1.1, h=m*1.35, r=h/2, w=m*.36;
+function naambord(x,y){ const s=T*DPR, m=Math.max(17*DPR,.31*s), t=KIDS[B.w]; dc.save(); dc.font=`800 ${m}px "Baloo 2","Trebuchet MS",sans-serif`; dc.textAlign="center"; dc.textBaseline="middle"; const b=dc.measureText(t).width+m*1.1, h=m*1.35, r=h/2, w=m*.36;
   dc.translate((x-cam.x)*s,(y-cam.y)*s-m*.42); dc.beginPath(); dc.moveTo(-b/2+r,-h); dc.arcTo(b/2,-h,b/2,0,r); dc.arcTo(b/2,0,-b/2,0,r); dc.lineTo(w,0); dc.lineTo(0,m*.42); dc.lineTo(-w,0); dc.arcTo(-b/2,0,-b/2,-h,r); dc.arcTo(-b/2,-h,b/2,-h,r); dc.closePath();
   dc.fillStyle="#FFD23F"; dc.fill(); dc.lineWidth=.05*s; dc.lineJoin="round"; dc.strokeStyle=INK; dc.stroke(); dc.fillStyle=INK; dc.fillText(t,0,-h/2+m*.07); dc.restore() }
 // tekstballon boven wie er praat
@@ -1782,12 +1776,12 @@ $("kamer").addEventListener("pointerdown",e=>{ const d=e.target.closest(".ding")
 /* ================= HET SPEL ================= */
 // de reis wordt per groepje spelers onthouden, alleen op dit toestel
 const SLEUTEL="avontuur:"+SP.map(s=>s.id||"gast").sort().join("+");
-const nieuweReis=()=>({l:{},v:{},p:[],x:START[0],y:START[1],boot:0,m:null,q:{},w:0,s:0,u:0}); // w: wie loopt er, s: hoeveel stappen al, u: is het beurten uitgelegd
+const nieuweReis=()=>({l:{},v:{},p:[],x:START[0],y:START[1],boot:0,m:null,q:{},w:0,u:0}); // w: wie loopt er, u: zijn de beurten uitgelegd (2 = na elk huisje)
 let B=nieuweReis(); try{ B=Object.assign(B,JSON.parse(localStorage.getItem(SLEUTEL)||"{}")||{}) }catch(e){}
 function bewaar(){ try{ localStorage.setItem(SLEUTEL,JSON.stringify(B)) }catch(e){} }
 let GEV=false; try{ GEV=localStorage.getItem("avontuur:niveau")==="1" }catch(e){}
 if(!Array.isArray(B.m)||B.m.length!==KIDS.length) B.m=KIDS.map((_,i)=>i%MON.length);
-B.w=(B.w|0)%KIDS.length; B.s=+B.s||0;
+B.w=(B.w|0)%KIDS.length; delete B.s;
 let groep=B.m, bereik=null, wieNu=0, gezegd=new Set(), welkom=false, bordPoort=-1;
 const aantal=()=>HUISJES.filter(h=>B.l[h.id]).length, eindeGehaald=()=>!!B.l[27];
 const laagOpen=()=>[...document.querySelectorAll(".laag")].some(l=>!l.hidden);
@@ -1807,27 +1801,22 @@ $("opnieuw").addEventListener("click",()=>{ play("plop"); $("zeker").hidden=fals
 $("zekerNee").addEventListener("click",()=>{ $("zeker").hidden=true });
 $("zekerJa").addEventListener("click",()=>{ const m=B.m, w=(B.w+1)%KIDS.length, u=B.u; B=nieuweReis(); B.m=m; B.w=w; B.u=u; groep=m; meld=false; bewaar(); vliegt=false; welkom=false; gezegd.clear(); $("zeker").hidden=true; play("zoef"); tekenMenu() });
 
-/* --- om de beurt lopen: na elk opgelost huisje mag de volgende, en ook als de voetstapjes op zijn --- */
-const BEURT=60, VOETJES=5; let wisselT=-1e9, wacht=0, meld=false, voetNu="";
+/* --- om de beurt lopen: na elk opgelost huisje mag de volgende --- */
+let wisselT=-1e9, wacht=0, meld=false;
 const stoet=()=>[...groep.slice(B.w),...groep.slice(0,B.w)];
-const VOET=(x,y,c)=>`<g class="${c}" transform="translate(${x} ${y})" fill="${INK}"><ellipse cx="9" cy="13.5" rx="6" ry="5.2"/><circle cx="2.8" cy="6.6" r="2.5"/><circle cx="9" cy="4" r="2.7"/><circle cx="15.2" cy="6.6" r="2.5"/></g>`;
-function tekenLoper(){ const l=$("loper"); l.hidden=KIDS.length<2; if(l.hidden) return; const over=Math.max(1,Math.ceil((BEURT-B.s)/BEURT*VOETJES)), k=[B.w,groep[B.w],over].join(); if(k===voetNu) return; voetNu=k;
-  l.innerHTML=svg(MON[groep[B.w]][1])+`<div><p><b></b>loopt</p><svg class="voetjes" viewBox="0 0 104 22" role="img" aria-label="Nog ${over} van de ${VOETJES} voetstapjes">${Array.from({length:VOETJES},(_,i)=>VOET(i*21,i%2?3:0,i>=over?"op":over===1?"laatst":"")).join("")}</svg></div>`; l.querySelector("b").textContent=KIDS[B.w]; l.querySelector("p").classList.toggle("lang",KIDS[B.w].length>9) }
-function volgendeLoper(){ if(KIDS.length<2) return; B.w=(B.w+1)%KIDS.length; B.s=0; bewaar(); meld=true }
+function tekenLoper(){ const l=$("loper"); l.hidden=KIDS.length<2; if(l.hidden) return; l.innerHTML=svg(MON[groep[B.w]][1])+"<p><b></b>mag lopen</p>"; const b=l.querySelector("b"); b.textContent=KIDS[B.w]; for(let f=25;f>12&&b.scrollWidth>b.clientWidth;f--) b.style.fontSize=f-1+"px" } // een lange naam wordt kleiner tot hij past
+function volgendeLoper(){ if(KIDS.length<2) return; B.w=(B.w+1)%KIDS.length; bewaar(); meld=true }
 function loperBord(){ const w=$("wissel"); w.innerHTML=svg(MON[groep[B.w]][1])+"<div>Nu mag <b></b> lopen!</div>"; w.querySelector("b").textContent=KIDS[B.w]; $("wereld").classList.add("wisselt"); if(!rustig){ herstart(w,"toon"); return } w.classList.add("vast"); clearTimeout(bordWeg); bordWeg=setTimeout(wegBord,2900) } // zonder bewegende beelden staat het bord gewoon even stil
 let bordWeg=0; const wegBord=()=>{ $("wissel").classList.remove("toon","vast"); $("wereld").classList.remove("wisselt") }; $("wissel").addEventListener("animationend",wegBord);
 // laat zien (en horen) wie er nu mag; wie de pijltjes nog vasthoudt, moet ze eerst loslaten
 function meldWissel(){ if(!meld) return; meld=false; losLaten(); tekenPijlen(); tekenLoper(); wisselT=performance.now(); wacht=wisselT+900; loperBord(); play("joepie"); vonken(ik.x,ik.y-.3,26); const id=zegId; later(()=>{ if(id===zegId||!praatNu()) zeg(pick(["wissel1","wissel2"])) },450) }
-// elke stap telt. Vlak bij een donker huisje mag je nog even door, zodat je niet voor de deur moet stoppen
-function telStap(){ if(KIDS.length<2) return; B.s+=vliegt?.6:1; tekenLoper(); if(B.s<BEURT||opWater()||camDoel||laagOpen()) return;
-  if(B.s<BEURT+12&&HUISJES.some(h=>!B.l[h.id]&&(h.id!==27||zichtOpen(6))&&Math.hypot(h.deur[0]+.5-ik.x,h.deur[1]+.5-ik.y)<=5)) return; route=[]; volgendeLoper(); meldWissel() }
 
 /* --- op de kaart --- */
 function naarWereldkaart(){
   if(!vliegt&&!loopbaar(Math.floor(B.x),Math.floor(B.y))){ B.x=START[0]; B.y=START[1] } if(!vliegt){ ik.x=Math.floor(B.x)+.5; ik.y=Math.floor(B.y)+.5 }
-  route=[]; van=null; botst=false; sporen=[]; camDoel=null; hulpspoor=null; tekenPijlen(); tekenLoper(); losLaten(); hier=streek[idx(...celIk())]; herbereken(); $("streek").classList.remove("toon"); show("wereld"); springCamera(); hud(); sluitBord();
+  route=[]; van=null; botst=false; sporen=[]; camDoel=null; hulpspoor=null; tekenPijlen(); losLaten(); hier=streek[idx(...celIk())]; herbereken(); $("streek").classList.remove("toon"); show("wereld"); tekenLoper(); springCamera(); hud(); sluitBord();
   if(openPoorten()){ welkom=true; return }
-  if(!welkom){ welkom=true; toonStreek(hier); gezegd.add(hier); const k=aantal()?"verder":"intro"; const uitleg=KIDS.length>1&&!B.u; if(uitleg){ B.u=1; bewaar() }
+  if(!welkom){ welkom=true; toonStreek(hier); gezegd.add(hier); const k=aantal()?"verder":"intro"; const uitleg=KIDS.length>1&&B.u!==2; if(uitleg){ B.u=2; bewaar() }
     zeg(uitleg?[k,"beurten"]:k,null,z=>{ if(!$("bord").querySelector("button")) bord(svg(MON[groep[B.w]][1]),TEKST[z]) }); meld=false; if(KIDS.length>1) later(()=>{ if(!laagOpen()&&wisselT<0) loperBord() },3000) } else { kijkRond(); meldWissel() } }
 function herbereken(){ const s=stroom(...celIk()); bereik=new Set(); if(vliegt) STREEK.forEach((_,r)=>bereik.add(r)); else for(let i=0;i<W*H;i++) if(s.af[i]<1e9&&streek[i]>=0) bereik.add(streek[i]) }
 function hud(){ $("lampjes").innerHTML=svg(LAMP(1))+`<span>${aantal()} / ${HUISJES.length}</span>`; $("lampjes").setAttribute("aria-label",`${aantal()} van de ${HUISJES.length} lampjes branden`); $("wVlieg").hidden=!eindeGehaald(); $("wVlieg").closest(".hud").classList.toggle("vol",!$("wVlieg").hidden); $("wVlieg").textContent=vliegt?"Landen":"Vliegen" }
@@ -1842,7 +1831,7 @@ function kijkRond(){ const [x,y]=celIk(), h=vliegt?HUISJES.find(h=>Math.hypot(h.
 function nieuwVak(){ const [x,y]=celIk(), i=idx(x,y); if(!vliegt){ B.x=x; B.y=y; if(grond[i]===STEIGER) B.boot=x>49?1:0 }
   const v=!vliegt&&plekVan(x,y), nieuw=v&&!B.v[v.id], r=streek[i];
   if(r>=0&&r!==hier&&grond[i]!==VAAR){ hier=r; toonStreek(r); if(!vliegt) bewaar(); if(!gezegd.has(r)){ gezegd.add(r); if(!nieuw) zeg("r|"+r) } }
-  if(nieuw){ route=[]; toonVondst(v) } telStap() }
+  if(nieuw){ route=[]; toonVondst(v) } }
 function aangekomen(){ if(!vliegt) bewaar(); kijkRond() }
 function toonVondst(v){ losLaten(); const nieuw=!B.v[v.id]; B.v[v.id]=1; bewaar(); $("ontTitel").textContent=v.naam; $("ontSvg").innerHTML=VONDST_SVG[v.svg]; $("ontTekst").textContent=v.t; $("ontdek").hidden=false; $("ontDicht").focus(); if(nieuw) vonken(v.x+.5,v.y,40); play(nieuw?"tover":"plop"); const vertel=()=>{ if(!$("ontdek").hidden) zeg("v|"+v.id) }; later(()=>{ if(!$("ontdek").hidden){ if(v.zelf) vertel(); else zeg("n|"+v.id,()=>later(vertel,220)) } },500) }
 $("ontDicht").addEventListener("click",()=>{ $("ontdek").hidden=true; stil(); play("plop") });
