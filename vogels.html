@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vreemde Vogels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   /* Layout: een volière. Hemelsblauw met wolkjes; bovenin stelt een vreemde vogel in een tekstwolk zijn vreemde vraag,
@@ -225,7 +225,7 @@ const CLIPS = {"goed":"vogels/13c0b16064",
 "sud|klaar":"vogels/a1dfac5621",
 "sud|eind":"vogels/4e69d4446d"};
 /* stemfragmenten staan als losse mp3 in audio/; alvast ophalen zodat het spel ook offline praat */
-setTimeout(()=>{for(const v of new Set(Object.values(CLIPS)))fetch("audio/"+v+".mp3").catch(()=>{})},1500);
+setTimeout(()=>Spelers.haalGeluid(CLIPS),1500);
 
 (function(){
 "use strict";

@@ -88,6 +88,7 @@ h1 span{color:var(--tomato);-webkit-text-stroke:3px var(--ink);paint-order:strok
 <div id="lader" aria-label="Even geduld, het spel wordt geladen" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#FFF8E1;opacity:0;animation:laderIn .3s .4s forwards;transition:opacity .3s">
 <style>@keyframes laderIn{to{opacity:1}}@keyframes laderHup{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}@keyframes laderStip{0%,80%,100%{transform:scale(.5);opacity:.35}40%{transform:scale(1);opacity:1}}#lader .e{font-size:86px;animation:laderHup 1.1s ease-in-out infinite}#lader .s{display:flex;gap:14px}#lader .s i{width:18px;height:18px;border-radius:50%;animation:laderStip 1.2s infinite}#lader .s i:nth-child(2){animation-delay:.2s}#lader .s i:nth-child(3){animation-delay:.4s}</style>
 <div class="e">💛</div><div class="s"><i style="background:#F2542D"></i><i style="background:#FFC93C"></i><i style="background:#12A886"></i></div></div>
+<script src="spelers.js"></script>
 <script>
 /* lader: weg zodra de pagina klaar is */
 document.addEventListener("DOMContentLoaded",function(){var l=document.getElementById("lader");if(!l)return;l.style.animation="none";l.style.opacity="0";setTimeout(function(){l.remove()},350)});
@@ -198,8 +199,9 @@ const CLIPS={"n|1":"sommen/88798632ec",
 "f|goed2":"gevoel/892bf536ab",
 "f|eind":"gevoel/22971ebf51"};
 /* stemfragmenten staan als losse mp3 in audio/; alvast ophalen zodat het spel ook offline praat */
-setTimeout(()=>{for(const v of new Set(Object.values(CLIPS)))fetch("audio/"+v+".mp3").catch(()=>{})},1500);
-const speler=new Audio(); speler.preload="auto"; let zegId=0, laatste=[];
+setTimeout(()=>Spelers.haalGeluid(CLIPS),1500);
+try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+const speler=new Audio(); speler.preload="auto"; let zegId=0, laatste=[], wachtend=null; // wachtend: wie er wacht tot de stem klaar is
 // De zinnen als tekst. Zolang een zin nog niet is ingesproken, staat hij in beeld als ondertitel.
 const TEKST={"d|start":"Doe je mee? Kijk goed, en doe het na!",
 "e|blij":"Blij.",
@@ -268,19 +270,22 @@ const TEKST={"d|start":"Doe je mee? Kijk goed, en doe het na!",
 "f|goed2":"Niet bewegen, hoor!",
 "f|eind":"Pfoe, wat een feest! Nu worden we weer rustig."};
 function zeg(keys){ // geeft een belofte die klaar is als alles gezegd is (of als er iets anders begint)
-  keys=[].concat(keys); laatste=keys;
-  return new Promise(klaar=>{
-    const id=++zegId, rij=keys.filter(k=>CLIPS[k]||TEKST[k]); speler.onended=null; speler.pause();
-    const volg=()=>{ if(id!==zegId) return klaar(false); const k=rij.shift(); ondertitel("");
-      if(!k) return klaar(true);
-      if(!CLIPS[k]){ ondertitel(TEKST[k]); return setTimeout(volg,Math.max(1100,TEKST[k].length*60)) }
-      speler.src="audio/"+CLIPS[k]+".mp3"; speler.onended=volg; speler.play().catch(()=>klaar(true)) };
-    volg();
-  });
+  laatste=[].concat(keys); return new Promise(klaar=>spreek(laatste,klaar));
+}
+function spreek(keys,klaar){
+  stil(); wachtend=klaar;
+  const id=zegId, rij=keys.filter(k=>CLIPS[k]||TEKST[k]);
+  const af=()=>{ if(id!==zegId) return; wachtend=null; if(klaar) klaar(true) };
+  const volg=()=>{ if(id!==zegId) return; const k=rij.shift(); ondertitel("");
+    if(!k) return af();
+    if(!CLIPS[k]){ ondertitel(TEKST[k]); return setTimeout(volg,Math.max(1100,TEKST[k].length*60)) }
+    speler.src="audio/"+CLIPS[k]+".mp3"; speler.onended=volg; speler.play().catch(af) };
+  volg();
 }
 function ondertitel(t){ const o=document.getElementById("ondertitel"); if(o){ o.textContent=t; o.hidden=!t } }
-function stil(){ zegId++; speler.onended=null; speler.pause() }
-$("opnieuw").addEventListener("click",()=>{ if(laatste.length) zeg(laatste) });
+function stil(){ zegId++; speler.onended=null; speler.pause(); const k=wachtend; wachtend=null; if(k) k(false) }
+// nog een keer: het spel wacht dan tot ook de herhaling klaar is
+$("opnieuw").addEventListener("click",()=>{ if(!laatste.length) return; const k=wachtend; wachtend=null; spreek(laatste,k) });
 
 /* ================= GELUIDJES (Web Audio) ================= */
 let ac=null;
@@ -367,10 +372,10 @@ function rondje(stem){ const f={ogen:[[36,44,9],[64,44,9]],mond:[50,68,13]};
 function scherm(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)) }
 const scene=$("scene"), onder=$("onder");
 function knoppen(lijst,klasse){ // lijst: [{tekst, icoon, svg, klik, uit}]
-  onder.innerHTML=""; const d=document.createElement("div"); d.className="kies "+(klasse||"");
+  onder.innerHTML=""; const d=document.createElement("div"); d.className="kies "+(klasse||""); let gekozen=false; // twee keer tikken telt als één keer
   for(const k of lijst){ const b=document.createElement("button"); if(k.klasse) b.className=k.klasse;
     b.innerHTML=(k.svg||(k.icoon?`<span class="i">${k.icoon}</span>`:""))+`<span>${k.tekst}</span>`; b.disabled=!!k.uit;
-    b.addEventListener("click",()=>{ audio(); k.klik(b) }); d.appendChild(b) }
+    b.addEventListener("click",()=>{ if(gekozen) return; gekozen=true; audio(); k.klik(b) }); d.appendChild(b) }
   onder.appendChild(d); return d;
 }
 function niksOnder(){ onder.innerHTML="" }
@@ -469,7 +474,7 @@ const BEWEGING={
 };
 let rigLoop=0;
 function rigScene(naam){ scene.innerHTML=GRAS+`<g transform="translate(128 76) scale(1.45)"><g id="rig"></g></g>`; const R=RIG[naam]; let P=rust(R);
-  const zet=Q=>{ P=Q; $("rig").innerHTML=tekenRig(naam,P) }; zet(P);
+  const zet=Q=>{ P=Q; const g=$("rig"); if(g) g.innerHTML=tekenRig(naam,P) }; zet(P);
   // vloeiend naar een houding in ms milliseconden
   const naar=(Q,ms)=>new Promise(k=>{ const A=P, t0=performance.now(), id=++rigLoop;
     const stap=t=>{ if(id!==rigLoop) return k(); const f=Math.min(1,(t-t0)/ms); zet(tussen(A,Q,f)); f<1?requestAnimationFrame(stap):k() }; requestAnimationFrame(stap) });
@@ -493,7 +498,7 @@ async function beweging(k,b){
   const m=BEWEGING[k], f=rigScene(m.wie);
   await zeg("d|"+k); if(!nog(b)) return;
   if(m.tel){ for(let i=1;i<=m.tel;i++){ for(const [h,ms,geluid] of m.stappen){ if(!nog(b)) return;
-        await f.naar(h==="rust"?rust(f.R):HOUDING[h](f.R),ms); if(geluid){ GELUID[geluid](); if(geluid!=="stamp"||h==="stampNeer") {} } }
+        await f.naar(h==="rust"?rust(f.R):HOUDING[h](f.R),ms); if(!nog(b)) return; if(geluid){ GELUID[geluid](); if(geluid!=="stamp"||h==="stampNeer") {} } }
       zeg("n|"+i) } }
   else if(m.schud){ const t0=performance.now(); const R=f.R;
     while(performance.now()-t0<m.schud){ if(!nog(b)) return; const t=(performance.now()-t0)/1000;
@@ -592,9 +597,9 @@ async function raadSpel(){
   legKaart(null,false); await zeg("k|raad"); if(!nog(b)) return;
   const volgende=()=>{ if(!nog(b)) return; const id=trekKaart(); legKaart(null,false);
     knoppen([{tekst:"Kijk stiekem",icoon:"🤫",klasse:"verder",klik:async()=>{
-      await draaiKaart(); legKaart(id,true); // even laten zien, zonder stem
-      knoppen([{tekst:"Verstop de kaart",icoon:"🙈",klik:async()=>{ await draaiKaart(); legKaart(null,false);
-        knoppen([{tekst:"Laat zien",icoon:"👀",klasse:"verder",klik:async()=>{ await draaiKaart(); legKaart(id,true);
+      await draaiKaart(); if(!nog(b)) return; legKaart(id,true); // even laten zien, zonder stem
+      knoppen([{tekst:"Verstop de kaart",icoon:"🙈",klik:async()=>{ await draaiKaart(); if(!nog(b)) return; legKaart(null,false);
+        knoppen([{tekst:"Laat zien",icoon:"👀",klasse:"verder",klik:async()=>{ await draaiKaart(); if(!nog(b)) return; legKaart(id,true);
           await zeg("e|"+(KAART[id].e||id)); if(!nog(b)) return; await zeg("k|geraden"); if(!nog(b)) return;
           knoppen([{tekst:"Volgende kaart",icoon:"🃏",klasse:"verder",klik:volgende}],"een") }}],"een");
         onder.insertAdjacentHTML("afterbegin",`<div class="kaart" style="margin-bottom:10px"><b>SPEEL HET NA</b>Zonder iets te zeggen. Wat denken de anderen?</div>`);
@@ -666,8 +671,8 @@ async function stopdans(){
   await zeg("f|uitleg"); if(!nog(b)) return;
   const rij=schud(Object.keys(DANS)).slice(0,7);
   for(let ronde=0;ronde<rij.length;ronde++){ if(!nog(b)) return;
-    bevroren=false; dans=rij[ronde]; MUZIEK.aan(); MUZIEK.zacht(true); await zeg(ronde?["f|verder1","m|"+dans]:["m|"+dans]); MUZIEK.zacht(false); if(!nog(b)){ MUZIEK.uit(); return }
-    await wacht(5000+Math.random()*7000); if(!nog(b)){ MUZIEK.uit(); return }
+    bevroren=false; dans=rij[ronde]; MUZIEK.aan(); MUZIEK.zacht(true); await zeg(ronde?["f|verder1","m|"+dans]:["m|"+dans]); if(!nog(b)) return; MUZIEK.zacht(false); // naarMenu zet de muziek zelf uit
+    await wacht(5000+Math.random()*7000); if(!nog(b)) return;
     // bevries!
     MUZIEK.uit(); bevroren=true; P=R.map((r,i)=>({...HOUDING[pick(BEVRIES)](r),stem:pick(["verrast","giechel","brul","blij"])}));
     $("veld").classList.add("beef"); setTimeout(()=>$("veld").classList.remove("beef"),600);
@@ -683,7 +688,7 @@ async function stopdans(){
 }
 
 /* ================= MENU ================= */
-function naarMenu(){ beurt++; stil(); MUZIEK.uit(); scherm("menu") }
+function naarMenu(){ beurt++; rigLoop++; stil(); MUZIEK.uit(); scherm("menu") }
 $("ikAlsof").innerHTML=tekenRig("grom",{...KAART.boos.doe(RIG.grom,"grom",.15),stem:"boos"});
 $("ikFeest").innerHTML=tekenRig("loes",{...DANS.disco(RIG.loes,0,0),stem:"giechel"});
 $("ikRaad").innerHTML=tekenRig("pip",{...KAART.verlegen.doe(RIG.pip,"pip",0),stem:"verlegen"});

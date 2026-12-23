@@ -188,5 +188,5 @@ window.CLIPS_NL={"n|Rood":"nl/e23ca04fdf",
 "p|hoort":"nl/7fb1b36c17",
 "p|stop":"nl/2b845e4fd1"};
 /* stemfragmenten staan als losse mp3 in audio/; alvast ophalen zodat het spel ook offline praat */
-setTimeout(()=>{for(const v of new Set(Object.values(window.CLIPS_NL)))fetch("audio/"+v+".mp3").catch(()=>{})},1500);
+setTimeout(()=>Spelers.haalGeluid(window.CLIPS_NL),1500);
 
