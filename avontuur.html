@@ -212,6 +212,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,14vw,76px);li
 @media (max-height:500px) and (min-width:560px) and (max-width:760px){.toneel{flex-basis:43%}.toneel .small{font-size:12.5px;padding:6px 6px;border-width:3px}.toneel .top{gap:3px;padding:8px 5px 0}}
 @media (max-width:619px){.bord{left:3%;right:3%;bottom:auto;top:56px;gap:8px;padding:8px 10px;font-size:17px}.bord>svg{width:54px;height:54px}.bord button{font-size:17px;padding:8px 10px}}
 @media (max-width:480px){.hud{padding:8px 6px;gap:5px}.hud .groep{gap:5px}.hud .small{font-size:14px;padding:5px 9px}.lampjes{font-size:15px;padding:1px 9px 1px 3px}.lampjes svg{width:22px;height:22px}}
+@media (max-width:374px){.hud{padding:8px 4px;gap:3px}.hud .groep{gap:3px}.hud .small{font-size:13px;padding:5px 7px}.lampjes{font-size:14px;padding:1px 7px 1px 2px}}
+@media (max-width:345px){#wTerug{font-size:0!important}#wTerug svg{width:15px!important;height:18px!important;margin:0!important}.hud .small{font-size:12px;padding:5px 5px}}
 @media (max-width:380px){#huis.krap .wolk{font-size:15px;padding:6px 10px}#huis.krap .wolk b{font-size:16px}.small{font-size:14px;padding:6px 10px;white-space:nowrap}}
 @media (min-width:700px) and (min-height:700px){.opt>span:not(.e):not(.getal){font-size:23px}.opt{min-height:120px}.opt svg{width:94px;height:94px}.tip{font-size:21px}.vraagkaart.tekst{font-size:30px}.wolk{font-size:21px}.wolk b{font-size:22px}}
 @media (min-width:700px) and (min-height:700px) and (max-height:800px){.opt{min-height:104px}.opt svg{width:82px;height:82px}}
@@ -243,7 +245,7 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
 <main class="screen" id="wereld">
   <canvas id="veld" role="img" aria-label="De wereldkaart van Monsterland. Loop met de pijltjes."></canvas>
   <div class="hud">
-    <div class="groep"><button class="small" id="wTerug">Terug</button><button class="small" id="wKaart">Kaart</button></div>
+    <div class="groep"><button class="small" id="wTerug" style="white-space:nowrap"><svg viewBox="1 0 17 20" aria-hidden="true" style="display:inline-block;width:1.02em;height:1.2em;margin-right:.3em;vertical-align:-.24em"><path d="M15 3L4 10l11 7z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Terug</button><button class="small" id="wKaart">Kaart</button></div>
     <div class="groep"><span class="lampjes" id="lampjes"></span><button class="small" id="wVlieg" hidden>Vliegen</button><button class="small helpbtn" id="wHelp">Help mij!</button><button class="small mute kort" aria-pressed="false" aria-label="Geluid aan">🔊</button></div>
   </div>
   <div id="streek" aria-live="polite"></div>
@@ -254,7 +256,7 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
 <main class="screen" id="huis">
   <div class="toneel" id="toneel"><svg id="kamer" aria-hidden="true"></svg>
     <div class="top">
-      <button class="small" id="hTerug">Terug</button>
+      <button class="small" id="hTerug" style="white-space:nowrap"><svg viewBox="1 0 17 20" aria-hidden="true" style="display:inline-block;width:1.02em;height:1.2em;margin-right:.3em;vertical-align:-.24em"><path d="M15 3L4 10l11 7z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Terug</button>
       <button class="small helpbtn" id="hHelp">Help mij!</button>
       <button class="small mute" aria-pressed="false">Geluid aan</button>
     </div>
