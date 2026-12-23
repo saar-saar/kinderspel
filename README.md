@@ -49,7 +49,7 @@ Dubbelklik op `index.html`. Alles werkt dan zonder internet, alleen het letterty
 - Op een gratis GitHub-account moet de repository **openbaar** zijn voor GitHub Pages. Iedereen kan de site en de code dan zien, dus ook de ouderscode. Namen van spelers staan niet in de code: die worden alleen in de browser van het toestel bewaard.
 - De ouderscode is een drempel voor kinderen, geen echte beveiliging.
 - Spelers, speeltijd en kleurplaten worden alleen op het toestel zelf bewaard (in de browser). Op een ander toestel voeg je de spelers opnieuw toe.
-- De stem is Jan van ElevenLabs (model `eleven_v3`, Nederlands).
+- De stem is Jan van ElevenLabs ("Jan - Gentle Children's Storyteller", stem-id `dSPqR7aIUDP4AvcVHLlr`, model `eleven_v3`, Nederlands).
 
 ## Bronbestanden
 

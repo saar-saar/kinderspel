@@ -507,14 +507,12 @@ const CLIPS={"n|0":"sommen/23c56c5be4",
 "u|tot100":"sommen/8b7347a964",
 "u|delen":"sommen/87398ff828",
 "u|sprong":"sommen/00f9a6aa60",
-"h|add":"sommen/adf084c397",
-"h|sub":"sommen/898657b5df",
-"h|miss":"sommen/80ce6e021b",
+"h|add":"sommen/0da66bc442",
+"h|sub":"sommen/6515204352",
+"h|miss":"sommen/eabcf75d95",
 "h|rij":"sommen/46883bde86",
-"h|tafel":"sommen/bd6d6c8d66",
-"h|stappen":"sommen/505d6037c1",
-"h|sprong":"sommen/23be03312a",
-"h|delen":"sommen/ef8d818c3a",
+"h|stappen":"sommen/2ee3ee907b",
+"h|delen":"sommen/323ae088c5",
 "feest":"sommen/4f4849a233",
 "t|kies":"sommen/189e5c595f",
 "t|tafelvan":"sommen/224566c024",
@@ -543,7 +541,20 @@ const CLIPS={"n|0":"sommen/23c56c5be4",
 "d|8":"sommen/191dace51c",
 "d|9":"sommen/6ba6595614",
 "d|10":"sommen/9084804904",
-"d|drie":"sommen/e76006756e"};
+"d|drie":"sommen/e76006756e",
+"h|bij1":"sommen/23e2e4dd2d",
+"h|bij2":"sommen/37b110b8e4",
+"h|bij3":"sommen/3ecc1c1f35",
+"h|bij4":"sommen/0b4a487c87",
+"h|bij5":"sommen/8fe252acd0",
+"h|bij6":"sommen/2410e7eb08",
+"h|bij7":"sommen/550066372d",
+"h|bij8":"sommen/3570e51284",
+"h|bij9":"sommen/d29350925e",
+"h|bij10":"sommen/a6e1f5f97d",
+"h|af2":"sommen/fddaf05621",
+"h|af5":"sommen/83c8a45bc7",
+"h|af10":"sommen/6dbb4e4ede"};
 /* stemfragmenten staan als losse mp3 in audio/; alvast ophalen zodat het spel ook offline praat */
 setTimeout(()=>Spelers.haalGeluid(CLIPS),1500);
 
@@ -689,7 +700,8 @@ function showHelp(){
   }else if(t==="add"){h.append(group(a,a),sign("+"),group(b,b))}
   else if(t==="sub"){h.append(group(a,a-b,"gone"))}
   else{h.append(group(a,a),sign("+"),group(b,0,"empty"))}
-  h.hidden=false; play("plop"); react("jump"); zeg(["h|"+t]);
+  // de stem zegt hetzelfde als de tekst: "Tel steeds 5 erbij" of "Haal er steeds 5 af"
+  h.hidden=false; play("plop"); react("jump"); zeg([t==="tafel"||t==="sprong"?(b<0?"h|af"+-b:"h|bij"+b):"h|"+t]);
   const nm=KIDS[state.turn];
   if(t==="tafel"||t==="sprong"){ $("hint").textContent=b<0?`Haal er steeds ${-b} af, ${nm}!`:`Tel steeds ${b} erbij, ${nm}!`; return }
   if(t==="stappen"){ $("hint").textContent=`Volg de stapjes, ${nm}!`; return }
