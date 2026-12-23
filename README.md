@@ -51,6 +51,7 @@ Dubbelklik op `index.html`. Alles werkt dan zonder internet, alleen het letterty
 - De ouderscode is een drempel voor kinderen, geen echte beveiliging.
 - Spelers, speeltijd en kleurplaten worden alleen op het toestel zelf bewaard (in de browser). Op een ander toestel voeg je de spelers opnieuw toe.
 - De stem is Jan van ElevenLabs ("Jan - Gentle Children's Storyteller", stem-id `dSPqR7aIUDP4AvcVHLlr`, model `eleven_v3`, Nederlands).
+- De wezens in Monsterland zijn ook Jan, met een andere toonhoogte: monster 1,27, kabouter 1,33, eenhoorn 1,2, zeemeermin 1,24, heks 1,16, tovenaar 0,93, octopus 0,87 en draak 0,8. In de huisjes begroet de bewoner je met die stem en reageert die ook zo (`h|...` en `w|soort|...` in `avontuur.html`); de opdracht, het raadsel en de tips leest Jan met zijn gewone stem voor.
 
 ## Bronbestanden
 
