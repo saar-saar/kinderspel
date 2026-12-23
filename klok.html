@@ -121,6 +121,8 @@ h1 span{display:inline-block;color:var(--chee);-webkit-text-stroke:3px var(--ink
 .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 @media (max-height:640px){.opt{min-height:60px;padding:6px 4px}.zet button{min-height:60px}.board{min-height:46px}}
+@media (max-width:389px){.top{gap:6px}.top .small{padding:6px 9px;font-size:15px;white-space:nowrap}}
+@media (max-width:345px){.top .small{padding:6px 7px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -148,7 +150,7 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
 
 <main class="screen" id="game">
   <div class="top">
-    <button class="small" id="back">Terug</button>
+    <button class="small" id="back" style="white-space:nowrap"><svg viewBox="1 0 17 20" aria-hidden="true" style="display:inline-block;width:1.02em;height:1.2em;margin-right:.3em;vertical-align:-.24em"><path d="M15 3L4 10l11 7z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Terug</button>
     <button class="small helpbtn" id="helpBtn">Help mij!</button>
     <button class="small" id="mute" aria-pressed="false">Geluid aan</button>
   </div>

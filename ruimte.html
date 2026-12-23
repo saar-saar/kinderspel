@@ -207,6 +207,8 @@ h1 span{display:block;color:var(--groen);-webkit-text-stroke:3px var(--ink);pain
 .grond{width:100%;text-align:center;font-family:var(--display);font-weight:800;font-size:13px;color:#fff;border:3px solid var(--ink);border-radius:10px;padding:2px 0;background:#7a7a7a}
 .g-aarde{background:#4E9A3E}.g-maan{background:#9A9A9A}.g-mars{background:#C4512E}.g-mercurius{background:#8A847E}.g-venus{background:#C9A24A}
 .g-jupiter{background:#C98A4B}.g-saturnus{background:#C9AE6A}.g-uranus{background:#5FB8C0}.g-neptunus{background:#3557C9}
+@media (max-width:389px){.top{gap:6px}.top .small{padding:6px 9px;font-size:15px;white-space:nowrap}}
+@media (max-width:345px){.top .small{padding:6px 7px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -230,7 +232,7 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
 
 <main class="screen" id="game">
   <div class="top">
-    <button class="small" id="back">Terug</button>
+    <button class="small" id="back" style="white-space:nowrap"><svg viewBox="1 0 17 20" aria-hidden="true" style="display:inline-block;width:1.02em;height:1.2em;margin-right:.3em;vertical-align:-.24em"><path d="M15 3L4 10l11 7z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Terug</button>
     <button class="small helpbtn" id="helpBtn">Help mij!</button>
     <button class="small" id="mute" aria-pressed="false">Geluid aan</button>
   </div>
