@@ -1928,7 +1928,7 @@ const RAADSEL={
   doolhof(lv,nacht){ // nacht: je ziet alleen het stukje rond je monster
     const [bw,bh]=nacht?(lv>2?[9,10]:[7,7]):[[6,6],[6,6],[8,8],[10,11],[12,13]][Math.min(4,lv)], C=40, sleutel=lv>=3&&!nacht, w=[], gez=new Set(["0,0"]), st=[[0,0]], RI=[[0,-1],[1,0],[0,1],[-1,0]];
     for(let y=0;y<bh;y++) for(let x=0;x<bw;x++) w.push([1,1,1,1]); const c=(x,y)=>w[y*bw+x], in_=(x,y)=>x>=0&&y>=0&&x<bw&&y<bh;
-    while(st.length){ const [x,y]=st[st.length-1], v=[0,1,2,3].filter(r=>in_(x+RI[r][0],y+RI[r][1])&&!gez.has((x+RI[r][0])+","+(y+RI[r][1]))); if(!v.length){ st.pop(); continue } const r=pick(v), nx=x+RI[r][0], ny=y+RI[r][1]; c(x,y)[r]=0; c(nx,ny)[(r+2)%4]=0; gez.add(nx+","+ny); st.push([nx,ny]) }
+    while(st.length){ const [x,y]=st[st.length-1], v=[0,1,2,3].filter(r=>in_(x+RI[r][0],y+RI[r][1])&&!gez.has((x+RI[r][0])+","+(y+RI[r][1]))); if(!v.length){ st.pop(); continue } const r=pick(v), nx=x+RI[r][0], ny=y+RI[r][1]; c(x,y)[r]=0; c(nx,ny)[(r+2)%4]=0; gez.add(nx+","+ny); if(nx!==bw-1||ny!==bh-1) st.push([nx,ny]) } // het lampje ligt altijd in een doodlopend hoekje: zo staat het hek nooit in de weg naar de sleutel
     const weg=(a,b)=>{ const uit={[a.join()]:null}, q=[a]; while(q.length){ const p=q.shift(); if(p[0]===b[0]&&p[1]===b[1]) break; RI.forEach(([dx,dy],r)=>{ const n=[p[0]+dx,p[1]+dy]; if(!c(...p)[r]&&!(n.join() in uit)){ uit[n.join()]=p; q.push(n) } }) } const l=[]; for(let p=b;p;p=uit[p.join()]) l.unshift(p); return l };
     const eind=[bw-1,bh-1]; let sl=null; if(sleutel){ let ver=0; [[bw-1,0],[0,bh-1],[Math.floor(bw/2),0],[0,Math.floor(bh/2)]].forEach(p=>{ const d=weg([0,0],p).length+weg(p,eind).length; if(d>ver){ ver=d; sl=p } }) }
     let p=[0,0], heeft=!sleutel; const mon=groep[wieNu%groep.length]||0, m=6;
@@ -1947,7 +1947,7 @@ const RAADSEL={
     v.addEventListener("pointerdown",e=>{ vast_=true; try{ v.setPointerCapture(e.pointerId) }catch(x){} volg(e) }); v.addEventListener("pointermove",e=>{ if(vast_) volg(e) }); ["pointerup","pointercancel"].forEach(n=>v.addEventListener(n,()=>vast_=false));
     R.toets=k=>{ const r={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[k]; if(r===undefined||R.klaar) return; const n=kan(p,r); if(n) stap(n) };
     R.hulp=()=>{ const l=weg(p,heeft?eind:sl); v.querySelector(".wijzer").setAttribute("points",l.slice(0,Math.max(6,Math.ceil(l.length/2))).map(mid).join(" ")); praat("help"); if(zw){ zw.style.opacity=.25; const dit=R; later(()=>{ if(R===dit) zw.style.opacity=1 },3500) } };
-    R.test={stap:()=>{ const l=weg(p,heeft?eind:sl); return stap(l[1]) }}; return nacht?"u|donker":sleutel?"u|doolhof2":"u|doolhof" },
+    R.test={stap:()=>{ const l=weg(p,heeft?eind:sl), n=kan(p,RI.findIndex(([x,y])=>p[0]+x===l[1][0]&&p[1]+y===l[1][1])); return !!n&&stap(n) }}; return nacht?"u|donker":sleutel?"u|doolhof2":"u|doolhof" },
 
   /* --- wie is het zwaarst? --- */
   weeg(lv){
