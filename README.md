@@ -23,7 +23,7 @@ In Sommen, Lezen, Klok kijken, Vreemde Vogels, Koken, Natuur, Ruimte en Monsterl
 
 Gedeeld door alle pagina's:
 
-- `spelers.js`: wie er speelt. Op het startscherm voeg je spelers toe met **＋** (naam en dier), tik je aan wie er meedoet (1 tot 4 tegelijk) en haal je ze weg via **Aanpassen**. De namen staan alleen op het toestel zelf, niet in de code.
+- `spelers.js`: wie er speelt. Op zolder van het huis (het startscherm) staat wie er nu speelt. Tik erop en vink aan wie er meedoet (1 tot 4 tegelijk). In datzelfde venster voeg je spelers toe met **＋** (naam en dier) en haal je ze weg via **Speler weghalen**. De namen staan alleen op het toestel zelf, niet in de code.
 
 - `audio/`: alle ingesproken zinnen als losse mp3, per spel een map. Elk spel heeft bovenin een lijst `CLIPS` die een sleutel (bijvoorbeeld `w|plus`) koppelt aan een bestand.
 - `clips-nl.js`: die lijst voor het startscherm, het kleurenspel en de kleurplaat

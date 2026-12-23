@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
-  /* Startpagina: een huis. Dak met "Wie speelt er?", op zolder een raam per speler (licht aan = doet mee),
-     daaronder een raam per spel in de kleur van dat spel, en een voordeur. Het huisje op "Naar start" is ditzelfde huis.
+  /* Startpagina: een huis. Dak met "Wie speelt er?", op zolder alleen wie er nu speelt (kiezen gaat in een eigen venster),
+     daaronder een raam per spel, en een voordeur. Alle ramen zijn hetzelfde, zodat alleen de plaatjes opvallen. Het huisje op "Naar start" is ditzelfde huis.
      Kleuren: een menu met kaarten en daarna een spelscherm met Terug, net als de andere spellen. De achtergrond blijft
      bijna wit, zodat de kleuren zelf goed te vergelijken zijn. */
   :root{
@@ -55,7 +55,7 @@
 
   /* ---------- Kleuren: spelscherm ---------- */
   .top{display:flex;justify-content:space-between;gap:10px;flex:none}
-  section{display:none;flex:1;min-height:0;overflow-y:auto;padding:4px 4px 20px}
+  section{display:none;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;padding:4px 4px 20px}
   section.open{display:block}
   .beurt{display:none;flex:none;gap:6px 8px;justify-content:center;flex-wrap:wrap}
   .beurt.open{display:flex}
@@ -184,7 +184,7 @@
   .home{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;overflow-x:hidden;overflow-y:auto;text-align:center;
     background:radial-gradient(60px 22px at 9% 15%,#fff 98%,transparent),radial-gradient(38px 24px at 13% 13.4%,#fff 98%,transparent),radial-gradient(56px 20px at 93% 24%,#fff 98%,transparent),radial-gradient(34px 22px at 89% 22.6%,#fff 98%,transparent),var(--lucht)}
   .home.open{display:flex}
-  .huis{--dak:clamp(92px,min(27vw,16vh),168px);--rij:clamp(78px,12.2vh,150px);width:min(100% - 10px,640px);margin-top:auto;padding-top:14px;flex:none;position:relative}
+  .huis{--dak:clamp(92px,min(27vw,16vh),168px);--rij:clamp(58px,8.8vh,112px);width:min(100% - 10px,640px);margin-top:auto;padding-top:14px;flex:none;position:relative}
   .dak{position:relative;height:var(--dak)}
   .pijp{position:absolute;left:19%;top:4%;width:38px;height:70%;background:#E98A5B;border:4px solid var(--ink)}
   .pijp:before{content:"";position:absolute;left:-9px;right:-9px;top:-6px;height:14px;background:#E98A5B;border:4px solid var(--ink);border-radius:5px}
@@ -192,54 +192,36 @@
   .pijp i:nth-child(2){animation-delay:1.7s}.pijp i:nth-child(3){animation-delay:3.4s}
   @keyframes rook{0%{transform:translate(0,8px) scale(.5);opacity:0}20%{opacity:.95}100%{transform:translate(-26px,-46px) scale(1.7);opacity:0}}
   .pannen{position:absolute;inset:4px 8px 0;clip-path:polygon(50% 0,100% 100%,0 100%);background:
-    radial-gradient(circle at 50% 0,var(--tomato) 0 13px,#C93A18 13.5px 15.5px,transparent 16px) 0 0/30px 26px,
-    radial-gradient(circle at 50% 0,var(--tomato) 0 13px,#C93A18 13.5px 15.5px,transparent 16px) 15px 13px/30px 26px,var(--tomato)}
+    radial-gradient(circle at 50% 0,var(--tomato) 0 13px,#E2461F 13.5px 15.5px,transparent 16px) 0 0/30px 26px,
+    radial-gradient(circle at 50% 0,var(--tomato) 0 13px,#E2461F 13.5px 15.5px,transparent 16px) 15px 13px/30px 26px,var(--tomato)}
   .rand{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .rand path{vector-effect:non-scaling-stroke;stroke:var(--ink);stroke-width:17px}
   .rand path+path{stroke:var(--paper);stroke-width:9px}
   .dak h2{position:absolute;left:0;right:0;bottom:9px}
   .home h2{font-family:var(--display);font-weight:800;line-height:1}
   .dak h2{font-size:clamp(22px,6vw,36px);color:var(--paper);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
-  .gevel{position:relative;margin:0 14px;border:4px solid var(--ink);border-top:0;padding:14px 10px 12px;background:
-    linear-gradient(#EFC678,#EFC678) 12px 26px/26px 5px,linear-gradient(#EFC678,#EFC678) 30px 35px/20px 5px,linear-gradient(#EFC678,#EFC678) calc(100% - 26px) 62px/26px 5px,linear-gradient(#EFC678,#EFC678) calc(100% - 12px) 71px/20px 5px;background-repeat:no-repeat;background-color:var(--muur)}
-  /* zolder: een raam per speler */
-  .wie{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}
-  .wie button{flex:0 0 auto;width:min(94px,calc((100% - 24px)/4));border-radius:44px 44px 12px 12px;padding:0;font-size:clamp(28px,8.4vw,42px);line-height:1.1;display:flex;flex-direction:column;align-items:stretch;position:relative;background:#8E84BD;box-shadow:0 4px 0 var(--ink)}
-  .wie button .dier{padding:9px 0 3px;opacity:.55}
-  .wie button b{font-family:var(--display);font-size:clamp(13px,3.6vw,17px);line-height:1.35;font-weight:800;background:var(--paper);border-top:3px solid var(--ink);border-radius:0 0 8px 8px;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .wie button.on{background:radial-gradient(circle at 50% 55%,#FFF6C4 0 28%,var(--zon) 75%)}
-  .wie button.on .dier,.wie button.nieuw .dier,.wie.bewerk .dier{opacity:1}
-  .wie button.nieuw{background:#fff;border-style:dashed}
-  .wie button.nieuw b{border-top-style:dashed}
-  .kruis{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:#D7141A;border:3px solid var(--ink);color:#fff;font-size:13px;line-height:22px;font-weight:700}
-  .wiehint{margin:7px 0 6px;font-size:15px;line-height:1.3;min-height:20px}
-  .linkje{border:0;border-radius:6px;background:none;box-shadow:none;text-decoration:underline;font-size:15px}
-  .linkje:active{transform:none;box-shadow:none}
+  .gevel{position:relative;margin:0 14px;border:4px solid var(--ink);border-top:0;padding:14px 8px 14px;background:var(--muur)}
+  /* zolder: wie er nu speelt. De hele zolder is een knop naar het venster waar je kiest */
+  .wie{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;border:0;border-radius:18px;background:none;box-shadow:none}
+  .wie:active{transform:none;box-shadow:none}
+  .ramen{display:flex;justify-content:center;gap:8px;width:100%}
+  .raam{width:min(96px,calc((100% - 24px)/4));font-size:clamp(30px,9vw,46px);line-height:1.15;border:4px solid var(--ink);border-radius:48px 48px 14px 14px;background:#FFF6C4;padding:8px 2px 4px;overflow:hidden}
+  .raam b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(13px,3.7vw,18px);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .raam.niemand{background:#fff;border-style:dashed}
+  .wissel{font-family:var(--display);font-weight:800;font-size:15px;line-height:1.3;border:3px solid var(--ink);border-radius:999px;background:var(--paper);padding:3px 14px 2px;box-shadow:0 3px 0 var(--ink)}
+  .wie:active .wissel{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
   /* de lijst tussen zolder en spellen loopt over de hele gevel */
-  .lijst{margin:0 -18px;background:var(--paper);border:4px solid var(--ink);border-radius:8px;padding:5px 6px 3px;font-size:clamp(20px,5.6vw,30px)}
-  /* een raam per spel */
-  .tegels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vh,14px) 9px;margin-top:12px}
-  .keuze{min-width:0;min-height:var(--rij);display:flex;flex-direction:column;align-items:stretch;border-radius:14px;box-shadow:0 5px 0 var(--ink);overflow:hidden;background:var(--k)}
-  .keuze span{flex:1;display:flex;align-items:center;justify-content:center;font-size:clamp(29px,min(10vw,4.7vh),60px);line-height:1;padding-top:3px;background:
-    radial-gradient(ellipse 27% 74% at 0 0,var(--g) 0 91%,var(--ink) 92% 99%,transparent),radial-gradient(ellipse 27% 74% at 100% 0,var(--h,var(--g)) 0 91%,var(--ink) 92% 99%,transparent)}
-  .keuze b{font-family:var(--display);font-weight:800;font-size:clamp(13px,3.75vw,19px);line-height:1;min-height:2.15em;display:flex;align-items:center;justify-content:center;background:var(--paper);border-top:4px solid var(--ink);padding:1px 2px 0}
-  #hKleuren{--k:#fff;--g:#F2542D;--h:#2F7BEA}
-  #hSommen{--k:#FFD23F;--g:#F2542D}
-  #hLezen{--k:#BFEBDD;--g:#12A886}
-  #hKlok{--k:#F7E3B5;--g:#E8891C}
-  #hKoken{--k:#FFE3EC;--g:#E24C9F}
-  #hVogels{--k:#CFE9FF;--g:#2F7BEA}
-  #hNatuur{--k:#DDEFC9;--g:#4E9A3E}
-  #hRuimte{--k:#E4E0F7;--g:#6A4BD6}
-  #hGevoel{--k:#CDEBFF;--g:#E8505B}
-  #hAvontuur{--k:#CDEBB0;--g:#0E8FA3;grid-column:span 2}
-  #hAvontuur span{gap:.12em;background:
-    radial-gradient(ellipse 14% 74% at 0 0,var(--g) 0 91%,var(--ink) 92% 99%,transparent),radial-gradient(ellipse 14% 74% at 100% 0,var(--g) 0 91%,var(--ink) 92% 99%,transparent)}
-  /* nog niemand gekozen: het licht is uit */
-  .tegels.leeg .keuze{background:#A9A0CE}
-  #home .leeg .keuze span{background:none;opacity:.5}
+  .lijst{margin:14px -16px 0;background:var(--paper);border:4px solid var(--ink);border-radius:8px;padding:5px 6px 3px;font-size:clamp(20px,5.6vw,30px)}
+  /* een raam per spel, met de naam eronder op de muur */
+  .tegels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vh,16px) 8px;margin-top:14px}
+  .keuze{min-width:0;border:0;border-radius:18px;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+  .keuze span{height:var(--rij);display:flex;align-items:center;justify-content:center;font-size:clamp(36px,min(11vw,5.6vh),68px);line-height:1;border:4px solid var(--ink);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+  .keuze:active,.keuze:active span{transform:none;box-shadow:none}
+  .keuze:active span{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .keuze b{font-family:var(--display);font-weight:800;font-size:clamp(13px,3.55vw,20px);line-height:1.1}
+  .tegels.leeg .keuze{opacity:.45}
   /* de voordeur: klop maar aan */
-  .deur{position:relative;min-width:0;margin-bottom:-12px;border-radius:60px 60px 0 0;border-bottom:0;box-shadow:none;background:#4A3780;perspective:500px;overflow:hidden}
+  .deur{position:relative;min-width:0;min-height:calc(var(--rij) + 24px);margin-bottom:-14px;border-radius:60px 60px 0 0;border-bottom:0;box-shadow:none;background:#4A3780;perspective:500px;overflow:hidden}
   .deur:active{transform:none;box-shadow:none}
   .deur svg{position:absolute;left:8%;right:8%;bottom:-4px;width:84%;height:80%;transform:translateY(70%);transition:transform .35s .1s}
   .deur .blad{position:absolute;inset:0;border-radius:52px 52px 0 0;background:var(--mint);transform-origin:0 50%;transition:transform .45s}
@@ -247,29 +229,50 @@
   .deur .blad:after{content:"";position:absolute;right:9px;top:66%;width:9px;height:9px;border-radius:50%;border:3px solid var(--ink);background:var(--zon);box-sizing:content-box;margin-top:-6px}
   .deur.open .blad{transform:rotateY(-78deg)}
   .deur.open svg{transform:none}
+  /* een struik op de lege plek naast de deur */
+  .struik{align-self:end;width:100%;height:calc(var(--rij)*.95);margin-bottom:-14px;overflow:visible}
   /* de grond */
   .grond{align-self:stretch;flex:none;height:max(44px,calc(30px + env(safe-area-inset-bottom)));background:var(--gras);position:relative;z-index:1;display:flex;justify-content:center;font-size:22px;line-height:1.4}
   .grond div{width:min(100% - 10px,640px);display:flex;justify-content:space-between;padding:0 16px;position:relative}
-  .grond div:before{content:"";position:absolute;right:calc(24px + (100% - 76px)/6);transform:translateX(50%);top:0;bottom:0;width:min(27%,150px);background:#EBC98F;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
+  .grond div:before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:min(27%,150px);background:#EBC98F;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
   #hOuders{position:absolute;top:10px;right:10px;z-index:2;font-size:20px;line-height:1.2;padding:5px 9px;display:flex;flex-direction:column;align-items:center}
   #hOuders span{font-size:12px;line-height:1.1}
   #hOuders span:empty{display:none}
   @media (min-width:760px) and (max-height:900px){
-    .huis{--dak:clamp(84px,15vh,130px);--rij:clamp(84px,15vh,150px);width:min(100% - 10px,780px)}
+    .huis{--dak:clamp(84px,15vh,130px);--rij:clamp(62px,11vh,112px);width:min(100% - 10px,780px)}
     .grond div{width:min(100% - 10px,780px)}
     .tegels{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .grond div:before{right:calc(24px + (100% - 76px)/8);width:20%}
+    .deur{grid-column:span 2;width:min(100%,190px);justify-self:center;order:1}
+    #hAvontuur{order:2}
+    .struik{display:none}
   }
-  @media (max-height:500px){.huis{--rij:96px}.keuze b{font-size:15px}.keuze span{font-size:34px}}
-  @media (max-width:345px){.gevel{margin:0 9px;padding:12px 7px 12px}.lijst{margin:0 -13px}.tegels{gap:12px 7px}.keuze b{font-size:12.5px}.card .nm.lang{font-size:12px}}
+  @media (max-height:740px){.wie{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 14px}.ramen{width:auto;flex:none;max-width:100%}.raam{width:min(84px,19vw)}}
+  @media (max-height:500px){.huis{--rij:66px}.keuze b{font-size:15px}}
+  @media (max-width:345px){.gevel{margin:0 9px;padding:12px 8px 12px}.lijst{margin:12px -14px 0}.tegels{gap:8px 6px}.keuze b{font-size:13px}.card .nm.lang{font-size:12px}}
 
   /* ---------- venstertjes (speler toevoegen of weghalen) ---------- */
   .dlg{position:fixed;inset:0;z-index:40;background:rgba(43,27,90,.6);display:flex;align-items:center;justify-content:center;padding:18px}
-  .dlgkaart{background:var(--paper);border:4px solid var(--ink);border-radius:26px;padding:18px;width:min(100%,380px);text-align:center;box-shadow:0 8px 0 var(--ink)}
+  .dlgkaart{max-height:100%;overflow-y:auto;background:var(--paper);border:4px solid var(--ink);border-radius:26px;padding:18px;width:min(100%,380px);text-align:center;box-shadow:0 8px 0 var(--ink)}
   .dlgkaart h3{font-family:var(--display);font-weight:800;margin:0 0 12px;font-size:28px;line-height:1.05}
   .dlginhoud{display:flex;flex-direction:column;gap:14px}
   .dlginhoud input{font-family:var(--display);font-weight:800;font-size:24px;padding:8px 14px;border-radius:16px;border:4px solid var(--ink);text-align:center;width:100%;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
   .dlginhoud input:focus{outline:4px solid var(--zon)}
+  .linkje{border:0;border-radius:6px;background:none;box-shadow:none;text-decoration:underline;font-size:15px}
+  .linkje:active{transform:none;box-shadow:none}
+  /* wie doet er mee? */
+  .kies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:4px 2px 6px}
+  .speler{position:relative;min-width:0;padding:12px 4px 6px;font-size:44px;line-height:1.1;background:#fff}
+  .speler b{display:block;font-family:var(--display);font-weight:800;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vink{position:absolute;top:-8px;right:-7px;width:34px;height:34px;border-radius:50%;border:4px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center}
+  .vink svg{width:18px;height:18px;opacity:0}
+  .speler.on{background:#D9F5C4}
+  .speler.on .vink{background:#3FB23A}.speler.on .vink svg{opacity:1}
+  .speler.weg .vink{background:#D7141A}.speler.weg .vink svg{opacity:1}
+  .speler.nieuw{border-style:dashed;background:none;box-shadow:none}
+  .kieszin{font-size:18px;line-height:1.3;margin:-6px 0 0}
+  .kieswie{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.2;min-height:1.2em}
+  .spelen{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.3;padding:7px 20px;background:#7ED957}
+  .spelen.uit{background:#E4DFF2;opacity:.6}
   .dieren{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px}
   .dieren button{border-width:3px;border-radius:14px;font-size:clamp(20px,6.6vw,26px);padding:4px 0;line-height:1.2;background:#fff;box-shadow:0 3px 0 var(--ink)}
   .dieren button.on{background:var(--zon)}
@@ -341,8 +344,7 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
       <h2>Wie speelt er?</h2>
     </div>
     <div class="gevel">
-      <div class="wie" id="wie"></div>
-      <p class="wiehint"><span id="wieHint"></span> <button class="linkje" id="wieAan" type="button">✏️ Aanpassen</button></p>
+      <button class="wie" id="wie" type="button"></button>
       <h2 class="lijst">Wat gaan we spelen?</h2>
       <div class="tegels">
         <button class="keuze" id="hKleuren"><span>🎨</span><b>Kleuren</b></button>
@@ -354,12 +356,13 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
         <button class="keuze" id="hNatuur"><span>🦔</span><b>Natuur</b></button>
         <button class="keuze" id="hRuimte"><span>🚀</span><b>Ruimte</b></button>
         <button class="keuze" id="hGevoel"><span>💛</span><b>Gevoel</b></button>
-        <button class="keuze" id="hAvontuur"><span>🦄🗺️🐉</span><b>Monsterland</b></button>
+        <button class="keuze" id="hAvontuur"><span>🐉</span><b>Monsterland</b></button>
         <button class="deur" id="deur" type="button" aria-label="De voordeur: klop maar aan"><svg aria-hidden="true"><use href="#m-add10"/></svg><span class="blad"></span></button>
+        <svg class="struik" viewBox="0 0 100 70" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M8 70C-2 48 14 36 26 40 28 18 56 12 64 32 82 26 98 44 92 70z" fill="#5FB548" stroke="#2B1B5A" stroke-width="4.5" stroke-linejoin="round"/></svg>
       </div>
     </div>
   </div>
-  <div class="grond" aria-hidden="true"><div><span>🌷🌼</span><span></span></div></div>
+  <div class="grond" aria-hidden="true"><div></div></div>
   <button class="small" id="hOuders" aria-label="Voor ouders: speeltijd instellen" onclick="window.Ouders&&window.Ouders.open()">⏱️<span data-ouders-rest></span></button>
   <div class="dlg" id="dlg" hidden><div class="dlgkaart" role="dialog" aria-modal="true" aria-labelledby="dlgTitel"><h3 id="dlgTitel"></h3><div class="dlginhoud" id="dlgInhoud"></div></div></div>
 </div>
@@ -1008,61 +1011,75 @@ function toonBeurt(){
   b.innerHTML=sp.map((x,i)=>`<span class="${i===beurt?"on":""}">${x.dier} ${x.naam}</span>`).join("");
 }
 function wissel(){ const n=Spelers.actief().length; if(n<2) return; beurt=(beurt+1)%n; toonBeurt(); }
+// op zolder staat alleen wie er nu speelt; tik erop en je kiest wie er meedoet
 function tekenWie(){
-  const w=$("wie"), alle=Spelers.alle(); w.innerHTML=""; w.classList.toggle("bewerk",bewerk);
-  alle.forEach(x=>{
-    const b=document.createElement("button"); b.type="button";
-    const aan=Spelers.isActief(x.id);
-    b.className=aan&&!bewerk?"on":"";
-    b.setAttribute("aria-pressed",String(aan));
-    b.innerHTML=`<span class="dier">${x.dier}</span><b>${x.naam}</b>`+(bewerk?`<span class="kruis" aria-hidden="true">✕</span>`:"");
-    if(bewerk) b.setAttribute("aria-label",x.naam+" verwijderen");
-    b.onclick=()=>{
-      if(bewerk){ vraagVerwijder(x); return; }
-      if(!Spelers.wissel(x.id)){ wiebel(b); $("wieHint").textContent=`Er kunnen ${Spelers.MAX} spelers tegelijk meedoen.`; return; }
-      tekenWie();
-    };
-    w.appendChild(b);
-  });
-  if(!bewerk){
-    const n=document.createElement("button"); n.type="button"; n.className="nieuw"; n.innerHTML=`<span class="dier">＋</span><b>Nieuw</b>`;
-    n.setAttribute("aria-label","Nieuwe speler toevoegen"); n.onclick=nieuweSpeler; w.appendChild(n);
-  }
-  $("wieAan").style.display=alle.length?"":"none";
-  $("wieAan").textContent=bewerk?"✔ Klaar":"✏️ Aanpassen";
-  $("wieHint").textContent=bewerk?"Tik op een naam om hem weg te halen.":!alle.length?"Tik op ＋ en vul je naam in.":!Spelers.heeftActief()?"Tik op je naam.":"";
-  document.querySelector(".tegels").classList.toggle("leeg",!Spelers.heeftActief());
+  const er=Spelers.heeftActief(), sp=er?Spelers.actief():[];
+  $("wie").innerHTML=`<span class="ramen">${er?sp.map(x=>`<span class="raam">${x.dier}<b>${x.naam}</b></span>`).join(""):`<span class="raam niemand">?<b>&nbsp;</b></span>`}</span><span class="wissel">${er?"Andere spelers":"Kies wie er speelt"}</span>`;
+  $("wie").setAttribute("aria-label",er?`${Spelers.namen()} ${sp.length>1?"spelen":"speelt"}. Andere spelers kiezen`:"Kies wie er speelt");
+  document.querySelector(".tegels").classList.toggle("leeg",!er);
   beurt=Math.floor(Math.random()*Spelers.actief().length); toonBeurt();
 }
+$("wie").onclick=()=>kiesSpelers();
+let kiesNa=null;   // het spel dat iemand al aantikte; dat begint zodra er is gekozen
+function kiesSpelers(na){
+  if(na!==undefined) kiesNa=na; else if($("dlg").hidden) kiesNa=null;
+  if(!Spelers.alle().length){ bewerk=false; nieuweSpeler(); return; }
+  dialoog("Wie doet er mee?",`<p class="kieszin" id="kiesZin"></p><div class="kies" id="kies"></div><p class="kieswie" id="kiesWie" aria-live="polite"></p>
+    <button class="spelen" type="button" id="kiesJa">Klaar</button><button class="linkje" type="button" id="wieAan"></button>`);
+  $("wieAan").onclick=()=>{ bewerk=!bewerk; tekenKies(); };
+  $("kiesJa").onclick=()=>{ if(bewerk){ bewerk=false; tekenKies(); return; } if(!Spelers.heeftActief()){ wiebel($("kies")); return; } const f=kiesNa; sluitDialoog(); if(f) f(); };
+  tekenKies();
+}
+const VINK=d=>`<span class="vink" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="${d}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+function tekenKies(){
+  const k=$("kies"); k.innerHTML="";
+  Spelers.alle().forEach(x=>{
+    const b=document.createElement("button"), aan=Spelers.isActief(x.id); b.type="button";
+    b.className="speler"+(bewerk?" weg":aan?" on":"");
+    b.innerHTML=VINK(bewerk?"M4 4l12 12M16 4L4 16":"M3 10.5l5 5L17 5")+x.dier+`<b>${x.naam}</b>`;
+    if(bewerk) b.setAttribute("aria-label",x.naam+" weghalen"); else b.setAttribute("aria-pressed",String(aan));
+    b.onclick=()=>{
+      if(bewerk){ vraagVerwijder(x); return; }
+      if(!Spelers.wissel(x.id)){ wiebel(b); $("kiesWie").textContent=`Er kunnen ${Spelers.MAX} spelers tegelijk meedoen.`; return; }
+      tekenKies();
+    };
+    k.appendChild(b);
+  });
+  if(!bewerk){
+    const n=document.createElement("button"); n.type="button"; n.className="speler nieuw"; n.innerHTML=`＋<b>Nieuw</b>`;
+    n.setAttribute("aria-label","Nieuwe speler toevoegen"); n.onclick=nieuweSpeler; k.appendChild(n);
+  }
+  const er=Spelers.heeftActief(), aantal=er?Spelers.actief().length:0;
+  $("dlgTitel").textContent=bewerk?"Speler weghalen":"Wie doet er mee?";
+  $("kiesZin").textContent=bewerk?"Tik op wie je wilt weghalen.":"Tik op iedereen die meedoet.";
+  $("kiesWie").textContent=bewerk?"":aantal>1?`${Spelers.namen()} spelen om de beurt.`:aantal?`${Spelers.namen()} speelt alleen.`:"Er doet nog niemand mee.";
+  $("kiesJa").classList.toggle("uit",!er&&!bewerk);
+  $("wieAan").textContent=bewerk?"":"Speler weghalen"; $("wieAan").hidden=bewerk;
+}
 function dialoog(titel,html){ $("dlgTitel").textContent=titel; $("dlgInhoud").innerHTML=html; $("dlg").hidden=false; }
-function sluitDialoog(){ $("dlg").hidden=true; }
+function sluitDialoog(){ $("dlg").hidden=true; bewerk=false; kiesNa=null; tekenWie(); }
 function nieuweSpeler(){
   let dier=Spelers.DIEREN[Spelers.alle().length%Spelers.DIEREN.length];
   dialoog("Wie ben jij?",`<input id="nNaam" maxlength="14" placeholder="Naam" autocomplete="off" autocapitalize="words" aria-label="Naam">
     <div class="dieren" id="nDieren">${Spelers.DIEREN.map(d=>`<button type="button" data-d="${d}" class="${d===dier?"on":""}" aria-label="dier ${d}">${d}</button>`).join("")}</div>
     <div class="dlgrij"><button class="small" type="button" id="nNee">Annuleer</button><button class="small donker" type="button" id="nJa">Toevoegen</button></div>`);
   $("nDieren").querySelectorAll("button").forEach(b=>b.onclick=()=>{ dier=b.dataset.d; $("nDieren").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); });
-  const ok=()=>{ const x=Spelers.voegToe($("nNaam").value,dier); if(!x){ wiebel($("nNaam")); $("nNaam").focus(); return; } sluitDialoog(); tekenWie(); };
-  $("nJa").onclick=ok; $("nNee").onclick=sluitDialoog;
+  const ok=()=>{ const x=Spelers.voegToe($("nNaam").value,dier); if(!x){ wiebel($("nNaam")); $("nNaam").focus(); return; } kiesSpelers(); };
+  $("nJa").onclick=ok; $("nNee").onclick=()=>{ if(Spelers.alle().length) kiesSpelers(); else sluitDialoog(); };
   $("nNaam").addEventListener("keydown",e=>{ if(e.key==="Enter") ok(); });
   setTimeout(()=>{ try{ $("nNaam").focus(); }catch(e){} },60);
 }
 function vraagVerwijder(x){
   dialoog(`${x.naam} weghalen?`,`<div style="font-size:64px;line-height:1">${x.dier}</div>
     <div class="dlgrij"><button class="small" type="button" id="vNee">Nee</button><button class="small donker" type="button" id="vJa" style="background:#D7141A">Ja, weghalen</button></div>`);
-  $("vJa").onclick=()=>{ Spelers.verwijder(x.id); if(window.Voortgang) Voortgang.vergeet(x.id); sluitDialoog(); if(!Spelers.alle().length) bewerk=false; tekenWie(); };
-  $("vNee").onclick=sluitDialoog;
+  $("vJa").onclick=()=>{ Spelers.verwijder(x.id); if(window.Voortgang) Voortgang.vergeet(x.id); if(Spelers.alle().length) kiesSpelers(); else sluitDialoog(); };
+  $("vNee").onclick=()=>kiesSpelers();
 }
-$("wieAan").onclick=()=>{ bewerk=!bewerk; tekenWie(); };
 $("dlg").onclick=e=>{ if(e.target.id==="dlg") sluitDialoog(); };
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("dlg").hidden) sluitDialoog(); });
 // een spel begint pas als er iemand meedoet
-function magSpelen(){
-  if(Spelers.heeftActief()) return true;
-  if(!Spelers.alle().length) nieuweSpeler(); else { bewerk=false; tekenWie(); $("wieHint").textContent="Tik eerst op je naam."; wiebel($("wie")); }
-  return false;
-}
-function ga(url){ if(magSpelen()){ toonLader(); location.href=url } }
+function magSpelen(na){ if(Spelers.heeftActief()) return true; kiesSpelers(na); return false; }
+function ga(url){ if(magSpelen(()=>ga(url))){ toonLader(); location.href=url } }
 /* laat zien dat er iets gebeurt terwijl een groot spel laadt */
 function toonLader(){
   if(document.getElementById("lader")) return;
@@ -1074,7 +1091,7 @@ function toonLader(){
 window.addEventListener("pageshow",()=>{ const l=document.getElementById("lader"); if(l) l.remove() });
 
 // ---------- Startscherm ----------
-$("hKleuren").onclick=()=>{ if(!magSpelen()) return; $("home").classList.remove("open"); naarMenu(); };
+$("hKleuren").onclick=()=>{ if(!magSpelen(()=>$("hKleuren").click())) return; $("home").classList.remove("open"); naarMenu(); };
 $("hSommen").onclick=()=>ga("sommen.html");
 $("hLezen").onclick=()=>ga("lezen.html");
 $("hKoken").onclick=()=>ga("koken.html");
