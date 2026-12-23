@@ -180,6 +180,7 @@
 #hNatuur{background:#4E9A3E}
 #hRuimte{background:#6A4BD6}
 #hGevoel{background:#E8505B}
+#hAvontuur{background:#0E8FA3}
   .home{gap:16px}
   .home .keuze{padding:18px 16px}
   /* Beurten */
@@ -250,6 +251,7 @@ document.addEventListener("DOMContentLoaded",function(){var l=document.getElemen
       <button class="keuze" id="hNatuur"><span>🦔</span>Natuur</button>
       <button class="keuze" id="hRuimte"><span>🚀</span>Ruimte</button>
       <button class="keuze" id="hGevoel"><span>💛</span>Gevoel</button>
+      <button class="keuze" id="hAvontuur"><span>🗺️</span>Monsterland</button>
   </div>
   <button class="pill" id="hOuders" aria-label="Voor ouders: speeltijd instellen" style="position:absolute;top:10px;right:10px;z-index:2;font-size:22px;line-height:1;padding:8px 12px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12),inset 0 0 0 2px #e4ddd2" onclick="window.Ouders&&window.Ouders.open()">⏱️<span data-ouders-rest style="font-size:14px"></span></button>
   <div class="dlg" id="dlg" hidden><div class="dlgkaart" role="dialog" aria-modal="true" aria-labelledby="dlgTitel"><h3 id="dlgTitel"></h3><div class="dlginhoud" id="dlgInhoud"></div></div></div>
@@ -965,6 +967,7 @@ $("hKlok").onclick=()=>ga("klok.html");
 $("hNatuur").onclick=()=>ga("natuur.html");
 $("hRuimte").onclick=()=>ga("ruimte.html");
 $("hGevoel").onclick=()=>ga("gevoel.html");
+$("hAvontuur").onclick=()=>ga("avontuur.html");
 
 // ---------- Verf: kiezen tussen mengen, maak de kleur en het kleurenwiel ----------
 let vModus="meng", mDoel=null, mVorige="", mSter=0, mBezig=false;
